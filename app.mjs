@@ -59,11 +59,14 @@ function results(){
   $('#clear').onclick=()=>{query=pref='';search()}
   return
  }
- if(mode==='一覧'){
-  out.innerHTML='<div class="grid">'+filtered.slice(0,limit).map(card).join('')+'</div>'+(filtered.length>limit?'<button id="more">もっと見る</button>':'')
+ const unmapped=filtered.filter(m=>m.lat==null)
+ if(mode==='一覧'||unmapped.length===filtered.length){
+  const hint=mode==='地図'?'<p>地図に表示できない館です。下の一覧から選んでスタンプを押せます。</p>':''
+  out.innerHTML=hint+'<div class="grid">'+filtered.slice(0,limit).map(card).join('')+'</div>'+(filtered.length>limit?'<button id="more">もっと見る</button>':'')
   if($('#more'))$('#more').onclick=()=>{limit+=36;results()}
  }else{
-  out.innerHTML='<div class="maps"><div id="map"></div><div><p>位置未確認 '+filtered.filter(m=>m.lat==null).length+'館は一覧で確認できます。</p><div id="near"></div></div></div>'
+  const other=unmapped.length?'<details><summary>地図にない '+unmapped.length+' 館から選ぶ</summary>'+unmapped.map(card).join('')+'</details>':''
+  out.innerHTML='<div class="maps"><div id="map"></div><div><div id="near"></div>'+other+'</div></div>'
   drawMap($('#map'),filtered,near=>{
    if(near.length===1)detail(near[0])
    else $('#near').innerHTML=near.map(card).join('')
@@ -71,7 +74,7 @@ function results(){
  }
 }
 function search(){
- view.innerHTML='<div class="hero"><small>MUSEUM PASSPORT　 /　 JAPAN</small><h1>美術館を探す</h1></div><div class="fields"><input aria-label="館名" type="search" placeholder="美術館名で検索"><select aria-label="都道府県"><option value="">全国すべて</option>'+Object.keys(prefs).sort().map(c=>'<option value="'+c+'">'+esc(prefs[c])+'</option>').join('')+'</select></div><div class="row"><b id="count"></b><div class="tabs"><button>一覧</button><button>地図</button></div></div><div id="results"></div>'
+ view.innerHTML='<div class="hero"><small>MUSEUM PASSPORT　 /　 JAPAN</small><h1>美術館を探す</h1><p>訪れた館を選び、「スタンプを押す」で訪問日を記録できます。位置情報は不要です。</p></div><div class="fields"><input aria-label="館名" type="search" placeholder="美術館名で検索"><select aria-label="都道府県"><option value="">全国すべて</option>'+Object.keys(prefs).sort().map(c=>'<option value="'+c+'">'+esc(prefs[c])+'</option>').join('')+'</select></div><div class="row"><b id="count"></b><div class="tabs"><button>一覧</button><button>地図</button></div></div><div id="results"></div>'
  const input=$('input'),select=$('select')
  input.value=query;select.value=pref
  input.oninput=()=>{query=input.value;limit=36;results()}
