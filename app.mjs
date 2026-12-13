@@ -1,3 +1,4 @@
+import {home} from './news.mjs'
 import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {settings} from './backup.mjs'
@@ -8,7 +9,7 @@ const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',mode='一覧',limit=36
 import {record,book,regions,calendar,discardDraft} from './book.mjs'
 import {snapshot} from './store.mjs'
-let statusFilter='',page='探す',readable=false,modeInfo=storageMode(window,false)
+let statusFilter='',page='ホーム',readable=false,modeInfo=storageMode(window,false)
 const lookup=q=>items.find(x=>x.qid===q)||state.wanted.find(x=>x.qid===q)||state.visits.find(x=>x.qid===q)
 async function sync(){
  try{
@@ -23,10 +24,11 @@ async function sync(){
  }
 }
 function render(){
- const labels=['探す','スタンプ帳','行きたい','履歴','設定']
- $('nav').innerHTML=labels.map(s=>'<button class="'+(page===s?'on':'')+'">'+s+'</button>').join('')
+ const labels=['ホーム','探す','スタンプ帳','行きたい','履歴','設定']
+ $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'">'+s+'</button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{page=b.textContent;render();window.scrollTo(0,0)}
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
+ else if(page==='ホーム')home(view,items,prefs,state,readable)
  else if(page==='探す')search()
  else if(page==='設定')settings(view,sync,modeInfo.canWrite)
  else if(!readable)view.textContent='保存状態を確認できません。再読込してください。'
