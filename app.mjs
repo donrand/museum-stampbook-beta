@@ -89,7 +89,7 @@ view.onclick=e=>{
 async function load(){
  try{
   ;[items,prefs]=await Promise.all(['museums','prefs'].map(async name=>{
-   const r=await fetch('./data/'+name+'.json')
+   const r=await fetch('./data/'+name+'.json',{cache:'no-cache'})
    if(!r.ok)throw Error()
    return r.json()
   }))
