@@ -85,3 +85,6 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .days button{padding:0;color:white;background:var(--red);border-radius:50%;width:44px;justify-self:center}
 #calendar [aria-live]{font-size:14px;text-align:center}
 @media(max-width:420px){.stats{gap:4px;font-size:13px}.stats select{max-width:95px}.tabs{flex-shrink:0}.tabs button{padding-inline:9px}#calendar{padding:8px}}
+#guide p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:0;border-top:1px solid var(--line);padding:6px 0}
+#guide a{display:inline-block;padding:10px 0;font-weight:600}
+#guide small{overflow-wrap:anywhere;letter-spacing:0}
