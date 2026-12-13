@@ -1,0 +1,92 @@
+{
+ "Q11402992": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-82717",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q11617518": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-83101",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q3815458": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-83060",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q121503263": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-82802",
+    "expires": "2027-01-12"
+   },
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-83126",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q1055628": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-82935",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q2655425": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-81275",
+    "expires": "2027-01-12"
+   },
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-81276",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q11670406": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-81285",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ },
+ "Q3073273": {
+  "links": [
+   {
+    "label": "ジャパンサーチ",
+    "url": "https://jpsearch.go.jp/item/exhib-82712",
+    "expires": "2027-01-12"
+   }
+  ],
+  "events": []
+ }
+}
