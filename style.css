@@ -73,3 +73,15 @@ form{scroll-margin-block:18px}
 sup{font:italic 17px Georgia;color:var(--red)}
 footer details{max-width:620px;margin:16px auto;text-align:left;font-size:14px;letter-spacing:0}
 summary{cursor:pointer;text-align:center;padding:12px}
+.stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#visitFilter{font-size:14px;padding:8px;min-height:44px}
+.regions,#calendar{margin:18px 0 28px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.regions summary{font-weight:600;text-align:left}
+.regions progress{display:block;width:100%;accent-color:var(--red)}
+#calendar{max-width:480px;margin-inline:auto}
+#calendar button{min-height:44px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;align-items:center;margin:10px 0}
+.days span{line-height:44px}
+.days button{padding:0;color:white;background:var(--red);border-radius:50%;width:44px;justify-self:center}
+#calendar [aria-live]{font-size:14px;text-align:center}
+@media(max-width:420px){.stats{gap:4px;font-size:13px}.stats select{max-width:95px}.tabs{flex-shrink:0}.tabs button{padding-inline:9px}#calendar{padding:8px}}
