@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "items": [
+  {
+   "day": "2026-12-14",
+   "url": "https://www.modernart.museum.ibk.ed.jp/viewer/info.html?id=512&g=192",
+   "kind": "展覧会",
+   "topic": "展覧会に関するお知らせ",
+   "qid": "Q11617518"
+  },
   {
    "day": "2026-12-11",
    "url": "https://www.ghibli-museum.jp/news/014054/",
@@ -265,13 +272,6 @@
    "url": "https://navam.jp/azuminonokodama_event/",
    "kind": "イベント",
    "topic": "イベントの情報",
-   "qid": "Q78072490"
-  },
-  {
-   "day": "2026-11-14",
-   "url": "https://navam.jp/gallery_tenjigaenogoannnai/",
-   "kind": "展覧会",
-   "topic": "展覧会に関するお知らせ",
    "qid": "Q78072490"
   }
  ]
