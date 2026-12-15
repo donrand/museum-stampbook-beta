@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "items": [
+  {
+   "day": "2026-12-15",
+   "url": "https://www.shimo-kouko.jp/2026/12/15/1%e6%9c%8823%e6%97%a5%e5%9c%9f%e3%82%88%e3%82%8a%e3%80%81%e4%bc%81%e7%94%bb%e5%b1%95%e3%80%8c%e3%81%8b%e3%81%8c%e3%82%84%e3%81%8f%e5%99%a8%e3%81%b8%e3%81%ae%e6%86%a7%e6%86%ac%e3%83%bc%e8%b2%bf/",
+   "kind": "展覧会",
+   "topic": "企画展の案内",
+   "qid": "Q4982385"
+  },
   {
    "day": "2026-12-14",
    "url": "https://www.modernart.museum.ibk.ed.jp/viewer/info.html?id=512&g=192",
@@ -49,13 +56,6 @@
    "kind": "イベント",
    "topic": "鑑賞会のレポート",
    "qid": "Q22118833"
-  },
-  {
-   "day": "2026-12-08",
-   "url": "https://www.modernart.museum.ibk.ed.jp/viewer/info.html?id=614&g=119",
-   "kind": "イベント",
-   "topic": "家族向けミュージアムプログラム",
-   "qid": "Q11617518"
   },
   {
    "day": "2026-12-08",
@@ -266,13 +266,6 @@
    "kind": "イベント",
    "topic": "ものづくり体験の予約案内",
    "qid": "Q4982385"
-  },
-  {
-   "day": "2026-11-15",
-   "url": "https://navam.jp/azuminonokodama_event/",
-   "kind": "イベント",
-   "topic": "イベントの情報",
-   "qid": "Q78072490"
   }
  ]
 }
