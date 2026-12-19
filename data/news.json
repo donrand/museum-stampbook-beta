@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": [
+  {
+   "day": "2026-12-19",
+   "url": "https://www.shimo-kouko.jp/2026/12/19/1%e6%9c%88%e9%96%8b%e5%82%ac%e3%81%ae%e3%82%82%e3%81%ae%e3%81%a5%e3%81%8f%e3%82%8a%e4%bd%93%e9%a8%93%e4%ba%88%e7%b4%84%e5%8f%97%e4%bb%98%e4%b8%ad%ef%bc%81/",
+   "kind": "イベント",
+   "topic": "ものづくり体験の予約案内",
+   "qid": "Q4982385"
+  },
   {
    "day": "2026-12-18",
    "url": "https://www.ghibli-museum.jp/news/015662/",
@@ -230,13 +237,6 @@
    "url": "https://www.seikado.or.jp/event270211/",
    "kind": "イベント",
    "topic": "学芸員のスライドトーク",
-   "qid": "Q120767881"
-  },
-  {
-   "day": "2026-11-20",
-   "url": "https://www.seikado.or.jp/%e6%9d%b1%e4%ba%ac%e9%a7%85%e5%91%a8%e8%be%ba%e7%be%8e%e8%a1%93%e9%a4%a8%e5%85%b1%e9%80%9a%e5%88%b8%e3%80%802027%e5%b9%b4%e7%89%88%e3%81%ae%e8%b2%a9%e5%a3%b2%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
-   "kind": "美術館",
-   "topic": "東京駅周辺の美術館共通券について",
    "qid": "Q120767881"
   }
  ]
