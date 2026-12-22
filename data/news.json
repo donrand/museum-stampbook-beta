@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "items": [
+  {
+   "day": "2026-12-21",
+   "url": "https://kampokan.com/2026/12/%f0%9f%96%bc%ef%b8%8f-%e8%87%aa%e5%88%86%e3%81%ae%e6%9b%b8%e3%81%84%e3%81%9f%e4%bd%9c%e5%93%81%e3%81%8c%e6%9b%b8%e3%81%ae%e6%96%87%e5%8c%96%e3%81%ab%e3%81%b5%e3%82%8c%e3%82%8b%e5%8d%9a/",
+   "kind": "展覧会",
+   "topic": "展覧会に関するお知らせ",
+   "qid": "Q17209860"
+  },
   {
    "day": "2026-12-20",
    "url": "https://kurobe-city-art-museum.jp/2026/12/20/%e6%ac%a1%e5%9b%9e%e5%b1%95%e8%a6%a7%e4%bc%9a%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
@@ -28,13 +35,6 @@
    "kind": "展覧会",
    "topic": "企画展の案内",
    "qid": "Q4982385"
-  },
-  {
-   "day": "2026-12-14",
-   "url": "https://www.modernart.museum.ibk.ed.jp/viewer/info.html?id=512&g=192",
-   "kind": "展覧会",
-   "topic": "展覧会に関するお知らせ",
-   "qid": "Q11617518"
   },
   {
    "day": "2026-12-11",
@@ -140,13 +140,6 @@
    "kind": "イベント",
    "topic": "人形劇フェスタの案内",
    "qid": "Q11614836"
-  },
-  {
-   "day": "2026-12-03",
-   "url": "https://www.ghibli-museum.jp/diary/015652/",
-   "kind": "美術館",
-   "topic": "美術館の活動日誌",
-   "qid": "Q947907"
   },
   {
    "day": "2026-12-03",
