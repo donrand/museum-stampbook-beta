@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "items": [
+  {
+   "day": "2026-12-22",
+   "url": "https://www.sakata-art-museum.jp/archives/21140",
+   "kind": "美術館",
+   "topic": "カフェの営業案内",
+   "qid": "Q22118833"
+  },
+  {
+   "day": "2026-12-22",
+   "url": "https://www.moaart.or.jp/informations/%e5%9b%bd%e5%ae%9d%e3%80%8c%e7%b4%85%e7%99%bd%e6%a2%85%e5%9b%b3%e5%b1%8f%e9%a2%a8%e3%80%8d%e3%81%ae%e5%b1%95%e7%a4%ba%e6%9c%9f%e9%96%93%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+   "kind": "展覧会",
+   "topic": "展覧会に関するお知らせ",
+   "qid": "Q843638"
+  },
   {
    "day": "2026-12-21",
    "url": "https://kampokan.com/2026/12/%f0%9f%96%bc%ef%b8%8f-%e8%87%aa%e5%88%86%e3%81%ae%e6%9b%b8%e3%81%84%e3%81%9f%e4%bd%9c%e5%93%81%e3%81%8c%e6%9b%b8%e3%81%ae%e6%96%87%e5%8c%96%e3%81%ab%e3%81%b5%e3%82%8c%e3%82%8b%e5%8d%9a/",
@@ -224,13 +238,6 @@
    "kind": "美術館",
    "topic": "展示替えと休館の案内",
    "qid": "Q11581175"
-  },
-  {
-   "day": "2026-11-23",
-   "url": "https://www.yamagata-art-museum.or.jp/news/topics/8137.html",
-   "kind": "展覧会",
-   "topic": "特撮をテーマにした展示",
-   "qid": "Q11468661"
   }
  ]
 }
