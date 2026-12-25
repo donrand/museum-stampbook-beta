@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "items": [
+  {
+   "day": "2026-12-24",
+   "url": "https://www.ghibli-museum.jp/diary/015667/",
+   "kind": "美術館",
+   "topic": "美術館の活動日誌",
+   "qid": "Q947907"
+  },
   {
    "day": "2026-12-23",
    "url": "https://ashiya-museum.jp/news/20441.html",
@@ -198,13 +205,6 @@
    "qid": "Q11581175"
   },
   {
-   "day": "2026-12-02",
-   "url": "https://kampokan.com/2026/12/%f0%9f%8f%a0-%e3%81%8a%e3%81%86%e3%81%a1%e3%81%a7%e6%a5%bd%e3%81%97%e3%82%80%e3%80%8c%e3%83%90%e3%83%bc%e3%83%81%e3%83%a3%e3%83%ab%e8%a6%b3%e5%b3%b0%e9%a4%a8%e3%80%8d/",
-   "kind": "美術館",
-   "topic": "館内をオンラインで見学",
-   "qid": "Q17209860"
-  },
-  {
    "day": "2026-12-01",
    "url": "https://hokusai-kan.com/news/8221/",
    "kind": "美術館",
@@ -231,13 +231,6 @@
    "kind": "美術館",
    "topic": "年末年始の開館情報",
    "qid": "Q22661322"
-  },
-  {
-   "day": "2026-11-25",
-   "url": "https://mashiko-sankokan.net/2026/11/25/2373/",
-   "kind": "美術館",
-   "topic": "展示替えと休館の案内",
-   "qid": "Q11581175"
   }
  ]
 }
