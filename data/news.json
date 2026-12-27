@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "items": [
   {
    "day": "2026-12-25",
@@ -217,27 +217,6 @@
    "kind": "美術館",
    "topic": "年末の開館情報",
    "qid": "Q61393839"
-  },
-  {
-   "day": "2026-11-27",
-   "url": "https://www.yamagata-art-museum.or.jp/news/topics/8145.html",
-   "kind": "展覧会",
-   "topic": "写真展の出品募集について",
-   "qid": "Q11468661"
-  },
-  {
-   "day": "2026-11-27",
-   "url": "https://www.seikado.or.jp/the-masks%e5%b1%95%e3%80%80%e3%82%ae%e3%83%a3%e3%83%a9%e3%83%aa%e3%83%bc%e3%83%88%e3%83%bc%e3%82%af%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a/",
-   "kind": "イベント",
-   "topic": "ギャラリートークの情報",
-   "qid": "Q120767881"
-  },
-  {
-   "day": "2026-11-27",
-   "url": "https://hirayama-museum.or.jp/topic/5689",
-   "kind": "美術館",
-   "topic": "年末年始の開館情報",
-   "qid": "Q22661322"
   }
  ]
 }
