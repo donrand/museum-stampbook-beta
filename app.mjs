@@ -11,7 +11,7 @@ import {record,book,regions,calendar,discardDraft} from './book.mjs'
 import {snapshot} from './store.mjs'
 let statusFilter='',page='ホーム',readable=false,modeInfo=storageMode(window,false)
 const regionKey='museum-stampbook:home-prefecture'
-let homePref='',randomMuseum=null
+let recommendationPref='',randomMuseum=null
 let nearbyCenter=null,nearbyRadius=30,locating=false,locationMessage='',locationRequest=0
 const lookup=q=>items.find(x=>x.qid===q)||state.wanted.find(x=>x.qid===q)||state.visits.find(x=>x.qid===q)
 async function sync(){
@@ -31,10 +31,7 @@ function render(){
  $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'">'+s+'</button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{page=b.textContent;render();window.scrollTo(0,0)}
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
- else if(page==='ホーム'){
-  home(view,items,prefs,state,readable)
-  renderDiscovery()
- }
+ else if(page==='ホーム')home(view,items,prefs,state,readable)
  else if(page==='探す')search()
  else if(page==='設定')settings(view,sync,modeInfo.canWrite)
  else if(!readable)view.textContent='保存状態を確認できません。再読込してください。'
@@ -49,45 +46,47 @@ function render(){
 }
 const state={visits:[],wanted:[]}
 const card=m=>'<button class="card" data-q="'+m.qid+'">'+stamp(m)+'<span><small>'+esc(prefs[m.pref]||'地域未確認')+(m.distanceKm==null?'':' · 約 '+m.distanceKm.toFixed(1)+' km')+'</small><b>'+esc(m.name)+'</b></span><em>›</em></button>'
-function renderDiscovery(){
- const stories=$('#stories')
- stories.insertAdjacentHTML('beforebegin',`<section class="discovery" aria-label="次に行く美術館">
+function renderRecommendations(){
+ const local=items.filter(m=>m.pref===recommendationPref)
+ const visited=new Set(state.visits.map(v=>v.qid))
+ const wanted=new Set(state.wanted.map(m=>m.qid))
+ const unvisited=local.filter(m=>!visited.has(m.qid))
+ const ranked=[...unvisited.filter(m=>wanted.has(m.qid)),...unvisited.filter(m=>!wanted.has(m.qid)),...local.filter(m=>visited.has(m.qid))]
+ $('#regional-museums').innerHTML=recommendationPref?(ranked.slice(0,3).map(card).join('')||'<p>この地域に掲載中の美術館はありません。</p>'):''
+}
+function renderDiscovery(expanded){
+ $('.nearby-controls').insertAdjacentHTML('afterend',`<details id="discovery-panel" ${expanded?'open':''}>
+  <summary>地域のおすすめ・全国からランダムに選ぶ</summary>
+  <div class="discovery">
   <section><h2>地域のおすすめ</h2>
-   <label for="home-pref">登録する都道府県</label>
-   <select id="home-pref"><option value="">選択してください</option>${Object.keys(prefs).sort().map(code=>`<option value="${esc(code)}">${esc(prefs[code])}</option>`).join('')}</select>
+   <label for="recommendation-pref">登録する都道府県</label>
+   <select id="recommendation-pref"><option value="">選択してください</option>${Object.keys(prefs).sort().map(code=>`<option value="${esc(code)}">${esc(prefs[code])}</option>`).join('')}</select>
    <p id="region-status" role="status"></p><div id="regional-museums" aria-live="polite"></div>
   </section>
   <section><h2>全国からランダムに選ぶ</h2>
    <button id="draw-museum" class="primary" ${items.length?'':'disabled'}>次に行く館を引く</button>
    <div id="random-museum" aria-live="polite"></div>
   </section>
- </section>`)
- const select=$('#home-pref'), regional=$('#regional-museums'), random=$('#random-museum')
- select.value=homePref
- const showRegion=()=>{
-  const local=items.filter(m=>m.pref===homePref)
-  const visited=new Set(state.visits.map(v=>v.qid))
-  const wanted=new Set(state.wanted.map(m=>m.qid))
-  const unvisited=local.filter(m=>!visited.has(m.qid))
-  const ranked=[...unvisited.filter(m=>wanted.has(m.qid)),...unvisited.filter(m=>!wanted.has(m.qid)),...local.filter(m=>visited.has(m.qid))]
-  regional.innerHTML=homePref?(ranked.slice(0,3).map(card).join('')||'<p>この地域に掲載中の美術館はありません。</p>'):''
- }
+  </div>
+ </details>`)
+ const select=$('#recommendation-pref'), random=$('#random-museum')
+ select.value=recommendationPref
  const showRandom=()=>{random.innerHTML=randomMuseum?card(randomMuseum):''}
  select.onchange=()=>{
-  homePref=select.value
+  recommendationPref=select.value
   try{
-   if(homePref)localStorage.setItem(regionKey,homePref)
+   if(recommendationPref)localStorage.setItem(regionKey,recommendationPref)
    else localStorage.removeItem(regionKey)
-   $('#region-status').textContent=homePref?'地域を保存しました。':'地域の登録を解除しました。'
+   $('#region-status').textContent=recommendationPref?'地域を保存しました。':'地域の登録を解除しました。'
   }catch{$('#region-status').textContent='地域を保存できませんでした。この画面では選んだ地域を表示します。'}
-  showRegion()
+  renderRecommendations()
  }
  $('#draw-museum').onclick=()=>{
   const pool=items.length>1?items.filter(m=>m.qid!==randomMuseum?.qid):items
   randomMuseum=pool[Math.floor(Math.random()*pool.length)]
   showRandom()
  }
- showRegion()
+ renderRecommendations()
  showRandom()
 }
 function detail(m){
@@ -97,7 +96,10 @@ function detail(m){
  if(modeInfo.canWrite)record(m,state,async()=>{
   await sync()
   if(page!=='探す')render()
-  else if(statusFilter)results()
+  else{
+   renderRecommendations()
+   if(statusFilter)results()
+  }
   if(dialog.open&&dialog.dataset.q===m.qid)detail(m)
  })
  else $('#record').textContent=modeInfo.reason
@@ -175,6 +177,7 @@ function requestLocation(){
  },{timeout:10000,maximumAge:0})
 }
 function search(){
+ const discoveryExpanded=$('#discovery-panel')?.open
  view.innerHTML='<div class="hero"><small>MUSEUM PASSPORT　 /　 JAPAN</small><h1>美術館を探す</h1><p>訪れた館を選び、「スタンプを押す」で訪問日を記録できます。位置情報は不要です。</p></div><div class="fields"><input aria-label="館名" type="search" placeholder="美術館名で検索"><select aria-label="都道府県"><option value="">全国すべて</option>'+Object.keys(prefs).sort().map(c=>'<option value="'+c+'">'+esc(prefs[c])+'</option>').join('')+'</select></div><div class="row"><div class="stats"><b id="count"></b><select id="visitFilter" aria-label="訪問状況"><option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option></select></div><div class="tabs"><button>一覧</button><button>地図</button></div></div><div id="results"></div>'
  const input=$('input'),select=$('select')
  $('.fields').insertAdjacentHTML('afterend',`<div class="nearby-controls">
@@ -185,6 +188,7 @@ function search(){
   <button id="stop-nearby" hidden>距離条件を解除</button>
   <span id="location-status" role="status"></span>
  </div>`)
+ renderDiscovery(discoveryExpanded)
  const radius=$('#nearby-radius')
  radius.value=nearbyRadius
  radius.onchange=()=>{nearbyRadius=Number(radius.value);limit=36;results()}
@@ -221,7 +225,7 @@ async function load(){
   }))
   try{
    const saved=localStorage.getItem(regionKey)
-   if(Object.hasOwn(prefs,saved))homePref=saved
+   if(Object.hasOwn(prefs,saved))recommendationPref=saved
   }catch{}
   $('#date').textContent='　'+items[0].asOf+' 取得'
   await sync().catch(()=>{})
