@@ -22,6 +22,10 @@ h1{font-size:clamp(30px,4vw,44px);letter-spacing:.08em}
 .fields input{flex:1;width:0}
 .fields select{width:28%;min-width:132px}
 .fields>*{height:54px}
+.nearby-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.nearby-controls select{min-height:44px;font-size:16px}
+.nearby-controls [role=status]{font-size:14px}
+.nearby-controls [role=status]:empty{display:none}
 .row{margin:24px 0 16px}
 .tabs{background:#ecebe2;padding:4px;border-radius:10px;gap:0}
 .on:not(nav button),.primary,.primary:hover{background:var(--ink);color:white}
@@ -122,6 +126,14 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .headline .byline{flex-direction:column-reverse;align-items:start;gap:5px;grid-row:1/3}
 .headline h2{margin:0}
 .source{padding-block:14px}
+.discovery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.discovery section{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:14px}
+.discovery h2{margin:0 0 10px}
+.discovery label{display:block;font-size:14px;margin-bottom:4px}
+.discovery select{max-width:100%;min-height:44px;padding:6px 12px;font-size:16px}
+.discovery [role=status]:empty{display:none}
+.discovery .card{width:100%;min-height:76px;margin-top:8px;padding:10px;overflow-wrap:anywhere}
+.discovery .stamp{width:48px}
 @media(max-width:730px){
  .bar{flex-wrap:wrap}
  nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
@@ -137,4 +149,5 @@ summary{cursor:pointer;text-align:center;padding:12px}
  .headline>div{display:block}
  .headline .byline{flex-direction:row;gap:12px;margin-bottom:6px}
  .newsnote{font-size:12px}
+ .discovery{grid-template-columns:minmax(0,1fr)}
 }

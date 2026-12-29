@@ -4,7 +4,7 @@ const files=['news.mjs','index.html','style.css','app.mjs','backup.mjs','book.mj
  'data/prefs.json','data/museums.json','manifest.webmanifest','icon192.png','icon512.png']
 const scope=self.registration.scope
 const prefix='stampbook:'+scope+':'
-const version=prefix+'5.0'
+const version=prefix+'5.1'
 const allowed=new Set(files.map(path=>new URL(path,scope).href))
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])))
