@@ -6,10 +6,10 @@ const latest=(a,b)=>b.day.localeCompare(a.day)
 export function book(page,state,lookup,card){
  const ordered=[...state.visits].sort(latest)
  const all=summarize(ordered)
- if(page==='履歴')return '<h1>訪問履歴</h1>'+(ordered.map(v=>'<article>'+card(lookup(v.qid))+'<b>'+v.day+'</b><div class="note">'+esc(v.note)+'</div></article>').join('')||'<p>まだ訪問記録はありません。</p>')
+ if(page==='履歴')return '<h2>訪問履歴</h2>'+(ordered.map(v=>'<article>'+card(lookup(v.qid))+'<b>'+v.day+'</b><div class="note">'+esc(v.note)+'</div></article>').join('')||'<p>まだ訪問記録はありません。</p>')
  const saved=page==='行きたい'
  const ids=saved?state.wanted.map(x=>x.qid):[...all.keys()]
- return '<h1>'+page+'</h1><p><span class="total">'+ids.length+' 館</span>'+(saved?'':'　訪問 '+ordered.length+' 回')+'</p><div class="grid">'+ids.map(id=>{
+ return '<h2>'+page+'</h2><p><span class="total">'+ids.length+' 館</span></p><div class="grid">'+ids.map(id=>{
   const a=all.get(id)
   return '<div>'+card(lookup(id))+(a?'<small>最終訪問 '+a.lastDay+' ・ '+a.count+' 回</small>':'')+'</div>'
  }).join('')+'</div>'+(ids.length?'':'<p>「探す」から美術館を選んでみましょう。</p>')

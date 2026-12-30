@@ -1,0 +1,872 @@
+{
+ "Q11402992": {
+  "theme": "港町の色と祈る人の横顔",
+  "works": [
+   {
+    "id": "Q135163536",
+    "title": "マルティグ風景",
+    "artist": "アンドレ・ドラン",
+    "source": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9Derain-1908-Landscape_of_Martigues.png",
+    "sha256": "e5e0a367b81842850b3e81b63811cb3146645f2526af2443df1d3a5fee019589",
+    "note": "岸辺から家並みへ、色の境目をたどってみましょう。"
+   },
+   {
+    "id": "Q135181300",
+    "title": "祈る男",
+    "artist": "シャイム・スーティン",
+    "source": "https://commons.wikimedia.org/wiki/File:Cha%C3%AFmSoutine-1921-Man_Praying.png",
+    "sha256": "4b2bdab2c6f8df17a396f79d0b0b16fe3cc8b0278de797d899f2ee0c2d68444e",
+    "note": "組んだ手と顔の向きが、祈る姿にどんな緊張感を生んでいますか。"
+   },
+   {
+    "id": "Q135174882",
+    "title": "サン=ジェルマン風景",
+    "artist": "モイズ・キスリング",
+    "source": "https://commons.wikimedia.org/wiki/File:MoiseKisling-1914-Landscape_of_Saint-Germain.png",
+    "sha256": "65b510a2b7a2904daba5233ffb722014e02a3ebeb13b0c2c3f836d5060fab52d",
+    "note": "遠くの景色と手前で、形の描き方はどう変わるでしょう。"
+   }
+  ]
+ },
+ "Q913808": {
+  "theme": "パリの賑わいから静かな川辺へ",
+  "works": [
+   {
+    "id": "Q18684760",
+    "title": "オペラ座の仮面舞踏会",
+    "artist": "エドゥアール・マネ",
+    "source": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Masked_Ball_at_the_Opera_-_Google_Art_Project.jpg",
+    "sha256": "e50ce84195ca306d0b4340aef61c3509213eebf029fd3554139b4d7928c8a24a",
+    "note": "人混みのなかに散らばる黒い帽子を目印に、視線を動かしてみてください。"
+   },
+   {
+    "id": "Q18688301",
+    "title": "鉢と牛乳入れ",
+    "artist": "ポール・セザンヌ",
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_Cezanne_-_Bowl_and_Milk-Jug_-_Google_Art_Project.jpg",
+    "sha256": "9962589760bdf4eba15958668aef286b551eb5fd250d79d781de1e9a7d36410f",
+    "note": "器の口の楕円を比べると、テーブルを見る角度が気になります。"
+   },
+   {
+    "id": "Q18683423",
+    "title": "ヴージヴァルのセーヌ川",
+    "artist": "カミーユ・ピサロ",
+    "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_The_Seine_at_Bougival_-_Google_Art_Project.jpg",
+    "sha256": "92b4199e25e14a52d8df6c4d43e0361afb7415441894f134415fc547fc2c4a4e",
+    "note": "川面の色のなかに、空や岸辺の色を探してみましょう。"
+   }
+  ]
+ },
+ "Q1233913": {
+  "theme": "北斎と広重が描いた空模様",
+  "works": [
+   {
+    "id": "Q252485",
+    "title": "富嶽三十六景 神奈川沖浪裏",
+    "artist": "葛飾北斎",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg",
+    "sha256": "c1e17874bc265211fa239b58f6d7c896d2cc874c87aa787e86fe8aded09c42d7",
+    "note": "波のかぎ爪のような先端と、遠くの小さな富士山に注目。"
+   },
+   {
+    "id": "Q5826309",
+    "title": "名所江戸百景 大はしあたけの夕立",
+    "artist": "歌川広重",
+    "source": "https://commons.wikimedia.org/wiki/File:Utagawa_Hiroshige_-_Evening_Shower_at_Atake_and_the_Great_Bridge.jpg",
+    "sha256": "7fcb64ba7bbc0fd4ce537192342570bf2ac8c3c49f7cb7df497aee8e8df3a996",
+    "note": "橋を駆ける人の傾きと、雨の線の角度を見比べてください。"
+   },
+   {
+    "id": "Q3565037",
+    "title": "富嶽三十六景 凱風快晴",
+    "artist": "葛飾北斎",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Fine_Wind,_Clear_Morning_(Gaif%C5%AB_kaisei)_-_Google_Art_Project.jpg",
+    "sha256": "824e3244f90952abee76b631e3dd37d22f75b6a250956499193f27dbf1a75745",
+    "note": "山肌の赤と空の青。その境界を雲がどう横切るでしょう。"
+   }
+  ]
+ },
+ "Q1362629": {
+  "theme": "水辺、雪景色、家族の肖像",
+  "works": [
+   {
+    "id": "Q19200918",
+    "title": "黄色いアイリス",
+    "artist": "クロード・モネ",
+    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Yellow_Irises_-_Google_Art_Project.jpg",
+    "sha256": "f40bf3cbf3a8752e3387b16676710b444d5673d80d7f857b0c7042285a4c4b54",
+    "note": "花と葉が水面の光に溶け込むところを探してみてください。"
+   },
+   {
+    "id": "Q23947303",
+    "title": "鳥罠のある冬景色",
+    "artist": "ピーテル・ブリューゲル（子）",
+    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel,_the_Younger_-_Winter_Landscape_with_Bird_Trap_-_Google_Art_Project.jpg",
+    "sha256": "0d8b116c6bc3119d0fa33d9aff07c97cd261dbc8ac24b655e919542b99cec91b",
+    "note": "氷上で遊ぶ人々を眺めたら、題名にある鳥罠を探してみましょう。"
+   },
+   {
+    "id": "Q23947328",
+    "title": "母と子（フェドー夫人と子供たち）",
+    "artist": "カロリュス＝デュラン",
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%89mile-Auguste_Carolus-Duran_-_Mother_and_Children_(Madame_Feydeau_and_Her_Children)_-_Google_Art_Project.jpg",
+    "sha256": "737c74d793e2a12f8712287e4f8d252e3ea9c0b8f7a1eb1ca3715f55dea0737d",
+    "note": "母と子の視線や手の位置から、それぞれの関係を想像してみてください。"
+   }
+  ]
+ },
+ "Q1047097": {
+  "theme": "花と水の流れを追う",
+  "works": [
+   {
+    "id": "Q31892412",
+    "title": "燕子花図",
+    "artist": "尾形光琳",
+    "source": "https://commons.wikimedia.org/wiki/File:KORIN-Irises-R.jpg",
+    "sha256": "9c8af04485366509ce6f51878dae02ab515e9537ede8a670137c92dda8a205ea",
+    "note": "よく似た花のまとまりを見つけて、繰り返しが生むリズムを味わいましょう。"
+   },
+   {
+    "id": "Q30681588",
+    "title": "夏秋渓流図",
+    "artist": "鈴木其一",
+    "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Kiitsu_-_Mountain_Stream_in_Summer_and_Autumn_2.jpg",
+    "sha256": "3bb385c6e3fbdd2ed9a3157bb8acf74acc640958ad03ef19fa0f2604f4ecc224",
+    "note": "岩を縫う水の線を追うと、流れの速さがどう変化して見えますか。"
+   },
+   {
+    "id": "Q107044992",
+    "title": "鶉図",
+    "artist": "李安忠",
+    "source": "https://commons.wikimedia.org/wiki/File:Quails.jpg",
+    "sha256": "ae1848f72f64f9263da70c63b139f9f5fc684a3e59bec6b80771c13418c49292",
+    "note": "小さな羽の模様が、丸い体の立体感をどう伝えるかに注目。"
+   }
+  ]
+ },
+ "Q1359908": {
+  "theme": "肖像画のまなざしと小さな命",
+  "works": [
+   {
+    "id": "Q136479825",
+    "title": "エロシェンコ像",
+    "artist": "中村彝",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Vasilii_Yaroschenko_by_Nakamura_Tsune_(National_Museum_of_Modern_Art,_Tokyo).jpg",
+    "sha256": "015126f7044de66ba71de12b66b91cc1e6ccb685f1736f4d576d261015bc3a61",
+    "note": "髪やひげの明るさと、周りの色の対比を見てみましょう。"
+   },
+   {
+    "id": "Q124400373",
+    "title": "白衣の自画像",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1944-Self-Portrait_Dressing_a_White_Shirt.png",
+    "sha256": "3ad52132b64023c518dd6bd0b6eb4956972889b6ffccb9bae64d386bcdce31e8",
+    "note": "白衣に使われた白以外の色を探してみてください。"
+   },
+   {
+    "id": "Q124400154",
+    "title": "蝶",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1942-Butterfly.png",
+    "sha256": "adad9631c55df9e66b8f0efcbc695b1f645989cb7ae3405f1f0398cee01a0ca6",
+    "note": "蝶の輪郭と背景の境目をたどると、何が浮かび上がるでしょう。"
+   }
+  ]
+ },
+ "Q11525123": {
+  "theme": "命の重さを描く線と質感",
+  "works": [
+   {
+    "id": "Q111974621",
+    "title": "悲母観音",
+    "artist": "狩野芳崖",
+    "source": "https://commons.wikimedia.org/wiki/File:Kan%C5%8D_H%C5%8Dgai_-_Hibo_kannon_(Avalokitesvara_as_a_Merciful_Mother).jpg",
+    "sha256": "d8d0f34ae7ef63f87f98a98ffae65dc6c25bd52cae202c5b6f2fe85cec7739aa",
+    "note": "観音の視線の先へ。手と子どもの間の空間に注目してください。"
+   },
+   {
+    "id": "Q111994788",
+    "title": "大鷲",
+    "artist": "狩野芳崖",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%8Cwashi_by_Kan%C5%8D_H%C5%8Dgai.jpg",
+    "sha256": "5b649163f2f7fec2246653e6e246cfabc3acc7c31bc30d56ad216d680e99d6ad",
+    "note": "くちばしの鋭さと、羽の重なりの柔らかさを比べてみましょう。"
+   },
+   {
+    "id": "Q42195954",
+    "title": "鮭",
+    "artist": "高橋由一",
+    "source": "https://commons.wikimedia.org/wiki/File:Salmon_by_Takahashi_Yuichi_(Geidai_Museum).jpg",
+    "sha256": "c223116a2dc285f91fff7f466b532c2dfff98ee3a461bef94472f82bbd062247",
+    "note": "皮のつやや身の色から、吊られた魚の重みまで感じられますか。"
+   }
+  ]
+ },
+ "Q11249110": {
+  "theme": "屏風から物語の一場面へ",
+  "works": [
+   {
+    "id": "Q68863808",
+    "title": "秋草図屏風",
+    "artist": "伝 尾形光琳",
+    "source": "https://commons.wikimedia.org/wiki/File:Attributed_to_Ogata_Korin_-_Important_Art_Object_Flowering_Plants_in_Autumn_-_Google_Art_Project.jpg",
+    "sha256": "ca317b0258392329b0fb5a476fb220a4724ae47070355787355117a233954740",
+    "note": "草の穂先が向く方向を追うと、風の流れが見えてきます。"
+   },
+   {
+    "id": "Q68822281",
+    "title": "南蛮屏風",
+    "artist": "伝 狩野山楽",
+    "source": "https://commons.wikimedia.org/wiki/File:Attributed_to_Kano_Sanraku_-_Important_Cultural_Property_Namban_Screens_-_Google_Art_Project.jpg",
+    "sha256": "15a11d1a3c04d5f76f0a7261aff1a16eda25877582cf637566e52e19baa3fe57",
+    "note": "小さく描かれた人々の服装に注目し、港の一日を想像してみてください。"
+   },
+   {
+    "id": "Q68864955",
+    "title": "伊勢物語図色紙　水鏡",
+    "artist": "伝 俵屋宗達・書 近衛尚嗣",
+    "source": "https://commons.wikimedia.org/wiki/File:Attributed_to_Tawaraya_Sotatsu_(Calligraphy_by_Konoe_Hisatsugu)_-_Scenes_from_the_Tale_of_Ise_-_Google_Art_Project.jpg",
+    "sha256": "277aea344ece3f1577f722635f0d7d52c26b1789f46ad6122a503eb6267b66f2",
+    "note": "絵と文字の間に残された余白も、物語の一部として眺めてみましょう。"
+   }
+  ]
+ },
+ "Q1574475": {
+  "theme": "光が変える風景の色",
+  "works": [
+   {
+    "id": "Q79790735",
+    "title": "国会議事堂、バラ色のシンフォニー",
+    "artist": "クロード・モネ",
+    "source": "https://commons.wikimedia.org/wiki/File:ClaudeMonet-1900-Houses_of_Parliament,_Symphony_in_Rose.png",
+    "sha256": "123178e74a599b0427f6d839ca9586514b5b2f34882f54a92bfcc26792b62fa9",
+    "note": "建物の輪郭が空と川に溶けるところで、色がどう変わるかに注目。"
+   },
+   {
+    "id": "Q79790751",
+    "title": "ジヴェルニーの冬",
+    "artist": "クロード・モネ",
+    "source": "https://commons.wikimedia.org/wiki/File:ClaudeMonet-1885-Winter_in_Giverny.png",
+    "sha256": "f10d3164d69bd326be23c0dea7e6c8b5b88e9c6083611a8aa9283ed395cb8108",
+    "note": "冬の景色に潜む暖かい色を探してみてください。"
+   },
+   {
+    "id": "Q64224616",
+    "title": "プロヴァンスの風景",
+    "artist": "ポール・セザンヌ",
+    "source": "https://commons.wikimedia.org/wiki/File:PaulC%C3%A8zanne-1879-82-Landscape_in_Provence.png",
+    "sha256": "875962267a1663a376d6d533bfa4d61a4e8ef3c1b2a1dc37ea615ee08c746b83",
+    "note": "近景と遠景の色の重なりが、どのように奥行きを生んでいるでしょう。"
+   }
+  ]
+ },
+ "Q11486046": {
+  "theme": "人の動きと花のかたち",
+  "works": [
+   {
+    "id": "Q129711604",
+    "title": "少女群舞",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1904-Group_Dancing_of_Girls.png",
+    "sha256": "757e53f25d31591c37d1786292a5e2a778abc526d6eb694e78bda155d6a02176",
+    "note": "踊る人々の腕や足がつくる線を追って、動きの連なりを感じてみましょう。"
+   },
+   {
+    "id": "Q112074571",
+    "title": "景色",
+    "artist": "本多錦吉郎",
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_Kinkichir%C5%8D_-_Landscape.jpg",
+    "sha256": "5a605e6b6d0a7534443acea5f95d10d334ee2343b84b242959971c17d81bd237",
+    "note": "画面のどこに立ってこの風景を眺めているのか、想像してみてください。"
+   },
+   {
+    "id": "Q124400785",
+    "title": "花",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1944-Flowers.png",
+    "sha256": "8347bc640441d4306290dc3fbb0bf7777e4ce45169c4747c74009ba263a1a0e9",
+    "note": "花びらの縁と背景の境目で、筆の動きを探してみましょう。"
+   }
+  ]
+ },
+ "Q2374140": {
+  "theme": "絵巻と墨の線を楽しむ",
+  "works": [
+   {
+    "id": "Q107045331",
+    "title": "五島本紫式部日記絵巻",
+    "artist": "伝 藤原信実",
+    "source": "https://commons.wikimedia.org/wiki/File:Murasaki_Shikibu_Diary_Emakimono_(Gotoh_Museum)_6.jpg",
+    "sha256": "a07fd852fc1e63ee1e6aa76167244b5bee6a5608eeca292f47c75586fc660235",
+    "note": "建物の線に沿って、人物たちのいる場面を読み進めてください。"
+   },
+   {
+    "id": "Q107045337",
+    "title": "六祖挟担図",
+    "artist": "直翁",
+    "source": "https://commons.wikimedia.org/wiki/File:Huineng_with_rod.jpg",
+    "sha256": "2347720835b1ca9451da91f2ce902c6d887e3c2f137f97f3bc9c30e4df694b57",
+    "note": "肩から道具へと延びる線に、荷の重さを感じられますか。"
+   },
+   {
+    "id": "Q112114267",
+    "title": "鹿下絵新古今集和歌巻",
+    "artist": "俵屋宗達・書 本阿弥光悦",
+    "source": "https://commons.wikimedia.org/wiki/File:Poem_scroll_with_deer_(overall_view).jpg",
+    "sha256": "867e64cebf3fe51b001feb8f7769ed122a874347d7a37d73fe3a2fb2c067fb49",
+    "note": "鹿の輪郭と流れるような文字が重なるところに注目。図版は作品全体の参考です。"
+   }
+  ]
+ },
+ "Q11589187": {
+  "theme": "人を描く、街を描く",
+  "works": [
+   {
+    "id": "Q114877771",
+    "title": "T氏肖像 藤島武二筆",
+    "artist": "藤島武二",
+    "source": "https://commons.wikimedia.org/wiki/File:Mr_T_by_Fujishima_Takeji_(MOMA_Kamakura_%26_Hayama).jpg",
+    "sha256": "944adf0070e3f6a8f326af4aee3d55e6035885bab1c109d82ca99fb5b443dce4",
+    "note": "顔と衣服の描き込みの違いに目を向けてみましょう。"
+   },
+   {
+    "id": "Q124400234",
+    "title": "警察病院風景",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1941-Landscape_of_Police_Hospital.png",
+    "sha256": "3c79edf6c27dcaee84dd700f7d77d8cf32fa59ebd01be57635740fb0917996c6",
+    "note": "建物と空の境目から、風景を切り取った位置を想像してみてください。"
+   },
+   {
+    "id": "Q112034166",
+    "title": "窓外の化粧",
+    "artist": "古賀春江",
+    "source": "https://commons.wikimedia.org/wiki/File:Koga_Harue_-_Make-up_outside_the_Window.jpg",
+    "sha256": "d4eef26e4f3ed2ed0346b1a3e8e1ea5cac7edd5e0c7dcc2eca9bfc62ff0d0fd5",
+    "note": "窓がつくる枠と、人物の動作の組み合わせに注目。"
+   }
+  ]
+ },
+ "Q861588": {
+  "theme": "水路の先へ、物語の中へ",
+  "works": [
+   {
+    "id": "Q135427430",
+    "title": "オランダの運河",
+    "artist": "ヤン・ファン・ホーイェン",
+    "source": "https://commons.wikimedia.org/wiki/File:Jan_van_Goyen_-_Canals_in_the_Netherlands.jpg",
+    "sha256": "5979f05e858be59cceb3fba94452152073a36bc66a4093935cd2ccedfb64a221",
+    "note": "運河が遠くへ続く感覚をつくる線を探してみましょう。"
+   },
+   {
+    "id": "Q112072869",
+    "title": "小倉山",
+    "artist": "下村観山",
+    "source": "https://commons.wikimedia.org/wiki/File:Shimomura_Kanzan_-_Ogurayama.jpg",
+    "sha256": "c81c22f4cda7f523864c813c144cdf9aaf6d24f1fa0146a5feeb891c904d5efa",
+    "note": "木々の間からのぞく人物と、周りの季節の色を見比べてください。"
+   },
+   {
+    "id": "Q112063559",
+    "title": "闍維",
+    "artist": "下村観山",
+    "source": "https://commons.wikimedia.org/wiki/File:Shimomura_Kanzan_-_Cremation_of_Buddha.jpg",
+    "sha256": "7ad35ba9d0b550708bf8427566e5fe184db868f70292402b84930bbdec9f89e2",
+    "note": "集まった人々の視線がどこへ向かっているかを追ってみましょう。"
+   }
+  ]
+ },
+ "Q11469731": {
+  "theme": "ミレーが見つめた働く人と故郷",
+  "works": [
+   {
+    "id": "Q125123812",
+    "title": "種をまく人",
+    "artist": "ジャン＝フランソワ・ミレー",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%83%9F%E3%83%AC%E3%83%BC_-_%E7%A8%AE%E3%82%92%E3%81%BE%E3%81%8F%E4%BA%BA,_1850%E5%B9%B4.jpg",
+    "sha256": "0615976ee644dba054340306f870589f5c7a336b926dc716906c2c119ab58638",
+    "note": "大きく踏み出す足と種をまく腕。二つの方向が生む勢いに注目。"
+   },
+   {
+    "id": "Q135294854",
+    "title": "グレヴィルの断崖",
+    "artist": "ジャン＝フランソワ・ミレー",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%83%9F%E3%83%AC%E3%83%BC_-_%E3%82%B0%E3%83%AC%E3%83%B4%E3%82%A3%E3%83%AB%E3%81%AE%E6%96%AD%E5%B4%96,_1870%E5%B9%B4.jpg",
+    "sha256": "52ed24b354098d96ecc1956d73677c410233c3946e75c3e3840d06b48f844a01",
+    "note": "岩肌の筆づかいと、海に広がる色の違いを眺めてみてください。"
+   },
+   {
+    "id": "Q135295339",
+    "title": "眠れるお針子",
+    "artist": "ジャン＝フランソワ・ミレー",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%83%9F%E3%83%AC%E3%83%BC_-_%E7%9C%A0%E3%82%8C%E3%82%8B%E3%81%8A%E9%87%9D%E5%AD%90,_1844-45%E5%B9%B4.jpg",
+    "sha256": "69275cbd07a3e32cebbf9780275d42b834f2f863fd3348f72af6e582f223964c",
+    "note": "仕事の手が止まった瞬間。首の傾きと手元に目を向けてみましょう。"
+   }
+  ]
+ },
+ "Q843638": {
+  "theme": "茶壺の藤と余白の美",
+  "works": [
+   {
+    "id": "Q107045461",
+    "title": "色絵藤花文茶壺",
+    "artist": "野々村仁清",
+    "source": "https://commons.wikimedia.org/wiki/File:NINSEI_Wisteria_TeaJar_MOA.JPG",
+    "sha256": "b29a470a2f9005fb00070c699f30363400849e7be24d7f8202db1c090df3d635",
+    "note": "壺の丸みに沿って垂れ下がる花房を追い、裏側の模様も想像してみてください。"
+   },
+   {
+    "id": "Q61389508",
+    "title": "二美人図",
+    "artist": "葛飾北斎",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_TWO_BEAUTIES_-_Google_Art_Project.jpg",
+    "sha256": "662c9231a03a0f8d4ff35f544ffaadb16889939065c0f96ea0272043d6c1060f",
+    "note": "二人の姿勢と着物の線がつくる曲線を比べてみましょう。"
+   },
+   {
+    "id": "Q28104673",
+    "title": "寒江独釣図",
+    "artist": "伝 馬麟",
+    "source": "https://commons.wikimedia.org/wiki/File:Attributed_to_Ma_Lin_-_SOLITARY_FISHERMAN_ON_A_WINTRY_RIVER_-_Google_Art_Project.jpg",
+    "sha256": "56eac6788858990c4741033aefcb2dbe3bc17ecba6303e09a4288bc83f689fcd",
+    "note": "舟の周囲に広がる余白は、どれほど広い水面に見えますか。"
+   }
+  ]
+ },
+ "Q11256823": {
+  "theme": "金色の装飾と窓辺の光",
+  "works": [
+   {
+    "id": "Q131117586",
+    "title": "黄金の騎士",
+    "artist": "グスタフ・クリムト",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA%E7%94%9F%E3%81%AF%E6%88%A6%E3%81%84%E3%81%AA%E3%82%8A%EF%BC%88%E9%BB%84%E9%87%91%E6%88%A6%E5%A3%AB%EF%BC%89.jpg",
+    "sha256": "c10e1c588f53e225d220d08a9fb497e95ee65a3f827300dd2fbe95e443586d67",
+    "note": "馬と騎士の輪郭を追いながら、小さな装飾を探してみましょう。"
+   },
+   {
+    "id": "Q124171932",
+    "title": "窓辺の女",
+    "artist": "エドゥアール・ヴュイヤール",
+    "source": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Woman_by_the_Window,_1898.jpg",
+    "sha256": "1496b70245dd396b0058f08c279dc3a8e16b0be72c333b6522e38bd3a67df094",
+    "note": "窓から届く光が人物と室内をどう結ぶかに注目。"
+   },
+   {
+    "id": "Q129711315",
+    "title": "太田の森",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1903-Forest_in_%C5%8Cta.png",
+    "sha256": "33d56414d131852e2cc44ee9c76c9737e0d286944eb43982cd245a6bf5d19e3f",
+    "note": "木の幹がつくる縦のリズムと、地面に落ちる色を見比べてください。"
+   }
+  ]
+ },
+ "Q11357837": {
+  "theme": "橋からの眺めと二つの肖像",
+  "works": [
+   {
+    "id": "Q73386712",
+    "title": "橋から見たアルジャントゥイユの泊地",
+    "artist": "クロード・モネ",
+    "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Le_Bassin_de_d%27Argenteuil_vu_depuis_le_pont_routier.jpg",
+    "sha256": "561c7dac6e243f09c51b48dacf8341c6ac27502d33d1f8b5b2e13846d1793c61",
+    "note": "舟のマストと水面に映る線は、同じように描かれているでしょうか。"
+   },
+   {
+    "id": "Q123377013",
+    "title": "老人像",
+    "artist": "原田直次郎",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Man_by_Harada_Naojiro_(Mie_Prefectural_Art_Museum).jpg",
+    "sha256": "c7dfbd022dae5c405a4dcfb872019f1d8509d8d7a9d7c0272116887974897c1f",
+    "note": "目元や頬に落ちる陰影をたどって、差し込む光の方向を探しましょう。"
+   },
+   {
+    "id": "Q129826868",
+    "title": "自画像 (1905)",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1905-Self-Portrait.png",
+    "sha256": "5c813ad1b9fc4d18d0820a944c8cf7f3d6b68448ed8a7409d98244e5ac97a426",
+    "note": "鏡を見つめる画家の目線を想像してみてください。"
+   }
+  ]
+ },
+ "Q11345132": {
+  "theme": "運河のほとりから人物画へ",
+  "works": [
+   {
+    "id": "Q95691935",
+    "title": "サン=マメのロワン運河",
+    "artist": "アルフレッド・シスレー",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_canal_du_Loing_%C3%A0_Saint-Mamm%C3%A8s.jpg",
+    "sha256": "511ad4e440e4cf07664394c0289089f052103589af482a8e1cafc54f177c147d",
+    "note": "水辺の景色と水面に映った景色の違いを探してみましょう。"
+   },
+   {
+    "id": "Q95691943",
+    "title": "シビュラと黄金の枝",
+    "artist": "ウジェーヌ・ドラクロワ",
+    "source": "https://commons.wikimedia.org/wiki/File:Delacroix_-_La_Sibylle_au_rameau_d%27or,_1838.jpg",
+    "sha256": "c1cad0d92de373211e3e861a9d97ada981d44d50c430ee68cf96b7234a66ccd0",
+    "note": "人物の手から題名にある枝へ、視線を移してみてください。"
+   },
+   {
+    "id": "Q135264137",
+    "title": "椅子に座る女",
+    "artist": "ジュール・パスキン",
+    "source": "https://commons.wikimedia.org/wiki/File:JulesPascin-1927-A_Woman_Sitting_on_the_Chair.png",
+    "sha256": "14dd4b36df900ea3c782f057af1825f638be169e43d1421b9faa0ab70abdf887",
+    "note": "椅子の形と体の傾きがつくるバランスに注目。"
+   }
+  ]
+ },
+ "Q2655425": {
+  "theme": "滝の勢いと舟の静けさ",
+  "works": [
+   {
+    "id": "Q18686020",
+    "title": "諸国瀧廻り 下野黒髪山きりふりの滝",
+    "artist": "葛飾北斎",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai,_Japanese_-_Pilgrims_at_Kirifuri_Waterfall_on_Mount_Kurokami_in_Shimotsuke_Province_-_Google_Art_Project.jpg",
+    "sha256": "0e65f37048502230a300cb4281ddb87fc963717fcee4e872bbbac807a317fa5b",
+    "note": "水が岩を伝って枝分かれする様子を、上から下へたどってみましょう。"
+   },
+   {
+    "id": "Q72979785",
+    "title": "舟遊び",
+    "artist": "アルフレッド・シスレー",
+    "source": "https://commons.wikimedia.org/wiki/File:Sisley_-_rowers-1877.jpg",
+    "sha256": "300bd6c1114aa0d990e70ea2b75414f470a1b3e07d5c76feb45a29e259fecba7",
+    "note": "舟の傾きや水の色から、川の動きを想像してみてください。"
+   },
+   {
+    "id": "Q138054945",
+    "title": "犬",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:Dog_by_Aoki_Shigeru_(Shimane_Art_Museum).jpg",
+    "sha256": "4f90a90df87e46176f862b4ecc63def91728b6ca1ac52c514b755d082c83829b",
+    "note": "犬の耳と鼻先の向きから、何に気を取られているのか考えてみましょう。"
+   }
+  ]
+ },
+ "Q11447532": {
+  "theme": "日暮れの光と画家の手元",
+  "works": [
+   {
+    "id": "Q124172714",
+    "title": "ル・プティ＝ジュヌヴィリエにて、日の入り",
+    "artist": "クロード・モネ",
+    "source": "https://commons.wikimedia.org/wiki/File:Monet_-_Petit-Gennevilliers,_soleil_couchant_-_Himeji.jpg",
+    "sha256": "da9fcae71ab56297e15e8d1d78e896c584805969ee6bb923466b0100136ffc36",
+    "note": "日の入りの光が水辺に残す色を探してみてください。"
+   },
+   {
+    "id": "Q129827479",
+    "title": "けし(虞美人草)",
+    "artist": "青山熊治",
+    "source": "https://commons.wikimedia.org/wiki/File:AoyamaKumaji-UnknownDate-Poppies(Shirley_Poppies).png",
+    "sha256": "a47d54efd530a29291b5c5fbca0782005a6f4b7700a4c8039d47e810fdc41517",
+    "note": "花びらの形と細い茎が描く曲線を見比べてみましょう。"
+   },
+   {
+    "id": "Q129827252",
+    "title": "パレットを持つ自画像",
+    "artist": "青山熊治",
+    "source": "https://commons.wikimedia.org/wiki/File:AoyamaKumaji-1932-Self-Portrait_with_a_Palette.png",
+    "sha256": "d80d7ec08956a43847f8e52347f3f151c6fb85953b742fb7b7e71c0840e41b2c",
+    "note": "手にしたパレットと肖像そのものに使われた色を比べてみてください。"
+   }
+  ]
+ },
+ "Q2977589": {
+  "theme": "祈りと光をめぐる三つの絵",
+  "works": [
+   {
+    "id": "Q28781995",
+    "title": "受胎告知 (エル・グレコ、倉敷)",
+    "artist": "エル・グレコ",
+    "source": "https://commons.wikimedia.org/wiki/File:El_GRECO_(Domenikos_Theotokopoulos)_-_Annunciation_-_Google_Art_Project.jpg",
+    "sha256": "2a3fe3fe005d1c72e5a5168100a66d9876fe3ce9234fed3879f4ff7b8713b84d",
+    "note": "天使とマリアをつなぐ光や手の動きに注目。"
+   },
+   {
+    "id": "Q138340181",
+    "title": "燭台",
+    "artist": "パウル・クレー",
+    "source": "https://commons.wikimedia.org/wiki/File:PaulKlee-1937-Candlestand.png",
+    "sha256": "f56654a38db0334b0a17fac9d6749a3ea8e705e34e7b3ccacc417c7a35879cb0",
+    "note": "燭台の形はどこまで単純な線に置き換えられているでしょう。"
+   },
+   {
+    "id": "Q28791012",
+    "title": "自画像",
+    "artist": "アルマン・ギヨマン",
+    "source": "https://commons.wikimedia.org/wiki/File:Armand_Guillaumin_-_Self-Portrait_-_Google_Art_Project.jpg",
+    "sha256": "0d78d226779070b37137ac16c0d152f4c9f354264916f92abff5cb37dd8b1feb",
+    "note": "頬や額の色を一つずつ拾ってみると、肌の表情が変わって見えます。"
+   }
+  ]
+ },
+ "Q11667775": {
+  "theme": "墨で描く山と人",
+  "works": [
+   {
+    "id": "Q123513080",
+    "title": "真山水図",
+    "artist": "雪舟",
+    "source": "https://commons.wikimedia.org/wiki/File:Lanscape_by_Sesshu_(Kosetsu_Museum_of_Art).jpg",
+    "sha256": "89faa9a95ba5cf41fc96b595bda8a03def5adedc936fe2e12ec75bee7e8f5d71",
+    "note": "手前の岩と遠くの山の墨の濃さを見比べてください。"
+   },
+   {
+    "id": "Q123514145",
+    "title": "踊布袋図",
+    "artist": "伝 梁楷・賛 大川普済",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotei_by_Liang_Kai_(Kosetsu_Museum_of_Art).jpg",
+    "sha256": "21f34afac736cf5c69433ddf262c6bf439f9b18f6b289e17bc863860d5053d3b",
+    "note": "衣の線をたどると踊りの重心はどこに見えるでしょう。"
+   },
+   {
+    "id": "Q112141087",
+    "title": "神武天皇御即位",
+    "artist": "中村不折",
+    "source": "https://commons.wikimedia.org/wiki/File:Nakamura_Fusetsu_-_The_enthronement_ceremony_of_Emperor_Jimmu.jpg",
+    "sha256": "f139cf1a7c9584575193d3badb607dac89cd86bd9e6234bdc76491d59540c6ab",
+    "note": "人物の並び方や姿勢が場面の雰囲気をどうつくるかに注目。"
+   }
+  ]
+ },
+ "Q9004920": {
+  "theme": "街角、港、宮殿の建築",
+  "works": [
+   {
+    "id": "Q110270384",
+    "title": "教会／パリの裏街",
+    "artist": "佐伯祐三",
+    "source": "https://commons.wikimedia.org/wiki/File:Saeki_Yuzo_-_Church%EF%BC%8FAlley_in_Paris_-_Google_Art_Project.jpg",
+    "sha256": "709dbcb3ce96669b3d03b6c4eb3c91bd52a17f5cb30e14a17e04fa7a19c694bf",
+    "note": "細い路地の奥へ、建物の輪郭をたどってみましょう。"
+   },
+   {
+    "id": "Q111127184",
+    "title": "汽船",
+    "artist": "佐伯祐三",
+    "source": "https://commons.wikimedia.org/wiki/File:SaekiY%C5%ABz%C5%8D-1926-Steamboat.png",
+    "sha256": "f6e8f85c786496f5b6b9c96a5c06bdc9c49a74b17e9bceee5c6dcecf2796119a",
+    "note": "船体の重みと周りの水や空の軽さを比べてください。"
+   },
+   {
+    "id": "Q110795826",
+    "title": "明皇避暑宮図",
+    "artist": "伝 郭忠恕",
+    "source": "https://commons.wikimedia.org/wiki/File:Guo_Zhongshu_-_Summer_Palace_of_Emperor_Ming_Huang_-_Google_Art_Project.jpg",
+    "sha256": "0a9ddd3e9ced2f6e719e89bdeff8ec0605320b2c739b47297383a03d45b49eae",
+    "note": "屋根や柱の細い線を追いながら、建物の間を歩く気分で眺めてください。"
+   }
+  ]
+ },
+ "Q4677150": {
+  "theme": "原田直次郎の観察と想像",
+  "works": [
+   {
+    "id": "Q112185917",
+    "title": "風景",
+    "artist": "原田直次郎",
+    "source": "https://commons.wikimedia.org/wiki/File:Harada_Naojir%C5%8D_-_Landscape.jpg",
+    "sha256": "d74507b638b74da6831fc8e1d8114fe6e21f094eabcce1dc066fbb7cbe687857",
+    "note": "遠くの景色へ視線を導く線を探してみてください。"
+   },
+   {
+    "id": "Q112189207",
+    "title": "上野東照宮",
+    "artist": "原田直次郎",
+    "source": "https://commons.wikimedia.org/wiki/File:Harada_Naojir%C5%8D_-_Ueno_T%C5%8Dsh%C5%8Dg%C5%AB.jpg",
+    "sha256": "31e53f2af6943f83897049ec03175e664f0a6372d8531d4301ce5145a9ae4b18",
+    "note": "木々の間に見える建築の細部に注目しましょう。"
+   },
+   {
+    "id": "Q112186086",
+    "title": "素戔嗚尊八岐大蛇退治画稿",
+    "artist": "原田直次郎",
+    "source": "https://commons.wikimedia.org/wiki/File:Harada_Naojir%C5%8D_-_Study_for_Susanoo-no-mikoto_Killing_Eight-Headed_Serpent.jpg",
+    "sha256": "d89a74180e77f3a5ce3e8a9d07d30733b415fbb08686425721c91ccd12ec3956",
+    "note": "下絵に残された線から、動きの大きな場面をどう組み立てたのか想像してみましょう。"
+   }
+  ]
+ },
+ "Q63828": {
+  "theme": "庭の緑とランプの灯り",
+  "works": [
+   {
+    "id": "Q27700844",
+    "title": "ドービニーの庭",
+    "artist": "フィンセント・ファン・ゴッホ",
+    "source": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_021.jpg",
+    "sha256": "0aea49b54efcc730b2d56eb942a6e09a4f6b2f7dcb4189cb26e270422321e65f",
+    "note": "花や草の場所ごとに、筆の向きがどう変わるかを見比べてください。"
+   },
+   {
+    "id": "Q115467974",
+    "title": "洋燈と二児童",
+    "artist": "黒田清輝",
+    "source": "https://commons.wikimedia.org/wiki/File:Lamp_and_Two_Children_by_Kuroda_Seiki_(Hiroshima_Museum_of_Art).jpg",
+    "sha256": "978568e3a95cf8aba3c9e8bcbc7c24570b0637f6b3684f11d743eff6d9e17b30",
+    "note": "ランプを中心に、子どもの顔や手に届く光を追いましょう。"
+   },
+   {
+    "id": "Q83179811",
+    "title": "ギカ公女",
+    "artist": "ジュール・パスキン",
+    "source": "https://commons.wikimedia.org/wiki/File:JulesPascin-1921-Princess_Ghika.png",
+    "sha256": "9aed76695a2df09cf696795d6a6c500e90b39fb3161e692b7031cb44c193c04c",
+    "note": "顔の描き方と衣服を描く線の違いを探してみてください。"
+   }
+  ]
+ },
+ "Q11586698": {
+  "theme": "青木繁の風景と物語",
+  "works": [
+   {
+    "id": "Q129711700",
+    "title": "農家",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1904-Farmhouses.png",
+    "sha256": "f5b1711148a77db7fe04300ef1d5b636a2aa894fd14968b9a090da2ea7c7d3ab",
+    "note": "家の屋根がつくる形を、周囲の景色から拾ってみてください。"
+   },
+   {
+    "id": "Q129814100",
+    "title": "光明皇后",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1905-Empress_K%C5%8Dmy%C5%8D.png",
+    "sha256": "18e497fd5f28e51f251f91f274db2c124753f837727a073ad0c88232b572cda6",
+    "note": "表情と衣服の描き方から、どんな人物像を伝えようとしたのか考えてみましょう。"
+   },
+   {
+    "id": "Q129814565",
+    "title": "雪解の川",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1906-River_of_Thaw.png",
+    "sha256": "ee0e15f95788026986875954f57207bd5675d4ba8482b0d5edbb817898631b13",
+    "note": "岸辺の色と川面を見比べ、季節の移り変わりを探してください。"
+   }
+  ]
+ },
+ "Q11289011": {
+  "theme": "木陰、水辺、静物の手触り",
+  "works": [
+   {
+    "id": "Q115325615",
+    "title": "木かげ",
+    "artist": "黒田清輝",
+    "source": "https://commons.wikimedia.org/wiki/File:Under_the_Shade_of_a_Tree_by_Kuroda_Seiki_(Woodone_Museum_of_Art).png",
+    "sha256": "2c6b32e9b77e9f7389c3f430bd6c513f467cd2f27e248aab6a89074d4215d7c6",
+    "note": "木漏れ日の中にある明るい色を探してみましょう。"
+   },
+   {
+    "id": "Q129811671",
+    "title": "風景",
+    "artist": "青木繁",
+    "source": "https://commons.wikimedia.org/wiki/File:AokiShigeru-1910-Landscape.png",
+    "sha256": "657d90d706af54f6b3d98bc2b55402271be0cd2545e505107e0537dd416d3e33",
+    "note": "近くと遠くで筆の跡の大きさがどう変わるかに注目。"
+   },
+   {
+    "id": "Q124401877",
+    "title": "かます",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1943-Barracuda.png",
+    "sha256": "d91fd16e68d6a067a4ba2b49a8d207821183d2c6cae33e0ff8587f09b4a8e377",
+    "note": "魚の細長い姿と背景の空間の取り方を見てみましょう。"
+   }
+  ]
+ },
+ "Q3330773": {
+  "theme": "靉光が描く花と人物",
+  "works": [
+   {
+    "id": "Q124400263",
+    "title": "ダリア",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1941-Dahlias.png",
+    "sha256": "9faf458760387e7092f189a76e384ef6c26b2f051dac6d337ce2b75c1c343025",
+    "note": "花びらの重なりを、色の濃淡に沿って見てください。"
+   },
+   {
+    "id": "Q124400181",
+    "title": "末広一一氏の像",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1941-Portrait_of_Mr_Suehiro_Ichi-ichi.png",
+    "sha256": "20d4b065017ed916fa35837fb70e51350704fd3d88bb4251623b2cde4fcfd979",
+    "note": "視線が集まる顔の周りで、どの部分が強く描かれているでしょう。"
+   },
+   {
+    "id": "Q124400210",
+    "title": "瓶花",
+    "artist": "靉光",
+    "source": "https://commons.wikimedia.org/wiki/File:Aimitsu-1941-Flowers_in_Pot.png",
+    "sha256": "c889419decec93d0b5f6f0293c048a278b7cef10f8929e0a0d9966a6c2bf8a0d",
+    "note": "器から花へと目を移し、量感の表し方を比べてみましょう。"
+   }
+  ]
+ },
+ "Q10854956": {
+  "theme": "霧島からフランスの河畔へ",
+  "works": [
+   {
+    "id": "Q140665217",
+    "title": "霧島遠望 和田英作筆",
+    "artist": "和田英作",
+    "source": "https://commons.wikimedia.org/wiki/File:Distant_View_from_Kirishima_by_Wada_Eisaku_(Kagoshima_City_Museum_of_Art).jpg",
+    "sha256": "e7809af06a452f9287d32075b6ee83b544aa17d8f7f5dc9df72a40ee81b5acb9",
+    "note": "空と山が接する稜線に沿って、遠くの色を追ってみましょう。"
+   },
+   {
+    "id": "Q140194096",
+    "title": "達磨 和田英作筆",
+    "artist": "和田英作",
+    "source": "https://commons.wikimedia.org/wiki/File:Daruma_by_Wada_Eisaku_(Kagoshima_City_Museum_of_Art).jpg",
+    "sha256": "8da3bcfcc03ec98d45a390c4140e3d968fc243e97fc6c19caeca7e2c75b4f1c4",
+    "note": "目と眉、衣の線の強弱を見比べてください。"
+   },
+   {
+    "id": "Q124425586",
+    "title": "サン=マメスのロワン河畔の風景",
+    "artist": "アルフレッド・シスレー",
+    "source": "https://commons.wikimedia.org/wiki/File:Paysage-au-bord-du-Loing-%C3%A0-Saint-Mamm%C3%A8s.jpg",
+    "sha256": "eed3d4317c0d03b56491896e317e4e55a068100fdfe936acd4bd416a3e710da0",
+    "note": "岸と川面を同時に眺めて、光の移り方を追ってみましょう。"
+   }
+  ]
+ },
+ "Q11432891": {
+  "theme": "白い花と港町の光",
+  "works": [
+   {
+    "id": "Q105445276",
+    "title": "白いコルサージュの女",
+    "artist": "ピエール・ボナール",
+    "source": "https://commons.wikimedia.org/wiki/File:PierreBonnard-1922-A_Woman_with_a_White_Corsage.png",
+    "sha256": "4c729aa8b69e7ee55333e2f88e05d31a2feb8ffa9f0444f19192c15112258c42",
+    "note": "白い花に視線が向かうように、周りにどんな色が置かれているでしょう。"
+   },
+   {
+    "id": "Q111802828",
+    "title": "マルセイユ港冬景色",
+    "artist": "アルベール・マルケ",
+    "source": "https://commons.wikimedia.org/wiki/File:AlbertMarquet-UnknownDate-View_of_Marseille_Harbor_in_Winter.png",
+    "sha256": "769a01fb39ef54c23ff5b317c99c173d16ce5454af488e36982f4609f36b842c",
+    "note": "港を見下ろす視点から、船や建物の大きさを比べてみてください。"
+   },
+   {
+    "id": "Q124436370",
+    "title": "ポルクロールの小舟",
+    "artist": "アルベール・マルケ",
+    "source": "https://commons.wikimedia.org/wiki/File:AlbertMarquet-UnknownDate-Small_Boat_at_Porquerolles_Bay.png",
+    "sha256": "140bbefe7d50b272d81cc0d270b1fd73c007da60bbff87ee7205fc3d968debe1",
+    "note": "舟の輪郭と水面の揺れを描く線の違いに注目。"
+   }
+  ]
+ }
+}

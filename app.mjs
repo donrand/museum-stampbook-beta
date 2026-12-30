@@ -1,19 +1,32 @@
 import {home} from './news.mjs'
 import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
-import {settings} from './backup.mjs'
+import {memberHeader,nickname,setNickname} from './member.mjs'
+import {transferPanel} from './transfer.mjs'
+import {gacha} from './gacha.mjs'
 import {esc,$,notice,stamp} from './ui.mjs'
-import {filterMuseums,nearbyMuseums,hasCoordinates,regionalPicks,eligibleDestination} from './search.mjs'
+import {filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',mode='一覧',limit=36
 import {record,book,regions,calendar,discardDraft} from './book.mjs'
-import {snapshot} from './store.mjs'
+import {snapshot,toggleWanted} from './store.mjs'
+let tab='スタンプ帳'
+function go(next){
+ page=next
+ render()
+ window.scrollTo(0,0)
+}
+async function saveFeatured(m,button){
+ if(!modeInfo.canWrite)return notice(modeInfo.reason)
+ button.disabled=true
+ try{await toggleWanted(m);await sync();if(button.isConnected)render()}
+ catch{button.disabled=false;notice('保存を確認できませんでした。再読み込みしてください。')}
+}
+
 let statusFilter='',page='ホーム',readable=false,modeInfo=storageMode(window,false)
-const regionKey='museum-stampbook:home-prefecture'
-let recommendationPref='',randomMuseum=null
-let savedOnly=false,previousPick=null
+let savedOnly=false
 let savedIds=new Set(),visitedIds=new Set()
 let nearbyCenter=null,nearbyRadius=30,locating=false,locationMessage='',locationRequest=0
 const lookup=q=>items.find(x=>x.qid===q)||state.wanted.find(x=>x.qid===q)||state.visits.find(x=>x.qid===q)
@@ -32,22 +45,30 @@ async function sync(){
  }
 }
 function render(){
- const labels=['ホーム','探す','スタンプ帳','行きたい','履歴','設定']
+ const labels=['ホーム','探す','マイページ']
  $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'">'+s+'</button>').join('')
- for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{page=b.textContent;render();window.scrollTo(0,0)}
+ for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.textContent)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
- else if(page==='ホーム')home(view,items,prefs,state,readable)
+ else if(page==='ホーム')home(view,items,prefs,state,readable,saveFeatured)
  else if(page==='探す')search()
- else if(page==='設定')settings(view,sync,modeInfo.canWrite)
- else if(!readable)view.textContent='保存状態を確認できません。再読込してください。'
- else {
-  view.innerHTML='<div class="hero">'+book(page,state,lookup,card)+'</div>'
-  if(page==='スタンプ帳')view.querySelector('.grid').insertAdjacentHTML('beforebegin',regions(items,prefs,state.visits))
-  if(page==='履歴'){
-   view.querySelector('h1').insertAdjacentHTML('afterend','<section id="calendar" aria-label="訪問カレンダー"></section>')
-   calendar($('#calendar'),state.visits,lookup,card)
-  }
+ else if(!readable){
+  view.innerHTML='<p>この端末の記録を読み取れません。ブラウザの保存設定を確認してください。</p><button id="retry">再読込</button>'
+  $('#retry').onclick=()=>sync().catch(()=>{}).then(render)
+ }else mypage()
+}
+function mypage(){
+ view.innerHTML='<div class="book">'+book(tab,state,lookup,card)+'</div><section id="transfer"></section>'
+ if(tab==='スタンプ帳')view.querySelector('.grid').insertAdjacentHTML('beforebegin',regions(items,prefs,state.visits))
+ if(tab==='履歴'){
+  view.querySelector('.book h2').insertAdjacentHTML('afterend','<section id="calendar" aria-label="訪問カレンダー"></section>')
+  calendar($('#calendar'),state.visits,lookup,card)
  }
+ memberHeader(view,{state,items,tab,select:t=>{tab=t;render()}})
+ transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{
+  await sync().catch(()=>{})
+  go('マイページ')
+  notice(message)
+ }})
 }
 const state={visits:[],wanted:[]}
 const statusLabels={review:'再開状況を確認中',temporarily_closed:'休館中',closed:'閉館',relocated:'移転先を確認してください'}
@@ -68,48 +89,26 @@ function card(m){
   <span><small>${museumLabel(m)}</small><b>${esc(m.name)}</b>
   <span class="markers">${markers(m.qid)}</span></span><em>›</em></button>`
 }
-function pickMuseum(destinations,previous){
- const pool=destinations.length>1?destinations.filter(m=>m.qid!==previous?.qid):destinations
- return pool[Math.floor(Math.random()*pool.length)]
-}
-function renderRecommendations(){
- const picks=regionalPicks(items,recommendationPref,state.visits,state.wanted,today())
- $('#regional-museums').innerHTML=recommendationPref?(picks.map(card).join('')||'<p>現在この地域のおすすめはありません。</p>'):''
-}
-function renderDiscovery(expanded){
- const destinations=items.filter(eligibleDestination)
- $('.nearby-controls').insertAdjacentHTML('afterend',`<details id="discovery-panel" ${expanded?'open':''}>
-  <summary>地域のおすすめ・全国からランダムに選ぶ</summary>
-  <div class="discovery">
-  <section><h2>地域のおすすめ</h2>
-   <label for="recommendation-pref">登録する都道府県</label>
-   <select id="recommendation-pref"><option value="">選択してください</option>${Object.keys(prefs).sort().map(code=>`<option value="${esc(code)}">${esc(prefs[code])}</option>`).join('')}</select>
-   <p id="region-status" role="status"></p><div id="regional-museums" aria-live="polite"></div>
-  </section>
-  <section><h2>全国からランダムに選ぶ</h2>
-   <button id="draw-museum" class="primary" ${destinations.length?'':'disabled'}>次に行く館を引く</button>
-   <div id="random-museum" aria-live="polite"></div>
-  </section>
-  </div>
- </details>`)
- const select=$('#recommendation-pref'), random=$('#random-museum')
- select.value=recommendationPref
- const showRandom=()=>{random.innerHTML=randomMuseum?card(randomMuseum):''}
- select.onchange=()=>{
-  recommendationPref=select.value
-  try{
-   if(recommendationPref)localStorage.setItem(regionKey,recommendationPref)
-   else localStorage.removeItem(regionKey)
-   $('#region-status').textContent=recommendationPref?'地域を保存しました。':'地域の登録を解除しました。'
-  }catch{$('#region-status').textContent='地域を保存できませんでした。この画面では選んだ地域を表示します。'}
-  renderRecommendations()
+function refreshCards(){
+ if(page!=='探す')return render()
+ if(statusFilter||savedOnly)results()
+ for(const button of view.querySelectorAll('.card[data-q]')){
+  button.querySelector('.markers').innerHTML=markers(button.dataset.q)
  }
- $('#draw-museum').onclick=()=>{
-  randomMuseum=pickMuseum(destinations,randomMuseum)
-  showRandom()
- }
- renderRecommendations()
- showRandom()
+}
+function openGacha(pool,scope){
+ dialog.dataset.q=''
+ dialog.oncancel=null
+ gacha($('#sheet'),{pool,scope,label:museumLabel,detail,
+  isVisited:q=>visitedIds.has(q),isWanted:q=>savedIds.has(q),close:()=>dialog.close(),
+  want:async m=>{
+   if(!modeInfo.canWrite)throw Error(modeInfo.reason)
+   if(!savedIds.has(m.qid))await toggleWanted(m)
+   await sync()
+   refreshCards()
+  }})
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
 }
 function detail(m){
  $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2></div><div id="record"></div><div id="guide"></div>'
@@ -117,14 +116,7 @@ function detail(m){
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
  if(modeInfo.canWrite)record(m,state,async()=>{
   await sync()
-  if(page!=='探す')render()
-  else{
-   renderRecommendations()
-   if(statusFilter||savedOnly)results()
-   for(const button of view.querySelectorAll('.card[data-q]')){
-    button.querySelector('.markers').innerHTML=markers(button.dataset.q)
-   }
-  }
+  refreshCards()
   if(dialog.open&&dialog.dataset.q===m.qid)detail(m)
  })
  else $('#record').textContent=modeInfo.reason
@@ -138,13 +130,11 @@ function results(){
  const matches=filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null)
  const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):matches
  const destinations=filtered.filter(eligibleDestination)
- const draw=$('#draw-results')
+ const draw=$('#open-gacha')
+ const narrowed=query||pref||statusFilter||nearbyCenter||savedOnly
  draw.disabled=!destinations.length
- draw.onclick=()=>{
-  previousPick=pickMuseum(destinations,previousPick)
-  detail(previousPick)
- }
- $('#reset-search').hidden=!(query||pref||statusFilter||nearbyCenter||savedOnly)
+ draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から、1館が出ます。')
+ $('#reset-search').hidden=!narrowed
  const out=$('#results')
  const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0
  $('#missing-coordinates').textContent=missing?('位置未確認の'+missing+'館は距離を計算できません。「距離条件を解除」で表示できます。'):''
@@ -224,7 +214,6 @@ function resetSearch(){
  $('.fields input').focus()
 }
 function search(){
- const discoveryExpanded=$('#discovery-panel')?.open
  if(!readable)savedOnly=false
  view.innerHTML=`<div class="search-heading">
   <h1>美術館を探す</h1>
@@ -242,7 +231,7 @@ function search(){
     <option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option>
    </select>
   </div>
-  <button id="draw-results">検索結果から1館引く</button>
+  <button id="open-gacha">美術館ガチャを回す</button>
   <div class="tabs"><button>一覧</button><button>地図</button></div>
  </div>
  <div id="results"></div>`
@@ -267,7 +256,6 @@ function search(){
   results()
  }
  $('#reset-search').onclick=resetSearch
- renderDiscovery(discoveryExpanded)
  const radius=$('#nearby-radius')
  radius.value=nearbyRadius
  radius.onchange=()=>{nearbyRadius=Number(radius.value);limit=36;results()}
@@ -303,10 +291,6 @@ async function load(){
    if(!r.ok)throw Error()
    return r.json()
   }))
-  try{
-   const saved=localStorage.getItem(regionKey)
-   if(Object.hasOwn(prefs,saved))recommendationPref=saved
-  }catch{}
   $('#date').textContent='　'+items[0].asOf+' 取得'
   await sync().catch(()=>{})
   render()
@@ -319,6 +303,15 @@ async function load(){
  }
 }
 load()
+let homeDay=today()
+function refreshDay(){
+ if(homeDay!==today()&&!dialog.open){
+  homeDay=today()
+  if(page==='ホーム')render()
+ }
+}
+document.addEventListener('visibilitychange',refreshDay)
+setInterval(refreshDay,30000)
 
 async function offlineSetup(){
  const info=$('#offline')

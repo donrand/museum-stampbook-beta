@@ -1,3 +1,4 @@
+import {spotlight} from './feature.mjs'
 import {esc} from './ui.mjs'
 import {today,validDay} from './visits.mjs'
 
@@ -23,9 +24,10 @@ const facade=`<svg viewBox="0 0 420 240" aria-hidden="true">
  <path d="M15 45l9 4 11-8m12-16 9 5 9-8m42 18 7 4 8-6" stroke="#eddfbc" stroke-width="2" fill="none"/>
  </svg>`
 const external='target="_blank" rel="noopener noreferrer"'
-export async function home(view,items,prefs,state,readable){
+export async function home(view,items,prefs,state,readable,save){
  const index=new Map(items.map(m=>[m.qid,m]))
- view.innerHTML='<section class="news"><div class="mast"><div><small>ART NEWS　 /　 JAPAN</small><h1>美術館ニュース</h1></div><button id="browse">美術館を探す →</button></div><div id="stories" role="status">新着情報を読み込んでいます…</div></section>'
+ view.innerHTML='<section class="news"><div class="mast"><div><small>DAILY MUSEUM　 /　 JAPAN</small><h1>今日のおすすめ美術館</h1></div><button id="browse">美術館を探す →</button></div><section id="spotlight">作品を読み込んでいます…</section><h2 class="news-title">美術館ニュース</h2><div id="stories" role="status">新着情報を読み込んでいます…</div></section>'
+ spotlight(view.querySelector('#spotlight'),items,prefs,state,save)
  const box=view.querySelector('#stories')
  view.querySelector('#browse').onclick=()=>document.querySelector('nav [data-page="探す"]').click()
  const controller=new AbortController()
@@ -38,8 +40,8 @@ export async function home(view,items,prefs,state,readable){
   if(!Array.isArray(data.items)||!validDay(data.updated))throw Error()
  }catch{
   if(box.isConnected){
-   box.innerHTML='<p>ニュースを取得できません。美術館の検索とスタンプ帳は引き続き利用できます。</p><button>再試行</button>'
-   box.querySelector('button').onclick=()=>home(view,items,prefs,state,readable)
+   box.innerHTML='<p>ニュースを取得できません。美術館の検索は引き続き利用できます。</p><button>再試行</button>'
+   box.querySelector('button').onclick=()=>home(view,items,prefs,state,readable,save)
   }
   return
  }finally{clearTimeout(timer)}

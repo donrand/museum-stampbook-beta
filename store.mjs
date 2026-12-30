@@ -34,8 +34,7 @@ export const toggleWanted=({qid,name})=>transaction('readwrite',(_,w)=>{
  const req=w.get(qid)
  req.onsuccess=()=>req.result?w.delete(qid):w.put({qid,name})
 })
-export const replaceAll=({visits,wanted})=>transaction('readwrite',(v,w)=>{
- v.clear();w.clear()
+export const addAll=({visits,wanted})=>transaction('readwrite',(v,w)=>{
  for(const item of visits)v.add(item)
- for(const item of wanted)w.add(item)
+ for(const item of wanted)w.put(item)
 })

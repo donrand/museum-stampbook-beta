@@ -8,26 +8,6 @@ export function filterMuseums(items,query,pref,status='',visits=[],saved=null){
 export const hasCoordinates=m=>Number.isFinite(m.lat)&&Number.isFinite(m.lon)
 export const eligibleDestination=m=>!m.status||m.status==='open'||m.status==='unknown'
 
-export function regionalPicks(items,pref,visits,wanted,day){
- if(!pref)return []
- const visited=new Set(visits.map(v=>v.qid))
- const saved=new Set(wanted.map(m=>m.qid))
- const groups=[[],[],[]]
- for(const museum of items){
-  if(museum.pref!==pref||!eligibleDestination(museum))continue
-  const rank=visited.has(museum.qid)?2:saved.has(museum.qid)?0:1
-  groups[rank].push(museum)
- }
- const dayNumber=Math.floor(Date.parse(day)/86400000)
- const picks=[]
- for(const group of groups){
-  for(let i=0;i<group.length&&picks.length<3;i++){
-   picks.push(group[(dayNumber+i)%group.length])
-  }
- }
- return picks
-}
-
 const radians=degrees=>degrees*Math.PI/180
 export function nearbyMuseums(items,{latitude,longitude},radiusKm){
  const originLat=radians(latitude)
