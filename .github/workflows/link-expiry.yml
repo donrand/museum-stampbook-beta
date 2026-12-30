@@ -1,0 +1,15 @@
+name: Link expiry
+on:
+  schedule:
+    - cron: '23 22 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for links that expire within 14 days
+        run: python3 .github/expiry.py data/guide.json
