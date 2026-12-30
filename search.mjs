@@ -1,9 +1,31 @@
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
-export function filterMuseums(items,query,pref,status='',visits=[],saved=null){
+export function filterMuseums(items,query,pref,status='',visits=[],saved=null,city=''){
  const key=normalize(query)
  const seen=new Set(visits.map(v=>v.qid))
- return items.filter(x=>(!saved||saved.has(x.qid))&&(!pref||x.pref===pref)&&normalize(x.name).includes(key)&&
+ return items.filter(x=>(!saved||saved.has(x.qid))&&(!pref||x.pref===pref)&&(!city||x.cityCode===city)&&
+  (normalize(x.name).includes(key)||normalize(x.address||'').includes(key))&&
   (!status||seen.has(x.qid)===(status==='visited')))
+}
+export function withPlaces(items,places){
+ return items.map(m=>{
+  const p=places[m.qid]
+  return p?{...m,city:p.city,cityCode:p.code,address:p.address,addressLevel:p.level||'full'}:m
+ })
+}
+// 全国地方公共団体コード順。北から並び、同じ市区町村の館が続く。
+export function sortByCity(items){
+ const key=m=>m.cityCode||(m.pref?m.pref+'999':'99999')
+ return [...items].sort((a,b)=>key(a).localeCompare(key(b))||a.name.localeCompare(b.name,'ja'))
+}
+export function cities(items,pref){
+ const rows=new Map()
+ for(const m of items){
+  if(m.pref!==pref||!m.cityCode)continue
+  const row=rows.get(m.cityCode)||{code:m.cityCode,name:m.city,count:0}
+  row.count++
+  rows.set(m.cityCode,row)
+ }
+ return [...rows.values()].sort((a,b)=>a.code.localeCompare(b.code))
 }
 export const hasCoordinates=m=>Number.isFinite(m.lat)&&Number.isFinite(m.lon)
 export const eligibleDestination=m=>!m.status||m.status==='open'||m.status==='unknown'

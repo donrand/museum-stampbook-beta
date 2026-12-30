@@ -20,7 +20,7 @@ small,footer{font-size:12px;color:#676e64;letter-spacing:.08em}
 h1,h2{margin:4px 0 8px;line-height:1.45;overflow-wrap:anywhere}
 h1{font-size:clamp(30px,4vw,44px);letter-spacing:.08em}
 .fields input{flex:1;width:0}
-.fields select{width:28%;min-width:132px}
+.fields select{width:21%;min-width:132px}
 .fields>*{height:54px}
 .search-heading{margin:30px 0 20px}
 .search-heading h1{font-size:clamp(26px,3vw,36px)}
@@ -58,9 +58,16 @@ dialog::backdrop{background:#172e28a6}
 .identity{text-align:center;padding:12px 0 18px}
 .identity .stamp{width:108px;margin-bottom:10px}
 .maps{grid-template-columns:1.3fr 1fr}
-#map svg{display:block;width:100%;aspect-ratio:1;touch-action:none;background:#e7eee9;border-radius:12px;cursor:grab}
-#map circle{fill:#275e51;r:var(--radius);cursor:pointer}
+#map svg{display:block;width:100%;aspect-ratio:1;touch-action:none;background:#dce8ec;border-radius:12px;cursor:grab}
+#map .land{fill:#fbf8ec;stroke:#9fb3a5;stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .land.chosen{fill:#f6e3c2}
+#map circle{fill:#275e51;stroke:#fffdf8;stroke-width:.7px;vector-effect:non-scaling-stroke;r:var(--radius);cursor:pointer}
 #map circle:hover{fill:var(--red)}
+#map .here{pointer-events:none}
+#map .here .dot{fill:#1a73e8;stroke:white;stroke-width:2.5px;r:calc(var(--radius)*1.5)}
+#map .here .halo{fill:#1a73e8;stroke:none;opacity:.22;r:calc(var(--radius)*3.6)}
+#map-status:empty{display:none}
+.address{margin:10px 0 0;font-size:15px;overflow-wrap:anywhere}
 .controls{margin-bottom:10px}
 #near{max-height:510px;overflow:auto}
 #status:not(:empty){padding:14px 0;color:var(--red)}
@@ -83,7 +90,7 @@ form{scroll-margin-block:18px}
  .search-heading{margin:18px 0 14px}
  .nearby-controls button{font-size:14px;padding:9px 12px}
  .search-actions{gap:8px;padding-top:12px}
- #open-gacha{order:3;width:100%;padding:9px}
+ #open-gacha{flex:1;margin:0;padding:9px}
  .card>span{min-width:0}
  nav button{padding:8px 2px;font-size:clamp(12px,3.5vw,14px)}
  .fields{gap:6px}
@@ -105,7 +112,7 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .days span{line-height:44px}
 .days button{padding:0;color:white;background:var(--red);border-radius:50%;width:44px;justify-self:center}
 #calendar [aria-live]{font-size:14px;text-align:center}
-@media(max-width:420px){.stats{gap:4px;font-size:13px}.stats select{max-width:95px}.tabs{flex-shrink:0}.tabs button{padding-inline:9px}#calendar{padding:8px}}
+@media(max-width:420px){.stats{gap:4px;font-size:13px}.tabs{flex-shrink:0}.tabs button{padding-inline:9px}#calendar{padding:8px}}
 #guide p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:0;border-top:1px solid var(--line);padding:6px 0}
 #guide a{display:inline-block;padding:10px 0;font-weight:600}
 #guide small{overflow-wrap:anywhere;letter-spacing:0}
@@ -255,3 +262,5 @@ summary{cursor:pointer;text-align:center;padding:12px}
 @keyframes base{to{transform:translateY(18px);opacity:0}}
 @keyframes press{from{transform:scale(2.2) rotate(-24deg);opacity:0}}
 @keyframes rise{from{transform:translateY(12px);opacity:0}}
+#order{font-size:14px;padding:8px;min-height:44px}
+@media(max-width:660px){.fields{flex-wrap:wrap}.fields input{flex:1 0 100%}.fields select{flex:1 1 0;width:0}.stats{width:100%}.stats select{flex:1}}

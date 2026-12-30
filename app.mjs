@@ -5,11 +5,11 @@ import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
 import {gacha} from './gacha.mjs'
 import {esc,$,notice,stamp} from './ui.mjs'
-import {filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 const view=$('#view'),dialog=$('dialog')
-let items=[],prefs={},query='',pref='',mode='一覧',limit=36
+let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
 import {record,book,regions,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳'
@@ -28,6 +28,7 @@ async function saveFeatured(m,button){
 let statusFilter='',page='ホーム',readable=false,modeInfo=storageMode(window,false)
 let savedOnly=false
 let savedIds=new Set(),visitedIds=new Set()
+let myPosition=null,outline=null,focusPosition=false
 let nearbyCenter=null,nearbyRadius=30,locating=false,locationMessage='',locationRequest=0
 const lookup=q=>items.find(x=>x.qid===q)||state.wanted.find(x=>x.qid===q)||state.visits.find(x=>x.qid===q)
 async function sync(){
@@ -73,7 +74,7 @@ function mypage(){
 const state={visits:[],wanted:[]}
 const statusLabels={review:'再開状況を確認中',temporarily_closed:'休館中',closed:'閉館',relocated:'移転先を確認してください'}
 function museumLabel(m){
- const labels=[prefs[m.pref]||'地域未確認']
+ const labels=[(prefs[m.pref]||'地域未確認')+(m.city?' '+m.city:'')]
  if(m.distanceKm!=null)labels.push('約 '+m.distanceKm.toFixed(1)+' km')
  if(statusLabels[m.status])labels.push(statusLabels[m.status])
  return esc(labels.join(' · '))
@@ -110,8 +111,13 @@ function openGacha(pool,scope){
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
+function addressBlock(m){
+ if(!m.address)return '<p class="address">住所未確認<small>公式サイトなどでご確認ください</small></p>'
+ const note={town:'番地は未確認です（位置情報から推定した町名）',city:'市区町村まで確認できています'}[m.addressLevel]
+ return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
+}
 function detail(m){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2></div><div id="record"></div><div id="guide"></div>'
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
  if(modeInfo.canWrite)record(m,state,async()=>{
@@ -127,11 +133,12 @@ function detail(m){
  dialog.scrollTop=0
 }
 function results(){
- const matches=filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null)
- const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):matches
+ const matches=filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city)
+ const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):matches
  const destinations=filtered.filter(eligibleDestination)
+ $('#order').disabled=!!nearbyCenter
  const draw=$('#open-gacha')
- const narrowed=query||pref||statusFilter||nearbyCenter||savedOnly
+ const narrowed=query||pref||city||statusFilter||nearbyCenter||savedOnly
  draw.disabled=!destinations.length
  draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から、1館が出ます。')
  $('#reset-search').hidden=!narrowed
@@ -157,13 +164,31 @@ function results(){
  }else{
   const other=unmapped.length?'<details><summary>地図にない '+unmapped.length+' 館から選ぶ</summary>'+unmapped.map(card).join('')+'</details>':''
   out.innerHTML='<div class="maps"><div id="map"></div><div><div id="near"></div>'+other+'</div></div>'
+  const fit=focusPosition?'position':pref||query||city||savedOnly||nearbyCenter?'items':'japan'
+  if(outline)focusPosition=false
   drawMap($('#map'),filtered,near=>{
    if(near.length===1)detail(near[0])
    else $('#near').innerHTML=near.map(card).join('')
-  })
+  },{outline,pref,position:myPosition,fit,locate:()=>requestLocation(false)})
+  mapStatus()
+  if(!outline)loadOutline()
  }
 }
+let outlineRequest=null
+function loadOutline(){
+ outlineRequest??=fetch('./data/japan.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+  outline=data
+  if($('#map svg'))results()
+ }).catch(()=>{outlineRequest=null;if($('#map-status'))$('#map-status').textContent='日本地図を読み込めませんでした。館の位置だけを表示しています。'})
+}
+function mapStatus(){
+ const el=$('#map-status')
+ if(!el)return
+ el.textContent=locationMessage||(myPosition?'青い印が現在地です。':'')
+ $('#locate').disabled=locating
+}
 function updateLocationControls(){
+ mapStatus()
  const button=$('#find-nearby')
  if(!button)return
  button.disabled=locating
@@ -179,7 +204,8 @@ function clearLocation(){
  locationMessage=''
  limit=36
 }
-function requestLocation(){
+// filter=falseのときは地図に現在地を示すだけで、検索結果は絞り込まない。
+function requestLocation(filter=true){
  if(locating)return
  if(!navigator.geolocation){
   locationMessage='このブラウザでは位置情報を利用できません。都道府県で検索できます。'
@@ -192,7 +218,9 @@ function requestLocation(){
  updateLocationControls()
  navigator.geolocation.getCurrentPosition(({coords})=>{
   if(request!==locationRequest)return
-  nearbyCenter=coords
+  myPosition=coords
+  focusPosition=true
+  if(filter)nearbyCenter=coords
   locating=false
   locationMessage=''
   limit=36
@@ -207,7 +235,7 @@ function requestLocation(){
  },{timeout:10000,maximumAge:0})
 }
 function resetSearch(){
- query=pref=statusFilter=''
+ query=pref=city=statusFilter=''
  savedOnly=false
  clearLocation()
  search()
@@ -220,16 +248,18 @@ function search(){
   <p>スタンプは館の詳細から押せます。位置情報は不要です。</p>
  </div>
  <div class="fields">
-  <input aria-label="館名" type="search" placeholder="美術館名で検索">
+  <input aria-label="館名・市区町村" type="search" placeholder="館名・市区町村で検索">
   <select aria-label="都道府県"><option value="">全国すべて</option>
    ${Object.keys(prefs).sort().map(c=>`<option value="${esc(c)}">${esc(prefs[c])}</option>`).join('')}
   </select>
+  <select id="city" aria-label="市区町村"></select>
  </div>
  <div class="row search-actions">
   <div class="stats"><b id="count" role="status"></b>
    <select id="visitFilter" aria-label="訪問状況">
     <option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option>
    </select>
+   <select id="order" aria-label="並び順"><option value="name">館名順</option><option value="city">市区町村順</option></select>
   </div>
   <button id="open-gacha">美術館ガチャを回す</button>
   <div class="tabs"><button>一覧</button><button>地図</button></div>
@@ -259,7 +289,7 @@ function search(){
  const radius=$('#nearby-radius')
  radius.value=nearbyRadius
  radius.onchange=()=>{nearbyRadius=Number(radius.value);limit=36;results()}
- $('#find-nearby').onclick=requestLocation
+ $('#find-nearby').onclick=()=>requestLocation()
  $('#stop-nearby').onclick=()=>{
   clearLocation()
   updateLocationControls();results();$('#find-nearby').focus()
@@ -272,7 +302,17 @@ function search(){
  filter.onchange=()=>{statusFilter=filter.value;limit=36;results()}
  input.value=query;select.value=pref
  input.oninput=()=>{query=input.value;limit=36;results()}
- select.onchange=()=>{pref=select.value;limit=36;results()}
+ const citySelect=$('#city'),orderSelect=$('#order')
+ function showCities(){
+  citySelect.disabled=!pref
+  citySelect.innerHTML='<option value="">'+(pref?'市区町村すべて':'市区町村（県を選択）')+'</option>'+cities(items,pref).map(c=>'<option value="'+c.code+'">'+esc(c.name)+'（'+c.count+'）</option>').join('')
+  citySelect.value=city
+ }
+ showCities()
+ citySelect.onchange=()=>{city=citySelect.value;limit=36;results()}
+ orderSelect.value=order
+ orderSelect.onchange=()=>{order=orderSelect.value;limit=36;results()}
+ select.onchange=()=>{pref=select.value;city='';showCities();limit=36;results()}
  for(const b of document.querySelectorAll('.tabs button')){
   b.classList.toggle('on',mode===b.textContent)
   b.setAttribute('aria-pressed',String(mode===b.textContent))
@@ -291,6 +331,10 @@ async function load(){
    if(!r.ok)throw Error()
    return r.json()
   }))
+  try{
+   const r=await fetch('./data/places.json',{cache:'no-cache'})
+   if(r.ok)items=withPlaces(items,await r.json())
+  }catch{}
   $('#date').textContent='　'+items[0].asOf+' 取得'
   await sync().catch(()=>{})
   render()

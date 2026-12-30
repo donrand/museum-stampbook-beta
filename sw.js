@@ -1,10 +1,10 @@
 // The external guide has expiry and revocation rules. Never cache it here.
 const files=['member.mjs','transfer.mjs','gacha.mjs','feature.mjs','data/works.json','news.mjs','index.html','style.css','app.mjs','backup.mjs','book.mjs','capabilities.mjs',
  'guide.mjs','map.mjs','search.mjs','store.mjs','ui.mjs','visits.mjs',
- 'data/prefs.json','data/museums.json','manifest.webmanifest','icon192.png','icon512.png']
+ 'data/prefs.json','data/places.json','data/japan.json','data/museums.json','manifest.webmanifest','icon192.png','icon512.png']
 const scope=self.registration.scope
 const prefix='stampbook:'+scope+':'
-const version=prefix+'8.0'
+const version=prefix+'9.0'
 const allowed=new Set(files.map(path=>new URL(path,scope).href))
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])))
