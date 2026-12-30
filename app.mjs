@@ -6,7 +6,8 @@ import {transferPanel} from './transfer.mjs'
 import {gacha} from './gacha.mjs'
 import {keepsake,badge} from './keepsake.mjs'
 import {added} from './awards.mjs'
-import {esc,$,notice,stamp} from './ui.mjs'
+import {history,wishlist} from './shelf.mjs'
+import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
 import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
@@ -22,6 +23,7 @@ function go(next){
 }
 async function saveFeatured(m,button){
  if(!modeInfo.canWrite)return notice(modeInfo.reason)
+ if(keepMemo(state.wanted,m.qid))return
  button.disabled=true
  try{await toggleWanted(m);await sync();if(button.isConnected)render()}
  catch{button.disabled=false;notice('保存を確認できませんでした。再読み込みしてください。')}
@@ -60,16 +62,19 @@ function render(){
  }else mypage()
 }
 function mypage(){
- view.innerHTML='<div class="book">'+book(tab,state,lookup,card)+'</div><section id="transfer"></section>'
+ view.innerHTML='<div class="book">'+(tab==='スタンプ帳'?book(state,lookup,card):'')+'</div><section id="transfer"></section>'
  let redrawYear=()=>{}
  if(tab==='スタンプ帳'){
   const box=document.createElement('div')
   view.querySelector('.book').prepend(box)
   redrawYear=keepsake(box,{items,prefs,visits:state.visits,loadOutline,lookup,card,nickname})
  }
+ const shelf={state,prefs,lookup,card,canWrite:modeInfo.canWrite,sync}
+ if(tab==='行きたい')wishlist(view.querySelector('.book'),shelf)
  if(tab==='履歴'){
-  view.querySelector('.book h2').insertAdjacentHTML('afterend','<section id="calendar" aria-label="訪問カレンダー"></section>')
+  view.querySelector('.book').innerHTML='<h2>訪問履歴</h2><section id="calendar" aria-label="訪問カレンダー"></section><section id="history"></section>'
   calendar($('#calendar'),state.visits,lookup,card)
+  history($('#history'),shelf)
  }
  memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>redrawYear()})
  transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{

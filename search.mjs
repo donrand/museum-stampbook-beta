@@ -51,6 +51,18 @@ export function progress(items,visits){
  }
  return totals
 }
+export function filterVisits(visits,query,favorites,nameOf){
+ const key=normalize(query)
+ return visits.filter(v=>(!favorites||v.fav)&&[v.name,nameOf(v.qid),v.show,v.note].some(s=>normalize(s||'').includes(key)))
+}
+export function groupByPref(items){
+ const groups=new Map()
+ for(const m of sortByCity(items)){
+  const pref=m.pref||''
+  groups.set(pref,[...groups.get(pref)||[],m])
+ }
+ return [...groups].map(([pref,items])=>({pref,items})).sort((a,b)=>(a.pref||'99').localeCompare(b.pref||'99'))
+}
 export function monthDays(month,visits){
  const first=new Date(month+'-01T00:00:00Z')
  first.setUTCMonth(first.getUTCMonth()+1,0)

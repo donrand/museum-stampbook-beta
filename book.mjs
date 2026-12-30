@@ -1,25 +1,20 @@
 import {writeThenRefresh} from './capabilities.mjs'
-import {esc,$} from './ui.mjs'
+import {esc,$,keepMemo} from './ui.mjs'
 import {summarize,today} from './visits.mjs'
 import {toggleWanted,saveVisit,deleteVisit} from './store.mjs'
 const latest=(a,b)=>b.day.localeCompare(a.day)
-export function book(page,state,lookup,card){
- const ordered=[...state.visits].sort(latest)
- const all=summarize(ordered)
- if(page==='履歴')return '<h2>訪問履歴</h2>'+(ordered.map(v=>'<article>'+card(lookup(v.qid))+'<b>'+v.day+'</b><div class="note">'+esc(v.note)+'</div></article>').join('')||'<p>まだ訪問記録はありません。</p>')
- const saved=page==='行きたい'
- const ids=saved?state.wanted.map(x=>x.qid):[...all.keys()]
- return '<h2>'+page+'</h2><p><span class="total">'+ids.length+' 館</span></p><div class="grid">'+ids.map(id=>{
-  const a=all.get(id)
-  return '<div>'+card(lookup(id))+(a?'<small>最終訪問 '+a.lastDay+' ・ '+a.count+' 回</small>':'')+'</div>'
- }).join('')+'</div>'+(ids.length?'':'<p>「探す」から美術館を選んでみましょう。</p>')
+export function book(state,lookup,card){
+ const all=summarize([...state.visits].sort(latest))
+ return '<h2>スタンプ帳</h2><p><span class="total">'+all.size+' 館</span></p><div class="grid">'+[...all].map(([id,a])=>
+  '<div>'+card(lookup(id))+'<small>最終訪問 '+a.lastDay+' ・ '+a.count+' 回</small></div>'
+ ).join('')+'</div>'+(all.size?'':'<p>「探す」から美術館を選んでみましょう。</p>')
 }
 export function record(m,state,refresh){
  const {qid,name}=m
  const el=$('#record')
  const visits=state.visits.filter(x=>x.qid===qid).sort(latest)
  const wanted=state.wanted.some(x=>x.qid===qid)
- el.innerHTML='<center>'+ (visits.length?'訪問 '+visits.length+' 回　最終 '+visits[0].day:'未訪問')+'</center><div class="actions"><button id="want">'+(wanted?'行きたいから外す':'＋ 行きたい')+'</button><button class="primary" id="add">'+(visits.length?'再訪を記録':'スタンプを押す')+'</button></div><div id="editor"></div><div role="status" id="error"></div>'+visits.map((v,i)=>'<article><b>'+v.day+'</b><p class="note">'+esc(v.note)+'</p><div class="actions"><button data-edit="'+i+'">編集</button><button data-del="'+i+'">削除</button></div></article>').join('')
+ el.innerHTML='<center>'+ (visits.length?'訪問 '+visits.length+' 回　最終 '+visits[0].day:'未訪問')+'</center><div class="actions"><button id="want">'+(wanted?'行きたいから外す':'＋ 行きたい')+'</button><button class="primary" id="add">'+(visits.length?'再訪を記録':'スタンプを押す')+'</button></div><div id="editor"></div><div role="status" id="error"></div>'+visits.map((v,i)=>'<article><b>'+v.day+'</b>'+(v.fav?' <span class="starred" role="img" aria-label="お気に入り">★</span>':'')+(v.show?'<p class="show-name">'+esc(v.show)+'</p>':'')+'<p class="note">'+esc(v.note)+'</p><div class="actions"><button data-edit="'+i+'">編集</button><button data-del="'+i+'">削除</button></div></article>').join('')
  let busy=false
  async function run(action){
   if(busy)return
@@ -36,9 +31,10 @@ export function record(m,state,refresh){
   const competing=el.querySelectorAll('#want,#add,[data-edit],[data-del]')
   for(const b of competing)b.disabled=true
   const id=v?.id??crypto.randomUUID()
-  $('#editor').innerHTML='<form><label>訪問日<input type="date" required min="0001-01-01" max="'+today()+'" value="'+(v?.day||today())+'"></label><label>感想（任意）<textarea rows="3"></textarea></label><button class="primary">保存する</button> <button type="button">キャンセル</button></form>'
-  const form=$('#editor form')
-  form.querySelector('textarea').defaultValue=v?.note||''
+  $('#editor').innerHTML='<form><label>訪問日<input name="day" type="date" required min="0001-01-01" max="'+today()+'" value="'+(v?.day||today())+'"></label><label>展覧会名（任意）<input name="show" maxlength="100" autocomplete="off"></label><label>感想（任意）<textarea name="note" rows="3"></textarea></label><label class="favorite"><input name="fav" type="checkbox" value="1"'+(v?.fav?' checked':'')+'><span>お気に入り</span></label><div class="actions"><button class="primary">保存する</button><button type="button">キャンセル</button></div></form>'
+  const form=$('#editor form'),field=form.elements
+  field.note.defaultValue=v?.note||''
+  field.show.defaultValue=v?.show||''
   form.querySelector('[type=button]').onclick=()=>{
    if(busy||!discardDraft())return
    $('#editor').replaceChildren()
@@ -46,11 +42,12 @@ export function record(m,state,refresh){
   }
   form.onsubmit=e=>{
    e.preventDefault()
-   run(()=>saveVisit({id,qid,name,day:form.querySelector('input').value,note:form.querySelector('textarea').value}))
+   const show=field.show.value.trim()
+   run(()=>saveVisit({id,qid,name,day:field.day.value,note:field.note.value,...(show&&{show}),...(field.fav.checked&&{fav:true})}))
   }
   form.scrollIntoView({block:'nearest'})
  }
- $('#want').onclick=()=>run(()=>toggleWanted(m))
+ $('#want').onclick=()=>{if(!keepMemo(state.wanted,qid))run(()=>toggleWanted(m))}
  $('#add').onclick=()=>edit()
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(visits[b.dataset.edit]))
  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -60,7 +57,7 @@ export function record(m,state,refresh){
 
 export function discardDraft(){
  const fields=document.querySelectorAll('#editor input,#editor textarea')
- return !Array.from(fields).some(f=>f.value!==f.defaultValue)||confirm('入力中の内容を破棄しますか？')
+ return !Array.from(fields).some(f=>f.value!==f.defaultValue||f.checked!==f.defaultChecked)||confirm('入力中の内容を破棄しますか？')
 }
 
 import {monthDays} from './search.mjs'

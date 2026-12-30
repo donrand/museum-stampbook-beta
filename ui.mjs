@@ -1,5 +1,6 @@
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 export const $=s=>document.querySelector(s)
+export const keepMemo=(wanted,qid)=>Boolean(wanted.find(m=>m.qid===qid)?.memo)&&!confirm('メモも消えます。行きたいから外しますか？')
 export const notice=s=>$('#status').textContent=s
 export function stamp(m){
  const k=Number(m.qid.slice(1))%4

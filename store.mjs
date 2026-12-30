@@ -34,7 +34,15 @@ export const toggleWanted=({qid,name})=>transaction('readwrite',(_,w)=>{
  const req=w.get(qid)
  req.onsuccess=()=>req.result?w.delete(qid):w.put({qid,name})
 })
-export const addAll=({visits,wanted})=>transaction('readwrite',(v,w)=>{
+function change(store,key,edit){
+ const req=store.get(key)
+ req.onsuccess=()=>{if(req.result)store.put(edit(req.result))}
+}
+export const setFavorite=(id,on)=>transaction('readwrite',v=>change(v,id,({fav,...visit})=>on?{...visit,fav:true}:visit))
+export const saveMemo=(qid,memo)=>transaction('readwrite',(_,w)=>change(w,qid,({memo:old,...m})=>memo?{...m,memo}:m))
+export const addAll=({visits,wanted,edits})=>transaction('readwrite',(v,w)=>{
  for(const item of visits)v.add(item)
  for(const item of wanted)w.put(item)
+ for(const item of edits?.visits||[])v.put(item)
+ for(const item of edits?.wanted||[])w.put(item)
 })

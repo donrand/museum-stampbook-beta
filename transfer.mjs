@@ -34,7 +34,8 @@ function compressor(){
 export async function encodeBook({visits,wanted,nickname=''}){
  const names={}
  for(const {qid,name} of [...wanted,...visits])names[qid]=name
- const json=JSON.stringify([names,visits.map(v=>[v.qid,v.day,v.note||'']),wanted.map(m=>m.qid),nickname])
+ const json=JSON.stringify([names,visits.map(v=>[v.qid,v.day,v.note||'',...(v.show||v.fav?[v.show||'',v.fav?1:0]:[])]),wanted.map(m=>m.qid),nickname,
+  Object.fromEntries(wanted.filter(m=>m.memo).map(m=>[m.qid,m.memo]))])
  let bytes=new TextEncoder().encode(json)
  const stream=compressor()
  if(stream)bytes=await through(bytes,stream)
@@ -48,28 +49,44 @@ export async function decodeBook(text){
  if(!match||checksum(match[3])!==match[2])throw Error('コードが途中で切れているか、正しくありません')
  let bytes=fromBase64(match[3])
  if(match[1]==='z')bytes=await through(bytes,new DecompressionStream('deflate-raw'))
- const [names,visits,wanted,nickname]=JSON.parse(new TextDecoder().decode(bytes))
+ const [names,visits,wanted,nickname,memos={}]=JSON.parse(new TextDecoder().decode(bytes))
  return {...validateBackup({version:1,
-  visits:visits.map(([qid,day,note])=>({id:crypto.randomUUID(),qid,name:names[qid],day,note})),
-  wanted:wanted.map(qid=>({qid,name:names[qid]}))
+  visits:visits.map(([qid,day,note,show,fav])=>({id:crypto.randomUUID(),qid,name:names[qid],day,note,show,fav:Boolean(fav)})),
+  wanted:wanted.map(qid=>({qid,name:names[qid],memo:memos[qid]}))
  }),nickname:typeof nickname==='string'?nickname:''}
 }
+// 一方が他方の書き足しなら長い方、食い違うならnull。
+const extended=(a='',b='')=>a.startsWith(b)?a:b.startsWith(a)?b:null
+function merge(now,old){
+ const show=extended(now.show,old.show),note=extended(now.note,old.note)
+ return show===null||note===null?null:{...now,note,...(show&&{show}),...((now.fav||old.fav)&&{fav:true})}
+}
+const same=(a,b)=>(a.note||'')===(b.note||'')&&(a.show||'')===(b.show||'')&&Boolean(a.fav)===Boolean(b.fav)
 export function missing(current,incoming){
- // 同じ日に同じ感想で再訪した記録もあるため、有無ではなく件数で比べる。
- const key=v=>JSON.stringify([v.qid,v.day,v.note||''])
- const counts=new Map()
- for(const v of current.visits)counts.set(key(v),(counts.get(key(v))||0)+1)
- const saved=new Set(current.wanted.map(m=>m.qid))
- return {
-  visits:incoming.visits.filter(v=>{
-   const left=counts.get(key(v))||0
-   if(left)counts.set(key(v),left-1)
-   return !left
-  }),
-  wanted:incoming.wanted.filter(m=>!saved.has(m.qid))
+ // 同じ日に同じ感想で再訪した記録もあるため、1件ずつ対応させる。
+ const left=new Map()
+ for(const v of current.visits){
+  const key=v.qid+v.day
+  left.set(key,[...left.get(key)||[],v])
  }
+ function take(v,fits){
+  const rows=left.get(v.qid+v.day)||[],i=rows.findIndex(fits)
+  return i<0?null:rows.splice(i,1)[0]
+ }
+ const edits={visits:[],wanted:[]}
+ const visits=incoming.visits.filter(v=>!take(v,x=>same(x,v))).filter(v=>{
+  const found=take(v,x=>merge(x,v))
+  if(!found)return true
+  const merged=merge(found,v)
+  if(!same(found,merged))edits.visits.push(merged)
+  return false
+ })
+ const saved=new Map(current.wanted.map(m=>[m.qid,m]))
+ for(const {qid,memo} of incoming.wanted)if(memo&&saved.has(qid)&&!saved.get(qid).memo)edits.wanted.push({...saved.get(qid),memo})
+ return {visits,wanted:incoming.wanted.filter(m=>!saved.has(m.qid)),edits}
 }
 
+const changed=({edits})=>edits.visits.length+edits.wanted.length
 export function transferPanel(root,{getNickname,restoreNickname,refresh,canWrite}){
  root.innerHTML=`<details class="transfer"><summary>記録を残す・引き継ぐ（移行コード）</summary>
  <section><h2>コードを発行</h2>
@@ -78,7 +95,7 @@ export function transferPanel(root,{getNickname,restoreNickname,refresh,canWrite
   <div id="issued" hidden><label>あなたの移行コード<textarea id="code" rows="5" readonly></textarea></label>
    <div class="actions"><button id="copy">コピー</button><button id="save-code">ファイルに保存</button></div></div>
   <p role="status" id="issue-status"></p>
-  <p class="source">記録が増えたら発行し直してください。コードを持つ人は感想も読めるため、大切に保管してください。</p></section>
+  <p class="source">記録が増えたら発行し直してください。コードを持つ人は感想やメモも読めるため、大切に保管してください。</p></section>
  <section><h2>コードから復元</h2>
   <p>今ある記録は残し、足りない記録だけを追加します。</p>
   <label>移行コード<textarea id="paste" rows="4" autocomplete="off" spellcheck="false" placeholder="MSB1…"></textarea></label>
@@ -130,10 +147,11 @@ export function transferPanel(root,{getNickname,restoreNickname,refresh,canWrite
   catch{return say('#restore-status','今の記録を読み取れません。再読み込みしてください。')}
   if(text!==paste.value)return
   const name=getNickname()?'':incoming.nickname
-  if(!add.visits.length&&!add.wanted.length&&!name)return say('#restore-status','すべて登録済みです。追加する記録はありません。')
+  const edits=changed(add)
+  if(!add.visits.length&&!add.wanted.length&&!edits&&!name)return say('#restore-status','すべて登録済みです。追加する記録はありません。')
   ready={incoming,name}
   restore.hidden=false
-  say('#restore-status',`訪問 ${add.visits.length} 件、行きたい ${add.wanted.length} 件${name?'、ニックネーム「'+name+'」':''}を追加します。`)
+  say('#restore-status',`訪問 ${add.visits.length} 件、行きたい ${add.wanted.length} 件${name?'、ニックネーム「'+name+'」':''}を追加します。${edits?`今ある記録 ${edits} 件に、足りない内容を書き足します。`:''}`)
  }
  el('#inspect').onclick=inspect
  restore.onclick=async()=>{
@@ -145,6 +163,6 @@ export function transferPanel(root,{getNickname,restoreNickname,refresh,canWrite
   try{add=missing(await snapshot(),incoming);await addAll(add)}
   catch{restore.disabled=false;reset();return say('#restore-status','復元できませんでした。元の記録は変更していません。')}
   const named=!name||restoreNickname(name)
-  await refresh(`訪問 ${add.visits.length} 件、行きたい ${add.wanted.length} 件を追加しました。${named?'':'ニックネームは保存できませんでした。'}`)
+  await refresh(`訪問 ${add.visits.length} 件、行きたい ${add.wanted.length} 件を追加しました。${changed(add)?`${changed(add)} 件に内容を書き足しました。`:''}${named?'':'ニックネームは保存できませんでした。'}`)
  }
 }
