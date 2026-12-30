@@ -3,7 +3,8 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {settings} from './backup.mjs'
 import {esc,$,notice,stamp} from './ui.mjs'
-import {filterMuseums,nearbyMuseums} from './search.mjs'
+import {filterMuseums,nearbyMuseums,hasCoordinates,regionalPicks,eligibleDestination} from './search.mjs'
+import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',mode='一覧',limit=36
@@ -45,16 +46,20 @@ function render(){
  }
 }
 const state={visits:[],wanted:[]}
-const card=m=>'<button class="card" data-q="'+m.qid+'">'+stamp(m)+'<span><small>'+esc(prefs[m.pref]||'地域未確認')+(m.distanceKm==null?'':' · 約 '+m.distanceKm.toFixed(1)+' km')+'</small><b>'+esc(m.name)+'</b></span><em>›</em></button>'
+const statusLabels={review:'再開状況を確認中',temporarily_closed:'休館中',closed:'閉館',relocated:'移転先を確認してください'}
+function museumLabel(m){
+ const labels=[prefs[m.pref]||'地域未確認']
+ if(m.distanceKm!=null)labels.push('約 '+m.distanceKm.toFixed(1)+' km')
+ if(statusLabels[m.status])labels.push(statusLabels[m.status])
+ return esc(labels.join(' · '))
+}
+const card=m=>'<button class="card" data-q="'+m.qid+'">'+stamp(m)+'<span><small>'+museumLabel(m)+'</small><b>'+esc(m.name)+'</b></span><em>›</em></button>'
 function renderRecommendations(){
- const local=items.filter(m=>m.pref===recommendationPref)
- const visited=new Set(state.visits.map(v=>v.qid))
- const wanted=new Set(state.wanted.map(m=>m.qid))
- const unvisited=local.filter(m=>!visited.has(m.qid))
- const ranked=[...unvisited.filter(m=>wanted.has(m.qid)),...unvisited.filter(m=>!wanted.has(m.qid)),...local.filter(m=>visited.has(m.qid))]
- $('#regional-museums').innerHTML=recommendationPref?(ranked.slice(0,3).map(card).join('')||'<p>この地域に掲載中の美術館はありません。</p>'):''
+ const picks=regionalPicks(items,recommendationPref,state.visits,state.wanted,today())
+ $('#regional-museums').innerHTML=recommendationPref?(picks.map(card).join('')||'<p>現在この地域のおすすめはありません。</p>'):''
 }
 function renderDiscovery(expanded){
+ const destinations=items.filter(eligibleDestination)
  $('.nearby-controls').insertAdjacentHTML('afterend',`<details id="discovery-panel" ${expanded?'open':''}>
   <summary>地域のおすすめ・全国からランダムに選ぶ</summary>
   <div class="discovery">
@@ -64,7 +69,7 @@ function renderDiscovery(expanded){
    <p id="region-status" role="status"></p><div id="regional-museums" aria-live="polite"></div>
   </section>
   <section><h2>全国からランダムに選ぶ</h2>
-   <button id="draw-museum" class="primary" ${items.length?'':'disabled'}>次に行く館を引く</button>
+   <button id="draw-museum" class="primary" ${destinations.length?'':'disabled'}>次に行く館を引く</button>
    <div id="random-museum" aria-live="polite"></div>
   </section>
   </div>
@@ -82,7 +87,7 @@ function renderDiscovery(expanded){
   renderRecommendations()
  }
  $('#draw-museum').onclick=()=>{
-  const pool=items.length>1?items.filter(m=>m.qid!==randomMuseum?.qid):items
+  const pool=destinations.length>1?destinations.filter(m=>m.qid!==randomMuseum?.qid):destinations
   randomMuseum=pool[Math.floor(Math.random()*pool.length)]
   showRandom()
  }
@@ -90,7 +95,7 @@ function renderDiscovery(expanded){
  showRandom()
 }
 function detail(m){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+esc(prefs[m.pref]||'地域未確認')+'</small><h2>'+esc(m.name)+'</h2></div><div id="record"></div><div id="guide"></div>'
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2></div><div id="record"></div><div id="guide"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
  if(modeInfo.canWrite)record(m,state,async()=>{
@@ -113,8 +118,14 @@ function results(){
  const matches=filterMuseums(items,query,pref,statusFilter,state.visits)
  const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):matches
  const out=$('#results')
+ const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0
+ $('#missing-coordinates').textContent=missing?('位置未確認の'+missing+'館は距離を計算できません。「距離条件を解除」で表示できます。'):''
  $('#count').textContent=filtered.length.toLocaleString()+' 館'
  if(!filtered.length){
+  if(missing){
+   out.innerHTML='<p class="empty">範囲内と確認できた館はありません。</p>'
+   return
+  }
   out.innerHTML='<p class="empty">該当する美術館がありません。<button id="clear">条件を解除</button></p>'
   $('#clear').onclick=()=>{query=pref=statusFilter='';clearLocation();search()}
   return
@@ -187,6 +198,7 @@ function search(){
   </select>
   <button id="stop-nearby" hidden>距離条件を解除</button>
   <span id="location-status" role="status"></span>
+  <span id="missing-coordinates" role="status"></span>
  </div>`)
  renderDiscovery(discoveryExpanded)
  const radius=$('#nearby-radius')
