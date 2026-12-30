@@ -72,7 +72,7 @@ function mypage(){
  }})
 }
 const state={visits:[],wanted:[]}
-const statusLabels={review:'再開状況を確認中',temporarily_closed:'休館中',closed:'閉館',relocated:'移転先を確認してください'}
+const statusLabels={review:'再開状況を確認中',temporarily_closed:'休館中',closed:'閉館',relocated:'移転・改称'}
 function museumLabel(m){
  const labels=[(prefs[m.pref]||'地域未確認')+(m.city?' '+m.city:'')]
  if(m.distanceKm!=null)labels.push('約 '+m.distanceKm.toFixed(1)+' km')
@@ -113,8 +113,8 @@ function openGacha(pool,scope){
 }
 function addressBlock(m){
  if(!m.address)return '<p class="address">住所未確認</p>'
- const past=m.status==='closed'
- const note=past?'閉館時の所在地':{town:'番地は公式サイトでご確認ください',city:'番地は公式サイトでご確認ください'}[m.addressLevel]
+ const past={closed:'閉館時の所在地',relocated:'移転・改称前の所在地'}[m.status]
+ const note=past||{town:'番地は公式サイトでご確認ください',city:'番地は公式サイトでご確認ください'}[m.addressLevel]
  return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m){
