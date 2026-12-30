@@ -1,8 +1,8 @@
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
-export function filterMuseums(items,query,pref,status='',visits=[]){
+export function filterMuseums(items,query,pref,status='',visits=[],saved=null){
  const key=normalize(query)
  const seen=new Set(visits.map(v=>v.qid))
- return items.filter(x=>(!pref||x.pref===pref)&&normalize(x.name).includes(key)&&
+ return items.filter(x=>(!saved||saved.has(x.qid))&&(!pref||x.pref===pref)&&normalize(x.name).includes(key)&&
   (!status||seen.has(x.qid)===(status==='visited')))
 }
 export const hasCoordinates=m=>Number.isFinite(m.lat)&&Number.isFinite(m.lon)

@@ -22,6 +22,18 @@ h1{font-size:clamp(30px,4vw,44px);letter-spacing:.08em}
 .fields input{flex:1;width:0}
 .fields select{width:28%;min-width:132px}
 .fields>*{height:54px}
+.search-heading{margin:30px 0 20px}
+.search-heading h1{font-size:clamp(26px,3vw,36px)}
+.search-heading p{margin:0;color:#58675f;font-size:14px}
+.search-actions{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+#draw-results{margin-left:auto;color:#913621;border-color:#d4a694;background:#fff7ef;font-weight:600;font-size:14px}
+#saved-only[aria-pressed=true]{background:#e0eee5;border-color:#38705a;font-weight:600}
+#saved-only[aria-pressed=true]::before{content:"✓ ";}
+#reset-search{border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.markers:not(:empty){display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.markers span{font:600 12px/1.6 system-ui,sans-serif;padding:2px 8px;border-radius:5px}
+.saved-marker{color:#893624;background:#fae6dd}
+.visited-marker{color:#24523f;background:#e1efe6}
 .nearby-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .nearby-controls select{min-height:44px;font-size:16px}
 .nearby-controls [role=status]{font-size:14px}
@@ -68,6 +80,11 @@ body:has(dialog[open]){overflow:hidden}
 body{padding-bottom:env(safe-area-inset-bottom)}
 form{scroll-margin-block:18px}
 @media(max-width:660px){
+ .search-heading{margin:18px 0 14px}
+ .nearby-controls button{font-size:14px;padding:9px 12px}
+ .search-actions{gap:8px;padding-top:12px}
+ #draw-results{order:3;width:100%;padding:9px}
+ .card>span{min-width:0}
  nav button{padding:8px 2px;font-size:clamp(12px,3.5vw,14px)}
  .fields{gap:6px}
  .fields input{padding-inline:8px}
