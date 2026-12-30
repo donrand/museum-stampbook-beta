@@ -46,3 +46,14 @@ export const addAll=({visits,wanted,edits})=>transaction('readwrite',(v,w)=>{
  for(const item of edits?.visits||[])v.put(item)
  for(const item of edits?.wanted||[])w.put(item)
 })
+// 同期の結果を書き込む。確認後に利用者が編集した記録（keepがfalse）は上書きしない。
+export const applyChanges=changes=>transaction('readwrite',(v,w)=>{
+ for(const {kind,id,keep,value} of changes){
+  const store=kind==='v'?v:w,req=store.get(id)
+  req.onsuccess=()=>{
+   if(!keep(req.result))return
+   if(value)store.put(value)
+   else store.delete(id)
+  }
+ }
+})

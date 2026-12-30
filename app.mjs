@@ -11,6 +11,7 @@ import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
 import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
+import {passport} from './config.mjs'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -35,7 +36,12 @@ let savedIds=new Set(),visitedIds=new Set()
 let myPosition=null,outline=null,focusPosition=false
 let nearbyCenter=null,nearbyRadius=30,locating=false,locationMessage='',locationRequest=0
 const lookup=q=>items.find(x=>x.qid===q)||state.wanted.find(x=>x.qid===q)||state.visits.find(x=>x.qid===q)
+let vault=null
 async function sync(){
+ await reload()
+ vault?.touch()
+}
+async function reload(){
  try{
   Object.assign(state,await snapshot())
   savedIds=new Set(state.wanted.map(m=>m.qid))
@@ -62,7 +68,7 @@ function render(){
  }else mypage()
 }
 function mypage(){
- view.innerHTML='<div class="book">'+(tab==='スタンプ帳'?book(state,lookup,card):'')+'</div><section id="transfer"></section>'
+ view.innerHTML='<div class="book">'+(tab==='スタンプ帳'?book(state,lookup,card):'')+'</div><section id="vault"></section><section id="transfer"></section>'
  let redrawYear=()=>{}
  if(tab==='スタンプ帳'){
   const box=document.createElement('div')
@@ -76,7 +82,8 @@ function mypage(){
   calendar($('#calendar'),state.visits,lookup,card)
   history($('#history'),shelf)
  }
- memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>redrawYear()})
+ memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>{redrawYear();vault?.touch()}})
+ vault?.panel($('#vault'))
  transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{
   await sync().catch(()=>{})
   go('マイページ')
@@ -358,6 +365,7 @@ async function load(){
   $('#date').textContent='（'+items[0].asOf.replaceAll('-','.')+' 時点）'
   await sync().catch(()=>{})
   render()
+  await startVault()
  }catch(e){
   console.error(e)
   await sync().catch(()=>{})
@@ -365,6 +373,25 @@ async function load(){
   view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>'
   $('#retry').onclick=load
  }
+}
+// 保管先から届いた記録を表示へ反映する。入力や確認の途中では、画面を描き直さない。
+async function received(){
+ await reload()
+ const typing=view.querySelector('form:not([hidden]),input:focus,textarea:focus,select:focus,details.transfer[open]')
+ if(page==='探す')refreshCards()
+ else if(!dialog.open&&!typing)render()
+}
+async function startVault(){
+ if(!passport||vault)return
+ try{
+  const {createVault,privacy}=await import('./vault.mjs')
+  $('#privacy').innerHTML=privacy
+  const made=createVault(passport,{changed:received})
+  const returned=await made.start()
+  vault=made
+  if(returned)go('マイページ')
+  else if(page==='マイページ')vault.panel($('#vault'))
+ }catch(e){console.error(e)}
 }
 load()
 let homeDay=today()

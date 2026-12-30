@@ -317,3 +317,15 @@ label.favorite>*{width:auto;margin:0}
 .wish form input{width:100%;font-size:16px}
 .memo{display:block;width:100%;text-align:left;border:0;border-radius:0 0 10px 10px;background:#f3efe2;margin-top:-8px;padding:18px 14px 10px;font-size:14px;overflow-wrap:anywhere}
 .memo.unset{background:none;color:#5f665c}
+.vault{border:1px solid var(--line);border-radius:12px;background:#fffdf8;padding:18px;margin:24px 0}
+.vault h2{font-size:20px;margin:0 0 6px}.vault p{margin:6px 0}
+.vault .state{font-weight:600}.vault .state::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#38705a;margin-right:8px}
+.vault .state.wait::before{background:#c58a2b}
+.vault .mail{font-size:14px;color:#5f665c;overflow-wrap:anywhere}
+.vault summary{text-align:left;padding:10px 0;font-size:14px}.vault .actions{margin:12px 0 0}
+.vault .danger{color:#913621;border-color:#d4a694}
+.vault .link{background:none;border:0;padding:0;min-height:0;font:inherit;color:inherit;text-decoration:underline}
+.vault .choice{display:flex;align-items:start;gap:10px;margin:10px 0}.vault .choice input{width:auto;margin:5px 0 0;flex:none}
+.vault .choice small{display:block}
+.vault .count{font:600 26px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--red)}
+#vault-message:empty{display:none}

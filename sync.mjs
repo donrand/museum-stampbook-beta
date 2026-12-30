@@ -1,0 +1,197 @@
+import {merge,same} from './transfer.mjs'
+import {validDay} from './visits.mjs'
+// 端末の記録と、前回保管した内容(base)との差から変更を見つけて送る。
+// keyは v:訪問ID / w:館ID / n:n。textは内容を並べたJSONで、削除済みはnull。
+export function textOf(kind,r){
+ if(!r)return null
+ return JSON.stringify(kind==='v'?[r.qid,r.name,r.day,r.note||'',r.show||'',r.fav?1:0]:kind==='w'?[r.qid,r.name,r.memo||'']:[r.name])
+}
+export function recordOf(key,text){
+ if(text===null)return null
+ const a=JSON.parse(text),id=key.slice(2)
+ if(key[0]==='v')return {id,qid:a[0],name:a[1],day:a[2],note:a[3],...(a[4]&&{show:a[4]}),...(a[5]&&{fav:true})}
+ return key[0]==='w'?{qid:a[0],name:a[1],...(a[2]&&{memo:a[2]})}:{name:a[0]}
+}
+const itemOf=(key,{text,at})=>({kind:key[0],id:key.slice(2),at,...(text===null?{deleted:true}:recordOf(key,text))})
+const long=(s,n)=>[...(s||'')].length>n
+// データベース側の制限と同じ条件。合わない記録は端末だけに残す。
+export function fits(key,text){
+ if(text===null)return true
+ const r=recordOf(key,text)
+ if(/[\0\p{Surrogate}]/u.test(Object.values(r).join('')))return false
+ if(key[0]==='n')return !long(r.name,24)
+ if(!/^Q[1-9]\d{0,11}$/.test(r.qid)||long(r.name,200))return false
+ return key[0]==='w'?!long(r.memo,200):/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(r.id)&&validDay(r.day)&&!long(r.note,2000)&&!long(r.show,100)
+}
+const empty=owner=>({owner,rev:0,base:{}})
+export function track(state,current,now){
+ const {base}=state
+ const live=Object.keys(base).filter(k=>k[0]!=='n'&&base[k].text!==null)
+ // 記録が一度に全部なくなったのは、削除ではなく端末のデータが失われたとみなす。
+ if(live.length>1&&![...current.keys()].some(k=>k[0]!=='n'))return {...empty(state.owner),lost:true}
+ const mark=(key,text)=>{base[key]={text,at:Math.max(now,(base[key]?.at||0)+1),dirty:true,...(!fits(key,text)&&{held:true})}}
+ for(const [key,text] of current)if(base[key]?.text!==text)mark(key,text)
+ for(const key in base)if(base[key].text!==null&&!current.has(key))mark(key,null)
+ return state
+}
+export function counts(state){
+ const rows=Object.values(state?.base||{}).filter(b=>b.dirty)
+ return {pending:rows.filter(b=>!b.held).length,held:rows.filter(b=>b.held).length}
+}
+// 初めて保管するとき。同じ訪問は保管側のIDにそろえ、二重にしない。
+export function join(current,remote,now,newId=()=>crypto.randomUUID()){
+ const base={},changes=[]
+ const change=(key,text)=>{if((current.get(key)??null)!==text)changes.push({key,expect:current.get(key)??null,text})}
+ function settle(key,text,r){
+  change(key,text)
+  const dirty=text!==r.text
+  base[key]={text,at:dirty?Math.max(now,r.at+1):r.at,...(dirty&&{dirty,...(!fits(key,text)&&{held:true})})}
+ }
+ const mine=key=>{const text=current.get(key);base[key]={text,at:now,dirty:true,...(!fits(key,text)&&{held:true})}}
+ const left=new Map([...current].filter(([k])=>k[0]==='v').map(([k,t])=>[k,recordOf(k,t)]))
+ let waiting=[...remote].filter(([k])=>k[0]==='v').map(([key,r])=>({key,r,v:recordOf(key,r.text)}))
+ for(const fit of [(l,v)=>l.id===v.id,(l,v)=>l.qid===v.qid&&l.day===v.day&&same(l,v),(l,v)=>l.qid===v.qid&&l.day===v.day&&merge(l,v)]){
+  waiting=waiting.filter(({key,r,v})=>{
+   const found=[...left].find(([,l])=>fit(l,v))
+   if(!found)return true
+   const [lkey,l]=found
+   left.delete(lkey)
+   const both=l.qid===v.qid&&l.day===v.day?merge(l,v):null
+   if(both){
+    if(lkey!==key)change(lkey,null)
+    settle(key,textOf('v',both),r)
+   }else{
+    // 同じIDで内容が食い違うときは両方残す。
+    settle(key,r.text,r)
+    const copy='v:'+newId(),text=current.get(lkey)
+    changes.push({key:copy,expect:null,text})
+    base[copy]={text,at:now,dirty:true,...(!fits(copy,text)&&{held:true})}
+   }
+   return false
+  })
+ }
+ for(const {key,r} of waiting)settle(key,r.text,r)
+ for(const key of left.keys())mine(key)
+ for(const [key,text] of current)if(key[0]!=='v'&&!remote.has(key))mine(key)
+ for(const [key,r] of remote){
+  if(key[0]==='v')continue
+  if(!current.has(key)){settle(key,r.text,r);continue}
+  const a=recordOf(key,current.get(key)),b=recordOf(key,r.text)
+  if(key[0]==='w'){
+   const x=a.memo||'',y=b.memo||'',both=x+' / '+y
+   const memo=x.includes(y)?x:y.includes(x)?y:long(both,200)?x:both
+   settle(key,textOf('w',{...a,memo}),r)
+  }else settle(key,current.get(key),r)
+ }
+ return {base,changes}
+}
+// local: read()→Map, apply(changes)  store: load()/save(state)  api: pull(since)/push(items,since)
+export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
+ const remoteText=x=>x.deleted?null:textOf(x.kind,x)
+ async function fresh(){
+  const state=await store.load()
+  if(!state?.owner)return null
+  const next=track(state,await local.read(),now())
+  await store.save(next)
+  return next
+ }
+ async function receive(state){
+  let changed=false
+  for(;;){
+   const page=await api.pull(state.rev)
+   if(page.error)return {error:page.error,changed}
+   const changes=[]
+   for(const x of page.items){
+    const key=x.kind+':'+x.id,b=state.base[key],text=remoteText(x)
+    if(b?.dirty&&b.at>x.at)continue
+    if((b?.text??null)!==text)changes.push({key,expect:b?.text??null,text})
+    if(text===null)delete state.base[key]
+    else state.base[key]={text,at:x.at}
+   }
+   // 先に端末へ書く。逆順で中断すると、届いていない記録を削除と誤解する。
+   if(changes.length){await local.apply(changes);changed=true}
+   state.rev=page.rev
+   delete state.lost
+   await store.save(state)
+   if(!page.more)return {changed}
+  }
+ }
+ function batches(state){
+  const rows=Object.entries(state.base).filter(([,b])=>b.dirty&&!b.held).sort(([,a],[,b])=>(a.text!==null)-(b.text!==null))
+  const out=[]
+  let size=0
+  for(const row of rows){
+   const bytes=(row[1].text?.length||0)*3+300
+   if(!out.length||out.at(-1).length>=200||size+bytes>700000){out.push([]);size=0}
+   out.at(-1).push(row)
+   size+=bytes
+  }
+  return out
+ }
+ async function send(state){
+  let clean=true
+  const queue=batches(state)
+  while(queue.length){
+   const rows=queue.shift(),r=await api.push(rows.map(([key,b])=>itemOf(key,b)),state.rev)
+   if(r.error==='invalid'){
+    if(rows.length>1){const half=rows.length>>1;queue.unshift(rows.slice(0,half),rows.slice(half))}
+    else{rows[0][1].held=true;await store.save(state)}
+    continue
+   }
+   if(r.error)return {error:r.error,clean}
+   for(const [key,b] of rows)if(b.text===null)delete state.base[key];else{delete b.dirty}
+   if(r.clean&&clean)state.rev=r.rev
+   else clean=false
+   await store.save(state)
+  }
+  return {clean}
+ }
+ async function run(uid,state){
+  if(state?.owner!==uid)return {error:'owner'}
+  let changed=false
+  for(let i=0;i<3;i++){
+   const got=await receive(state)
+   changed||=got.changed
+   if(got.error)return {error:got.error,changed}
+   const sent=await send(state)
+   if(sent.error)return {error:sent.error,changed}
+   if(sent.clean)break
+  }
+  return {changed}
+ }
+ return {
+  status:()=>lock(async()=>{const s=await store.load();return {owner:s?.owner||null,...counts(s)}}),
+  track:()=>lock(async()=>{const s=await fresh();return {owner:s?.owner||null,...counts(s)}}),
+  run:uid=>lock(async()=>run(uid,await fresh())),
+  adopt:uid=>lock(async()=>{
+   const remote=new Map()
+   let since=0
+   for(;;){
+    const page=await api.pull(since)
+    if(page.error)return {error:page.error}
+    for(const x of page.items){
+     const key=x.kind+':'+x.id
+     if(x.deleted)remote.delete(key);else remote.set(key,{text:remoteText(x),at:x.at})
+    }
+    since=page.rev
+    if(!page.more)break
+   }
+   const {base,changes}=join(await local.read(),remote,now())
+   if(changes.length)await local.apply(changes)
+   const state={owner:uid,rev:since,base}
+   await store.save(state)
+   return {...await run(uid,state),changed:true}
+  }),
+  forget:()=>lock(()=>store.save(null)),
+  // 未保管の記録があるときは消さずにfalseを返す。
+  erase:()=>lock(async()=>{
+   const state=await fresh()
+   const {pending,held}=counts(state)
+   if(!state||pending||held)return false
+   const current=await local.read()
+   await store.save(null)
+   await local.apply([...current].map(([key,text])=>({key,expect:text,text:null})))
+   return true
+  })
+ }
+}

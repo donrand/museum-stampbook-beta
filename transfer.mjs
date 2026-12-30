@@ -57,11 +57,11 @@ export async function decodeBook(text){
 }
 // 一方が他方の書き足しなら長い方、食い違うならnull。
 const extended=(a='',b='')=>a.startsWith(b)?a:b.startsWith(a)?b:null
-function merge(now,old){
+export function merge(now,old){
  const show=extended(now.show,old.show),note=extended(now.note,old.note)
  return show===null||note===null?null:{...now,note,...(show&&{show}),...((now.fav||old.fav)&&{fav:true})}
 }
-const same=(a,b)=>(a.note||'')===(b.note||'')&&(a.show||'')===(b.show||'')&&Boolean(a.fav)===Boolean(b.fav)
+export const same=(a,b)=>(a.note||'')===(b.note||'')&&(a.show||'')===(b.show||'')&&Boolean(a.fav)===Boolean(b.fav)
 export function missing(current,incoming){
  // 同じ日に同じ感想で再訪した記録もあるため、1件ずつ対応させる。
  const left=new Map()

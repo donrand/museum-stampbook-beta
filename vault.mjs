@@ -1,0 +1,168 @@
+import {createPassport,SignedOut} from './passport.mjs'
+import {createSync,textOf,recordOf} from './sync.mjs'
+import {snapshot,applyChanges} from './store.mjs'
+import {nickname,setNickname} from './member.mjs'
+import {esc} from './ui.mjs'
+
+const local={
+ async read(){
+  const {visits,wanted}=await snapshot(),name=nickname()
+  return new Map([...visits.map(v=>['v:'+v.id,textOf('v',v)]),...wanted.map(m=>['w:'+m.qid,textOf('w',m)]),...(name?[['n:n',textOf('n',{name})]]:[])])
+ },
+ async apply(changes){
+  await applyChanges(changes.filter(c=>c.key[0]!=='n').map(({key,expect,text})=>({kind:key[0],id:key.slice(2),value:recordOf(key,text),
+   keep:now=>textOf(key[0],now)===expect})))
+  const name=changes.find(c=>c.key[0]==='n')
+  if(name&&(textOf('n',nickname()?{name:nickname()}:null))===name.expect)setNickname(recordOf('n:n',name.text)?.name||'')
+ }
+}
+// 同期の目印は、訪問記録とは別のデータベースに置く。
+function shelf(mode,work){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('stampbook-sync',1)
+  open.onupgradeneeded=()=>open.result.createObjectStore('state')
+  open.onerror=()=>reject(open.error)
+  open.onsuccess=()=>{
+   const db=open.result,tx=db.transaction('state',mode),req=work(tx.objectStore('state'))
+   tx.oncomplete=()=>resolve(req.result)
+   tx.onabort=()=>reject(tx.error)
+   db.close()
+  }
+ })
+}
+const store={load:()=>shelf('readonly',s=>s.get('state')).then(x=>x||null),save:state=>shelf('readwrite',s=>s.put(state,'state'))}
+let chain=Promise.resolve()
+function lock(work){
+ if(navigator.locks)return navigator.locks.request('stampbook-sync',work)
+ const next=chain.then(work)
+ chain=next.catch(()=>{})
+ return next
+}
+const reasons={
+ rate:'保管が混み合っています。1分ほどで自動で続けます。',daily:'1日に保管できる量に達しました。翌日に自動で続けます。',
+ quota:'保管できる上限に達しました。新しい記録はこの端末に残ります。',paused:'ただいま保管を停止しています。記録はこの端末に残ります。',
+ network:'保管先とつながると、自動で保管します。'}
+export const stateText=({pending,held,stop,busy})=>{
+ const over=held?`${held} 件は文字数などの上限を超えるため、この端末だけに残しています。`:''
+ if(stop)return (pending?`${pending} 件が未保管です。`:'')+reasons[stop]+over
+ return busy||pending?'保管しています…':over||'すべて保管済み'
+}
+export function createVault(config,{changed}){
+ const passport=createPassport(config),sync=createSync({local,store,api:passport.api,lock})
+ let root=null,info={owner:null,pending:0,held:0},stop='',busy=false,message='',screen='',timer=0,failures=0,last=0
+ const uid=()=>passport.user()?.id
+ const button=(id,label,kind='')=>`<button id="${id}"${kind?` class="${kind}"`:''}>${label}</button>`
+ function later(ms){clearTimeout(timer);timer=setTimeout(work,ms)}
+ async function attempt(action){
+  if(busy)return
+  busy=true;stop='';draw()
+  try{
+   const r=await action()
+   stop=r?.error||''
+   failures=0;last=Date.now()
+   if(r?.changed)await changed()
+   if(stop&&stop!=='owner')later(stop==='rate'?61000:3600000)
+  }catch(e){
+   if(e instanceof SignedOut)message='ログインの期限が切れました。もう一度ログインしてください。'
+   else{stop='network';later(Math.min(300000,5000*2**failures++))}
+  }
+  busy=false
+  info=await sync.status().catch(()=>info)
+  if(stop==='owner')stop=''
+  draw()
+ }
+ async function work(){
+  if(!uid())return
+  if(info.owner===uid())return attempt(()=>sync.run(uid()))
+  if(!info.owner&&!(await local.read()).size)return attempt(()=>sync.adopt(uid()))
+  draw()
+ }
+ const views={
+  login:()=>`<h2>記録を保管する</h2><p>ログインすると、機種変更をしても記録が戻ります。</p>${info.owner&&info.pending?`<p>${info.pending} 件が未保管です。</p>`:''}
+   <div class="actions">${button('login','Googleでログイン','primary')}</div><p><small>感想やメモも運営者のデータベースに保存されます。<button id="about" class="link">保存する内容</button></small></p>`,
+  first:async()=>{
+   const {visits,wanted}=await snapshot()
+   return `<h2>この端末の記録を保管しますか？</h2>${info.owner?'<p>別のアカウントで保管した記録です。このアカウントにも保管します。</p>':''}
+   <p><b class="count">訪問 ${visits.length} 件</b><br>行きたい ${wanted.length} 館</p><p class="mail">${esc(passport.user().email)}</p>
+   <div class="actions">${button('keep','保管する','primary')}${button('skip','今はしない')}</div>`},
+  home:()=>`<h2>記録の保管</h2><p class="state${stop||info.pending||info.held||busy?' wait':''}" role="status">${stateText({...info,stop,busy})}</p><p class="mail">${esc(passport.user().email)}</p>
+   <details><summary>アカウントの設定</summary><div class="actions">${button('out','ログアウト')}${button('del','保管した記録を削除','danger')}</div></details>`,
+  out:()=>{
+   const wait=info.pending||info.held
+   return `<h2>ログアウトしますか？</h2><label class="choice"><input type="radio" name="leave" value="keep" checked><span>この端末に記録を残す</span></label>
+   <label class="choice"><input type="radio" name="leave" value="erase"${wait?' disabled':''}><span>この端末の記録を消す<small>${wait?'未保管の記録があるため選べません':'保管した記録は残ります'}</small></span></label>
+   <div class="actions">${button('leave','ログアウト','primary')}${button('back','キャンセル')}</div>`},
+  del:()=>`<h2>保管した記録を削除しますか？</h2><p>保管した記録とアカウントを削除します。元に戻せません。</p><p>この端末の記録は残ります。</p>
+   <div class="actions">${button('erase','削除する','danger')}${button('back','キャンセル')}</div>`
+ }
+ let turn=0
+ async function draw(){
+  if(!root?.isConnected)return
+  const me=++turn,name=!uid()?'login':info.owner!==uid()&&!busy?'first':screen||'home'
+  const open=root.querySelector('details')?.open
+  const html=await views[name]()
+  if(me!==turn||!root.isConnected)return
+  // 確認画面を開いている間は、選んだ内容を消さない。
+  if(root.dataset.screen===name&&(name==='out'||name==='del')&&!message)return
+  root.dataset.screen=name
+  root.innerHTML=`<section class="vault">${html}<p id="vault-message" role="status"></p></section>`
+  root.querySelector('#vault-message').textContent=message
+  if(open&&root.querySelector('details'))root.querySelector('details').open=true
+  for(const b of root.querySelectorAll('button'))b.onclick=()=>press(b)
+ }
+ const actions={
+  async login(){location.assign(await passport.loginUrl(new URL('./',location.href).href))},
+  about(){const box=document.querySelector('footer details');box.open=true;box.scrollIntoView()},
+  keep:()=>attempt(()=>sync.adopt(uid())),
+  async skip(){await passport.logout()},
+  out(){screen='out'},del(){screen='del'},back(){screen=''},
+  async leave(){
+   if(root.querySelector('[value=erase]').checked){
+    if(!await sync.erase()){message='未保管の記録があるため、消しませんでした。';return}
+    await changed()
+   }
+   clearTimeout(timer)
+   await passport.logout()
+   screen='';stop=''
+  },
+  async erase(){
+   clearTimeout(timer)
+   await lock(()=>passport.deleteAccount())
+   await sync.forget()
+   screen='';stop='';message='保管した記録とアカウントを削除しました。'
+  }
+ }
+ async function press(b){
+  message=''
+  root.querySelector('#vault-message').textContent=''
+  for(const x of root.querySelectorAll('button'))x.disabled=true
+  try{await actions[b.id]()}
+  catch(e){message=e instanceof SignedOut?'もう一度ログインしてください。':'完了できませんでした。通信を確認して、もう一度お試しください。'}
+  info=await sync.status().catch(()=>info)
+  root.dataset.screen=''
+  if(b.id!=='login'||message)await draw()
+ }
+ addEventListener('online',()=>{if(stop==='network')later(0)})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000&&(!stop||stop==='network'))later(0)})
+ return {
+  // ログイン画面から戻ったところならtrue。
+  async start(){
+   const address={hash:location.hash}
+   // ログインの証明を、住所欄と履歴に残さない。
+   if(/[#&](id_token|error)=/.test(address.hash))history.replaceState(null,'',location.pathname)
+   const result=await passport.finish(address)
+   if(result!==null)message=result
+   info=await sync.track().catch(()=>info)
+   later(0)
+   return result!==null
+  },
+  async touch(){
+   info=await sync.track().catch(()=>info)
+   draw()
+   if(uid()&&info.pending&&(!stop||stop==='network'||stop==='quota'))later(1500)
+  },
+  panel(element){root=element;draw()}
+ }
+}
+export const privacy=`<p>ログインしない場合、ニックネーム・訪問記録・感想・行きたい館・メモは、お使いのブラウザにだけ保存され、外部には送信されません。機種変更やホーム画面への追加の前に、「マイページ」で移行コードを発行してください。</p>
+<p>Googleでログインすると、上の記録と、Googleから受け取るメールアドレスなどのアカウント情報を、運営者が管理するデータベース（Supabase、アメリカ）に保存します。機種変更のあとも記録を戻せるようにするためです。ほかの利用者には見えませんが、運営者は管理のために見られる立場にあります。位置情報は保存しません。「マイページ」のアカウントの設定から、いつでも削除できます。</p>`
