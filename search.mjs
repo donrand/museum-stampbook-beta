@@ -43,8 +43,8 @@ export function nearbyMuseums(items,{latitude,longitude},radiusKm){
 }
 export function progress(items,visits){
  const seen=new Set(visits.map(v=>v.qid)), totals={}
- for(const {pref,qid} of items){
-  if(!pref)continue
+ for(const {pref,qid,status} of items){
+  if(!pref||!seen.has(qid)&&(status==='closed'||status==='relocated'))continue
   const row=totals[pref]??={total:0,visited:0}
   row.total++
   if(seen.has(qid))row.visited++

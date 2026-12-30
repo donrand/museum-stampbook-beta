@@ -63,16 +63,7 @@ export function discardDraft(){
  return !Array.from(fields).some(f=>f.value!==f.defaultValue)||confirm('入力中の内容を破棄しますか？')
 }
 
-import {progress,monthDays} from './search.mjs'
-export function regions(items,prefs,visits){
- const counts=progress(items,visits)
- return '<details class="regions"><summary>都道府県別の達成率</summary><div class="grid">'+
-  Object.keys(counts).sort().map(code=>{
-   const {visited,total}=counts[code]
-   return '<div><b>'+esc(prefs[code])+'</b>　'+visited+' / '+total+' 館　'+Math.floor(100*visited/total)+'%<progress aria-label="'+esc(prefs[code])+'" value="'+visited+'" max="'+total+'"></progress></div>'
-  }).join('')+'</div></details>'
-}
-
+import {monthDays} from './search.mjs'
 export function calendar(root,visits,lookup,card){
  let month=today().slice(0,7)
  function show(){

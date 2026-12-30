@@ -15,7 +15,7 @@ export function setNickname(name){
 }
 const tabs=['スタンプ帳','行きたい','履歴']
 const date=day=>day.replaceAll('-','.')
-export function memberHeader(view,{state,items,tab,select}){
+export function memberHeader(view,{state,items,tab,select,renamed}){
  const j=journey(state.visits,items)
  const number=(label,value,unit)=>`<div><dt>${label}</dt><dd><b>${value}</b>${unit}</dd></div>`
  const milestone=(label,v,text)=>v?`<button data-q="${esc(v.qid)}"><small>${label}</small><b>${esc(v.name)}</b><span>${text}</span></button>`:''
@@ -43,7 +43,7 @@ export function memberHeader(view,{state,items,tab,select}){
  form.onsubmit=e=>{
   e.preventDefault()
   if(!setNickname(input.value)){el('#name-status').textContent='保存できませんでした。ブラウザの保存設定を確認してください。';return}
-  title();toggle(false)
+  title();toggle(false);renamed?.()
  }
  for(const b of view.querySelectorAll('.book-tabs button'))b.onclick=()=>select(b.textContent)
 }

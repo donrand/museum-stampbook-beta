@@ -4,13 +4,15 @@ import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
 import {gacha} from './gacha.mjs'
+import {keepsake,badge} from './keepsake.mjs'
+import {added} from './awards.mjs'
 import {esc,$,notice,stamp} from './ui.mjs'
 import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
-import {record,book,regions,calendar,discardDraft} from './book.mjs'
+import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳'
 function go(next){
@@ -59,12 +61,17 @@ function render(){
 }
 function mypage(){
  view.innerHTML='<div class="book">'+book(tab,state,lookup,card)+'</div><section id="transfer"></section>'
- if(tab==='スタンプ帳')view.querySelector('.grid').insertAdjacentHTML('beforebegin',regions(items,prefs,state.visits))
+ let redrawYear=()=>{}
+ if(tab==='スタンプ帳'){
+  const box=document.createElement('div')
+  view.querySelector('.book').prepend(box)
+  redrawYear=keepsake(box,{items,prefs,visits:state.visits,loadOutline,lookup,card,nickname})
+ }
  if(tab==='履歴'){
   view.querySelector('.book h2').insertAdjacentHTML('afterend','<section id="calendar" aria-label="訪問カレンダー"></section>')
   calendar($('#calendar'),state.visits,lookup,card)
  }
- memberHeader(view,{state,items,tab,select:t=>{tab=t;render()}})
+ memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>redrawYear()})
  transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{
   await sync().catch(()=>{})
   go('マイページ')
@@ -122,9 +129,13 @@ function detail(m){
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
  if(modeInfo.canWrite)record(m,state,async()=>{
+  const before=state.visits
   await sync()
   refreshCards()
-  if(dialog.open&&dialog.dataset.q===m.qid)detail(m)
+  if(!dialog.open||dialog.dataset.q!==m.qid)return
+  detail(m)
+  const fresh=added(before,state.visits,items)
+  if(fresh.length)$('#record').insertAdjacentHTML('beforebegin','<div class="new-badges" role="status"><p>記念の印が増えました</p><div>'+fresh.map(badge).join('')+'</div></div>')
  })
  else $('#record').textContent=modeInfo.reason
  dialog.dataset.q=m.qid
@@ -172,15 +183,19 @@ function results(){
    else $('#near').innerHTML=near.map(card).join('')
   },{outline,pref,position:myPosition,fit,locate:()=>requestLocation(false)})
   mapStatus()
-  if(!outline)loadOutline()
+  if(!outline)loadOutline().then(data=>{
+   if(!$('#map svg'))return
+   if(data)results()
+   else $('#map-status').textContent='日本地図を読み込めませんでした。'
+  })
  }
 }
 let outlineRequest=null
 function loadOutline(){
- outlineRequest??=fetch('./data/japan.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ return outlineRequest??=fetch('./data/japan.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
   outline=data
-  if($('#map svg'))results()
- }).catch(()=>{outlineRequest=null;if($('#map-status'))$('#map-status').textContent='日本地図を読み込めませんでした。'})
+  return data
+ }).catch(()=>{outlineRequest=null;return null})
 }
 function mapStatus(){
  const el=$('#map-status')
