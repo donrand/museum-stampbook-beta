@@ -32,7 +32,7 @@ export async function spotlight(box,items,prefs,state,save){
   <h2>所蔵作品から、注目の3点</h2>
   <div class="works">${works.map(w=>`<button><img loading="lazy" alt="" src="./art/${w.id}.jpg"><b>${esc(w.title)}</b><small>${esc(w.artist)}</small></button>`).join('')}</div>
   <div class="art-note" aria-live="polite"></div>
-  <p class="source">所蔵作品が展示されていない場合があります。お出かけ前に公式情報をご確認ください。図版は一部のみの場合があります。</p>`
+  <p class="source">作品は展示されていない場合があります。</p>`
   const main=box.querySelector('.painting img')
   const buttons=box.querySelectorAll('.works button')
   const note=box.querySelector('.art-note')

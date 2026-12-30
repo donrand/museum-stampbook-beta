@@ -66,7 +66,7 @@ export function discardDraft(){
 import {progress,monthDays} from './search.mjs'
 export function regions(items,prefs,visits){
  const counts=progress(items,visits)
- return '<details class="regions"><summary>都道府県別の達成率</summary><p>地域が分かる掲載館のうち、訪れた館の割合です。再訪は1館と数えます。</p><div class="grid">'+
+ return '<details class="regions"><summary>都道府県別の達成率</summary><div class="grid">'+
   Object.keys(counts).sort().map(code=>{
    const {visited,total}=counts[code]
    return '<div><b>'+esc(prefs[code])+'</b>　'+visited+' / '+total+' 館　'+Math.floor(100*visited/total)+'%<progress aria-label="'+esc(prefs[code])+'" value="'+visited+'" max="'+total+'"></progress></div>'

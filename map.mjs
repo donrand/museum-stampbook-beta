@@ -24,7 +24,7 @@ export function bounds(places){
 }
 export function drawMap(el,items,choose,{outline=null,pref='',position=null,fit='japan',locate}={}){
  const groups=points(items)
- el.innerHTML='<div class="controls"><button>＋</button><button>−</button><button>全体</button><button id="locate">現在地を表示</button></div><svg aria-label="日本の美術館分布図"></svg><p id="map-status" role="status"></p><p>点を選ぶと周辺の館を表示します。ドラッグで移動できます。</p>'
+ el.innerHTML='<div class="controls"><button>＋</button><button>−</button><button>全体</button><button id="locate">現在地を表示</button></div><svg aria-label="日本の美術館分布図"></svg><p id="map-status" role="status"></p><p>点を選ぶと館を表示します。</p>'
  const svg=el.querySelector('svg')
  const me=position&&project(position.latitude,position.longitude)
  const near=me&&items.map(m=>project(m.lat,m.lon)).filter(Boolean).sort((a,b)=>Math.hypot(a[0]-me[0],a[1]-me[1])-Math.hypot(b[0]-me[0],b[1]-me[1])).slice(0,8)

@@ -24,7 +24,6 @@ h1{font-size:clamp(30px,4vw,44px);letter-spacing:.08em}
 .fields>*{height:54px}
 .search-heading{margin:30px 0 20px}
 .search-heading h1{font-size:clamp(26px,3vw,36px)}
-.search-heading p{margin:0;color:#58675f;font-size:14px}
 .search-actions{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
 #open-gacha{margin-left:auto;color:#913621;border-color:#d4a694;background:#fff7ef;font-weight:600;font-size:14px}
 #saved-only[aria-pressed=true]{background:#e0eee5;border-color:#38705a;font-weight:600}
@@ -98,8 +97,10 @@ form{scroll-margin-block:18px}
  input[type=date]{min-width:0;appearance:none;min-height:48px}
  .actions button{flex:1 1 auto;padding-inline:10px}
 }
-sup{font:italic 17px Georgia;color:var(--red)}
 footer details{max-width:620px;margin:16px auto;text-align:left;font-size:14px;letter-spacing:0}
+footer h2{font-size:15px;margin:18px 0 4px}
+footer details p{margin:0}
+#offline:empty{display:none}
 summary{cursor:pointer;text-align:center;padding:12px}
 .stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #visitFilter{font-size:14px;padding:8px;min-height:44px}

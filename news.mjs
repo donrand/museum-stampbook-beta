@@ -40,7 +40,7 @@ export async function home(view,items,prefs,state,readable,save){
   if(!Array.isArray(data.items)||!validDay(data.updated))throw Error()
  }catch{
   if(box.isConnected){
-   box.innerHTML='<p>ニュースを取得できません。美術館の検索は引き続き利用できます。</p><button>再試行</button>'
+   box.innerHTML='<p>ニュースを取得できませんでした。</p><button>再試行</button>'
    box.querySelector('button').onclick=()=>home(view,items,prefs,state,readable,save)
   }
   return
@@ -64,7 +64,7 @@ export async function home(view,items,prefs,state,readable,save){
   feed.innerHTML=(lead?story(lead,true):'')+'<div class="newsnote"><b>新着　'+filtered.length+' 件</b><span>'+data.updated.replaceAll('-','.')+' 更新 · 過去30日</span></div>'+
    (filtered.length?list.slice(0,limit).map(x=>story(x)).join(''):'<p>対象のニュースはありません。</p>')+
    (list.length>limit?'<button id="more">もっと見る</button>':'')+
-   '<p class="source">各館の公式RSSをもとに内容を自動分類しています。日付は発表日です。開催日や詳細は見出しから公式記事でご確認ください。</p>'
+   '<p class="source">日付は各館の発表日です。開催日は公式記事でご確認ください。</p>'
   const more=feed.querySelector('#more')
   if(more)more.onclick=()=>{limit+=10;draw()}
  }

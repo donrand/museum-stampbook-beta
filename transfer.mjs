@@ -73,14 +73,14 @@ export function missing(current,incoming){
 export function transferPanel(root,{getNickname,restoreNickname,refresh,canWrite}){
  root.innerHTML=`<details class="transfer"><summary>記録を残す・引き継ぐ（移行コード）</summary>
  <section><h2>コードを発行</h2>
-  <p>訪問記録・感想・行きたい館・ニックネームを、1本のコードに詰め込みます。コードを保管しておけば、機種変更やデータの消去のあとでも復元できます。</p>
+  <p>すべての記録を1本のコードにします。保管しておけば、機種変更のあとでも復元できます。</p>
   <button id="issue" class="primary">移行コードを発行</button>
   <div id="issued" hidden><label>あなたの移行コード<textarea id="code" rows="5" readonly></textarea></label>
    <div class="actions"><button id="copy">コピー</button><button id="save-code">ファイルに保存</button></div></div>
   <p role="status" id="issue-status"></p>
-  <p class="source">コードに入るのは発行した時点の記録です。記録が増えたら発行し直してください。暗号化していないため、コードを持つ人は感想も読めます。</p></section>
+  <p class="source">記録が増えたら発行し直してください。コードを持つ人は感想も読めるため、大切に保管してください。</p></section>
  <section><h2>コードから復元</h2>
-  <p>今ある記録は消さずに、足りない記録だけを追加します。</p>
+  <p>今ある記録は残し、足りない記録だけを追加します。</p>
   <label>移行コード<textarea id="paste" rows="4" autocomplete="off" spellcheck="false" placeholder="MSB1…"></textarea></label>
   <label>保存したファイルから読み込む<input type="file" accept=".txt,.json,text/plain,application/json"></label>
   <div class="actions"><button id="inspect">内容を確認</button><button id="restore" class="primary" hidden>追加する</button></div>

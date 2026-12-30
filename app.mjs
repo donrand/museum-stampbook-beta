@@ -112,9 +112,10 @@ function openGacha(pool,scope){
  dialog.scrollTop=0
 }
 function addressBlock(m){
- if(!m.address)return '<p class="address">住所未確認<small>公式サイトなどでご確認ください</small></p>'
- const note={town:'番地は未確認です（位置情報から推定した町名）',city:'市区町村まで確認できています'}[m.addressLevel]
- return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
+ if(!m.address)return '<p class="address">住所未確認</p>'
+ const past=m.status==='closed'
+ const note=past?'閉館時の所在地':{town:'番地は公式サイトでご確認ください',city:'番地は公式サイトでご確認ください'}[m.addressLevel]
+ return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m){
  $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'
@@ -144,11 +145,11 @@ function results(){
  $('#reset-search').hidden=!narrowed
  const out=$('#results')
  const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0
- $('#missing-coordinates').textContent=missing?('位置未確認の'+missing+'館は距離を計算できません。「距離条件を解除」で表示できます。'):''
+ $('#missing-coordinates').textContent=missing?('位置が不明な'+missing+'館は含まれていません。'):''
  $('#count').textContent=filtered.length.toLocaleString()+' 館'
  if(!filtered.length){
   if(missing){
-   out.innerHTML='<p class="empty">範囲内と確認できた館はありません。</p>'
+   out.innerHTML='<p class="empty">この範囲に美術館はありません。</p>'
    return
   }
   const message=savedOnly&&!savedIds.size?'館の詳細で「＋ 行きたい」を押すと、ここで絞り込めます。':'該当する美術館がありません。'
@@ -158,11 +159,11 @@ function results(){
  }
  const unmapped=filtered.filter(m=>m.lat==null)
  if(mode==='一覧'||unmapped.length===filtered.length){
-  const hint=mode==='地図'?'<p>地図に表示できない館です。下の一覧から選んでスタンプを押せます。</p>':''
+  const hint=mode==='地図'?'<p>位置が不明なため、一覧で表示しています。</p>':''
   out.innerHTML=hint+'<div class="grid">'+filtered.slice(0,limit).map(card).join('')+'</div>'+(filtered.length>limit?'<button id="more">もっと見る</button>':'')
   if($('#more'))$('#more').onclick=()=>{limit+=36;results()}
  }else{
-  const other=unmapped.length?'<details><summary>地図にない '+unmapped.length+' 館から選ぶ</summary>'+unmapped.map(card).join('')+'</details>':''
+  const other=unmapped.length?'<details><summary>位置が不明な '+unmapped.length+' 館</summary>'+unmapped.map(card).join('')+'</details>':''
   out.innerHTML='<div class="maps"><div id="map"></div><div><div id="near"></div>'+other+'</div></div>'
   const fit=focusPosition?'position':pref||query||city||savedOnly||nearbyCenter?'items':'japan'
   if(outline)focusPosition=false
@@ -179,12 +180,12 @@ function loadOutline(){
  outlineRequest??=fetch('./data/japan.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
   outline=data
   if($('#map svg'))results()
- }).catch(()=>{outlineRequest=null;if($('#map-status'))$('#map-status').textContent='日本地図を読み込めませんでした。館の位置だけを表示しています。'})
+ }).catch(()=>{outlineRequest=null;if($('#map-status'))$('#map-status').textContent='日本地図を読み込めませんでした。'})
 }
 function mapStatus(){
  const el=$('#map-status')
  if(!el)return
- el.textContent=locationMessage||(myPosition?'青い印が現在地です。':'')
+ el.textContent=locationMessage||(myPosition?'青い印が現在地':'')
  $('#locate').disabled=locating
 }
 function updateLocationControls(){
@@ -195,7 +196,7 @@ function updateLocationControls(){
  button.textContent=nearbyCenter?'現在地を更新':'近くを検索'
  $('#nearby-radius').hidden=!nearbyCenter
  $('#stop-nearby').hidden=!nearbyCenter
- $('#location-status').textContent=locationMessage||(nearbyCenter?'現在地からの直線距離で表示しています。':'')
+ $('#location-status').textContent=locationMessage||(nearbyCenter?'現在地からの直線距離':'')
 }
 function clearLocation(){
  locationRequest++
@@ -245,7 +246,6 @@ function search(){
  if(!readable)savedOnly=false
  view.innerHTML=`<div class="search-heading">
   <h1>美術館を探す</h1>
-  <p>スタンプは館の詳細から押せます。位置情報は不要です。</p>
  </div>
  <div class="fields">
   <input aria-label="館名・市区町村" type="search" placeholder="館名・市区町村で検索">
@@ -335,7 +335,7 @@ async function load(){
    const r=await fetch('./data/places.json',{cache:'no-cache'})
    if(r.ok)items=withPlaces(items,await r.json())
   }catch{}
-  $('#date').textContent='　'+items[0].asOf+' 取得'
+  $('#date').textContent='（'+items[0].asOf.replaceAll('-','.')+' 時点）'
   await sync().catch(()=>{})
   render()
  }catch(e){
@@ -363,10 +363,10 @@ async function offlineSetup(){
   if(!('serviceWorker' in navigator))throw Error()
   await navigator.serviceWorker.register('./sw.js',{scope:'./'})
   await navigator.serviceWorker.ready
-  const update=()=>{info.textContent=(navigator.onLine?'オフライン利用の準備完了':'オフラインで利用中')+'　外部リンクの表示には通信が必要です。'}
+  const update=()=>{info.dataset.ready='true';info.textContent=navigator.onLine?'':'オフラインで表示しています'}
   window.addEventListener('online',update)
   window.addEventListener('offline',update)
   update()
- }catch{info.textContent='この環境ではオフライン利用の準備ができませんでした。'}
+ }catch{info.dataset.ready='false'}
 }
 offlineSetup()

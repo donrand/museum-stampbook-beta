@@ -9,7 +9,7 @@ export function filterMuseums(items,query,pref,status='',visits=[],saved=null,ci
 export function withPlaces(items,places){
  return items.map(m=>{
   const p=places[m.qid]
-  return p?{...m,city:p.city,cityCode:p.code,address:p.address,addressLevel:p.level||'full'}:m
+  return p?{...m,...(p.city?{city:p.city,cityCode:p.code}:{}),address:p.address,addressLevel:p.level||'full'}:m
  })
 }
 // 全国地方公共団体コード順。北から並び、同じ市区町村の館が続く。
