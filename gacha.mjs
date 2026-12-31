@@ -29,10 +29,11 @@ const machine=`<svg class="machine" viewBox="0 0 250 330" aria-hidden="true">
  <g class="knob"><circle cx="125" cy="224" r="25" fill="#faf8f1" stroke="#203832" stroke-width="3"/><rect x="104" y="218" width="42" height="12" rx="6" fill="#c08a3e" stroke="#203832" stroke-width="2"/></g>
  <path d="M96 302v-20a29 24 0 0 1 58 0v20z" fill="#203832"/></svg>`
 
-export function gacha(root,{pool,scope,label,badge,isVisited,isWanted,want,detail,close}){
+export function gacha(root,{pool,scope,label,badge,feature,isVisited,isWanted,want,detail,close}){
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
  const wait=ms=>calm?Promise.resolve():new Promise(done=>setTimeout(done,ms))
  const many=Math.min(10,pool.length)
+ const trait=m=>feature(m)?`<strong class="trait"><span>${esc(feature(m))}</span></strong>`:''
  let previous=null,busy=false
  root.innerHTML=`<button class="close" aria-label="閉じる">×</button><div class="gacha">
   <h2>次はどこへ行こう？</h2><p>${esc(scope)}</p>
@@ -44,7 +45,7 @@ export function gacha(root,{pool,scope,label,badge,isVisited,isWanted,want,detai
  root.querySelector('.close').onclick=close
  function show(m){
   const wanted=isWanted(m.qid)
-  prize.innerHTML=`<p class="cheer">${greeting(isVisited(m.qid),wanted)}</p>${stamp(m)}<small>${label(m)}</small><h3>${esc(m.name)}</h3><p class="markers">${badge(m)}</p>
+  prize.innerHTML=`<p class="cheer">${greeting(isVisited(m.qid),wanted)}</p>${stamp(m)}<small>${label(m)}</small><h3>${esc(m.name)}</h3>${trait(m)}<p class="markers">${badge(m)}</p>
    <div class="actions"><button id="prize-want" aria-pressed="${wanted}">${wanted?'✓ 行きたいに保存済み':'＋ 行きたい'}</button><button id="prize-detail">くわしく見る</button></div><p role="status"></p>`
   const save=prize.querySelector('#prize-want')
   save.disabled=wanted
@@ -56,7 +57,7 @@ export function gacha(root,{pool,scope,label,badge,isVisited,isWanted,want,detai
   prize.querySelector('#prize-detail').onclick=()=>detail(m)
  }
  function showMany(list){
-  prize.innerHTML='<ol class="haul">'+list.map(m=>`<li><button data-q="${m.qid}">${stamp(m)}<span><small>${label(m)}</small><b>${esc(m.name)}</b><span class="markers">${badge(m)}</span></span></button></li>`).join('')+'</ol>'
+  prize.innerHTML='<ol class="haul">'+list.map(m=>`<li><button data-q="${m.qid}">${stamp(m)}<span><small>${label(m)}</small><b>${esc(m.name)}</b>${trait(m)}<span class="markers">${badge(m)}</span></span></button></li>`).join('')+'</ol>'
   for(const button of prize.querySelectorAll('[data-q]')){
    const m=list.find(x=>x.qid===button.dataset.q)
    button.onclick=()=>detail(m,()=>{root.replaceChildren(...page);button.focus()})

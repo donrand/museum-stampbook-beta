@@ -127,7 +127,7 @@ function refreshCards(){
 function openGacha(pool,scope){
  dialog.dataset.q=''
  dialog.oncancel=null
- gacha($('#sheet'),{pool,scope,label:museumLabel,badge:rankBadge,detail,
+ gacha($('#sheet'),{pool,scope,label:museumLabel,badge:rankBadge,feature:m=>ranks?.[m.qid]?.feature,detail,
   isVisited:q=>visitedIds.has(q),isWanted:q=>savedIds.has(q),close:()=>dialog.close(),
   want:async m=>{
    if(!modeInfo.canWrite)throw Error(modeInfo.reason)

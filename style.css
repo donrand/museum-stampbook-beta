@@ -245,6 +245,10 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .turns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
 .turns button{min-width:140px;min-height:48px}
 .prize .markers:not(:empty){justify-content:center;margin:8px 0 0}
+.trait{display:block;margin:12px 0;font:700 22px/1.7 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--red);text-wrap:balance;word-break:auto-phrase}
+.trait span{padding:2px 6px;background:linear-gradient(transparent 62%,#f0d9a4 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.haul .trait{margin:2px 0 0;font-size:15px;line-height:1.6;text-wrap:wrap}
+.haul .trait span{padding:0;background:none}
 .haul{list-style:none;margin:0;padding:0;text-align:left}
 .haul button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left}
 .haul .stamp{width:56px;flex:none;margin:0}
@@ -260,6 +264,7 @@ summary{cursor:pointer;text-align:center;padding:12px}
  .opening .capsule i{animation:lid .45s ease-out forwards}
  .opening .capsule i+i{animation-name:base}
  .opened .prize .stamp{animation:press .45s cubic-bezier(.2,1.4,.5,1)}
+ .opened .trait{animation:rise .5s .35s ease-out both}
  .opened .cheer{animation:rise .4s ease-out}
 }
 @keyframes knob{to{transform:rotate(360deg)}}
