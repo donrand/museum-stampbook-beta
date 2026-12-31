@@ -3,7 +3,7 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-2'
+import {gacha} from './gacha.mjs?v=20270101-3'
 import {keepsake,badge,achievements} from './keepsake.mjs'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
@@ -13,7 +13,7 @@ import {axes,rate,filterRank,rankPanel} from './rank.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,types} from './growth.mjs?v=20270101-2'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types} from './growth.mjs?v=20270101-3'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -22,7 +22,7 @@ let tab='スタンプ帳'
 let ranks=null,grade='',strength=''
 let sharedProfile=null,sharedType=null,ignoreEmptyHash=false
 function go(next){
- if(location.hash.startsWith('#profile=')||location.hash.startsWith('#museum=')||location.hash.startsWith('#type=')){
+ if(location.hash.startsWith('#s=')||location.hash.startsWith('#profile=')||location.hash.startsWith('#museum=')||location.hash.startsWith('#type=')){
   const url=new URL(location.href);url.hash=''
   try{history.replaceState(null,'',url.href)}catch{ignoreEmptyHash=true;location.hash=''}
  }
@@ -442,6 +442,19 @@ async function startVault(){
 }
 function openSharedRoute(){
  const hash=location.hash
+ if(hash.startsWith('#s=')){
+  const shared=decodeShare(hash.slice(3))
+  sharedType=null
+  if(shared?.kind==='type'){
+   sharedType=shared.value;page='ホーム';render();$('#type-quiz')?.scrollIntoView({block:'start'});return
+  }
+  if(shared?.kind==='museum'){
+   const m=items.find(x=>x.qid===shared.value)
+   page='探す';render();if(m)detail(m);else notice('共有された美術館が見つかりません。');return
+  }
+  sharedProfile=shared?.kind==='profile'?shared.value:null
+  page='公開プロフィール';render();return
+ }
  if(hash.startsWith('#profile=')){
   sharedProfile=decodeProfile(hash.slice(9));page='公開プロフィール';render();return
  }

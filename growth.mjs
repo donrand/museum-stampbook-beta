@@ -8,9 +8,21 @@ export const types={
  building:{name:'建築探究家',description:'建物や空間そのものを楽しむ',axis:['building']},
  classic:{name:'名作コレクター',description:'歴史に残る作品や至宝に出会いたい',axis:['masterpiece','treasure']},
  hidden:{name:'秘境アートハンター',description:'その土地ならではの知られざる魅力を発掘する',axis:['only','history']},
- adventure:{name:'感性冒険家',description:'多様な作品や新しい表現に出会いたい',axis:['collection','only']}
+ adventure:{name:'感性冒険家',description:'多様な作品や新しい表現に出会いたい',axis:['collection','only']},
+ 'building-classic':{name:'建築美の鑑賞家',description:'名作を包む建築や光まで味わいたい'},
+ 'building-hidden':{name:'空間の発掘家',description:'知られざる建築や静かな展示空間を探したい'},
+ 'building-adventure':{name:'空間クリエイター',description:'大胆な空間設計と新しい表現から刺激を受けたい'},
+ 'classic-building':{name:'名作と建築の巡礼者',description:'憧れの名作を、その舞台となる美しい建築で見たい'},
+ 'classic-hidden':{name:'至宝の発掘家',description:'有名な名作だけでなく、埋もれた逸品にも出会いたい'},
+ 'classic-adventure':{name:'アート史探究家',description:'歴史的な名作から現代の表現へ、変化をたどりたい'},
+ 'hidden-building':{name:'隠れた建築ハンター',description:'地域に根ざした小さな館と個性的な建築を見つけたい'},
+ 'hidden-classic':{name:'知られざる名作探偵',description:'意外な土地に眠る価値ある作品を探し出したい'},
+ 'hidden-adventure':{name:'ローカルアート冒険家',description:'旅先の文化と未知の表現が交わる場所へ行きたい'},
+ 'adventure-building':{name:'空間体験トラベラー',description:'作品と空間が一体になった体験を求めたい'},
+ 'adventure-classic':{name:'時代横断アート探究家',description:'新旧の作品を自由に行き来し、意外な共通点を見つけたい'},
+ 'adventure-hidden':{name:'未知の表現ハンター',description:'まだ知られていない作家や実験的な展示に出会いたい'}
 }
-const keys=Object.keys(types)
+const keys=['building','classic','hidden','adventure']
 export const questions=[
  ['休日に気になる場所は？','建築が美しい場所','名画のある美術館','静かな小さな美術館','刺激的な展示空間'],
  ['美術館に入って最初に見るものは？','空間や光の入り方','有名な作品','館ならではの展示','初めて見る表現'],
@@ -23,11 +35,14 @@ export function diagnose(answers){
  if(!Array.isArray(answers)||answers.length!==questions.length||answers.some(a=>!keys.includes(a)))return null
  const scores=Object.fromEntries(keys.map(k=>[k,answers.filter(a=>a===k).length]))
  // 同点なら最後の質問から優先し、最終的な希望を反映する。
- return [...answers].reverse().find(k=>scores[k]===Math.max(...Object.values(scores)))
+ const [primary,secondary]=[...new Set([...answers].reverse())].sort((a,b)=>scores[b]-scores[a])
+ return secondary&&scores[secondary]>=2?primary+'-'+secondary:primary
 }
 function affinity(entry,key){
- const rows=rate(entry).scores.filter(s=>types[key].axis.includes(s.key)&&s.known)
- return rows.length?Math.max(...rows.map(s=>s.base)):0
+ const [primary,secondary]=key.split('-')
+ const rows=rate(entry).scores
+ const score=k=>Math.max(0,...rows.filter(s=>types[k].axis.includes(s.key)&&s.known).map(s=>s.base))
+ return secondary?2*score(primary)+score(secondary):score(primary)
 }
 export function recommendations(items,ranks,key,limit=3){
  if(!Object.hasOwn(types,key)||!ranks)return []
@@ -48,7 +63,7 @@ function museumRows(items,prefs,ranks){
 export function quiz(root,{items,prefs,ranks,initial}){
  let answers=[]
  function start(){
-  root.innerHTML='<h2>美術館タイプ診断</h2><p>6つの質問から、あなたに合う美術館を探します。</p><button class="primary" id="quiz-start">診断する</button>'
+  root.innerHTML='<h2>美術館タイプ診断</h2><p>6問で16タイプから、あなたに合う美術館を探します。</p><button class="primary" id="quiz-start">診断する</button>'
   root.querySelector('#quiz-start').onclick=question
  }
  function question(){
@@ -61,7 +76,7 @@ export function quiz(root,{items,prefs,ranks,initial}){
   if(!Object.hasOwn(types,key)){start();return}
   const type=types[key],recs=recommendations(items,ranks,key)
   root.innerHTML='<div class="quiz-result"><small>'+(shared?'共有された美術館タイプ':'あなたの美術館タイプ')+'</small><h2>'+esc(type.name)+'</h2><p>'+esc(type.description)+'</p><p class="source">好みの傾向を楽しむための診断です。おすすめは美術館データ（推定を含む）の強みを参考にしています。</p></div><h3>おすすめの美術館</h3>'+ (recs.length?museumRows(recs,prefs,ranks):'<p>おすすめの館情報は現在取得できません。</p>')+'<div class="growth-share"></div><button id="quiz-again">'+(shared?'自分のタイプを診断する':'もう一度診断する')+'</button>'
-  shareCard(root.querySelector('.growth-share'),{label:'美術館タイプ診断',title:type.name,subtitle:type.description,url:routeURL('type='+key)})
+  shareCard(root.querySelector('.growth-share'),{label:'美術館タイプ診断',title:type.name,subtitle:type.description,url:shareURL('type',key)})
   root.querySelector('#quiz-again').onclick=()=>{answers=[];question()}
  }
  if(initial&&Object.hasOwn(types,initial))result(initial,true);else start()
@@ -135,7 +150,7 @@ export function shareCard(root,content){
  }
 }
 export function museumShare(root,m,prefs,visited=false,gacha=false){
- shareCard(root,{label:gacha?'美術館ガチャ':visited?'訪問スタンプ':'美術館スタンプ帳',title:m.name,subtitle:prefs[m.pref]||'地域未確認',url:routeURL('museum='+m.qid)})
+ shareCard(root,{label:gacha?'美術館ガチャ':visited?'訪問スタンプ':'美術館スタンプ帳',title:m.name,subtitle:prefs[m.pref]||'地域未確認',url:shareURL('museum',m.qid)})
 }
 
 // 4. 訪問した異なる館数だけで称号を算出し、過去記録にも適用する。
@@ -186,21 +201,68 @@ export function profileSnapshot(visits,items,name=''){
  return {v:1,n:[...String(name).trim()].slice(0,24).join(''),m:j.museums,r:j.visits,p:j.prefs}
 }
 export function encodeProfile(profile){return encodeURIComponent(JSON.stringify(profile))}
+function validProfile(x){
+ return !!x&&Object.keys(x).sort().join(',')==='m,n,p,r,v'&&x.v===1&&typeof x.n==='string'&&[...x.n].length<=24&&[x.m,x.r,x.p].every(Number.isSafeInteger)&&x.m>=0&&x.r>=x.m&&x.r<=1000000&&x.p>=0&&x.p<=Math.min(47,x.m)
+}
 export function decodeProfile(raw){
  if(typeof raw!=='string'||raw.length>1200)return null
  try{
   const x=JSON.parse(decodeURIComponent(raw))
-  if(!x||Object.keys(x).sort().join(',')!=='m,n,p,r,v'||x.v!==1||typeof x.n!=='string'||[...x.n].length>24||![x.m,x.r,x.p].every(Number.isSafeInteger)||x.m<0||x.r<x.m||x.r>1000000||x.p<0||x.p>Math.min(47,x.m))return null
-  return x
+  return validProfile(x)?x:null
  }catch{return null}
 }
+// バージョン付きの自己完結コード。ランダムな接頭部を持つが暗号化ではない。
+// サーバーや短縮URLサービスに共有情報を保存しない。
+const shareKinds=['profile','type','museum']
+const shareEncoder=new TextEncoder()
+const shareDecoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true})
+const museumId=q=>typeof q==='string'&&/^Q[1-9][0-9]{0,19}$/.test(q)
+function base64url(bytes){return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+export function encodeShare(kind,value){
+ const tag=shareKinds.indexOf(kind)
+ let payload
+ if(kind==='profile'&&validProfile(value)){
+  const name=shareEncoder.encode(value.n)
+  payload=new Uint8Array(7+name.length)
+  for(const [offset,n] of [[0,value.m],[3,value.r]]){
+   payload[offset]=n>>>16;payload[offset+1]=n>>>8;payload[offset+2]=n
+  }
+  payload[6]=value.p;payload.set(name,7)
+ }else if((kind==='type'&&typeof value==='string'&&Object.hasOwn(types,value))||(kind==='museum'&&museumId(value))){
+  payload=shareEncoder.encode(value)
+ }else throw Error('無効な共有データ')
+ const bytes=new Uint8Array(8+payload.length)
+ crypto.getRandomValues(bytes.subarray(0,6))
+ bytes[6]=1;bytes[7]=tag;bytes.set(payload,8)
+ return base64url(bytes)
+}
+export function decodeShare(raw){
+ if(typeof raw!=='string'||! /^[A-Za-z0-9_-]{11,160}$/.test(raw))return null
+ try{
+  const bytes=Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+  if(base64url(bytes)!==raw||bytes[6]!==1)return null
+  const kind=shareKinds[bytes[7]],payload=bytes.subarray(8)
+  let value
+  if(kind==='profile'){
+   if(payload.length<7||payload.length>103)return null
+   const read=i=>payload[i]*65536+payload[i+1]*256+payload[i+2]
+   value={v:1,n:shareDecoder.decode(payload.subarray(7)),m:read(0),r:read(3),p:payload[6]}
+   if(!validProfile(value))return null
+  }else if(kind==='type'||kind==='museum'){
+   value=shareDecoder.decode(payload)
+   if(kind==='type'?!Object.hasOwn(types,value):!museumId(value))return null
+  }else return null
+  return {kind,value}
+ }catch{return null}
+}
+export function shareURL(kind,value){return routeURL('s='+encodeShare(kind,value))}
 export function profilePanel(root,{visits,items,nickname}){
- root.innerHTML='<section class="public-editor"><h2>公開プロフィール</h2><p>訪問館数・訪問回数・都道府県数・称号のみを共有します。</p><label class="profile-option"><input type="checkbox">ニックネームも含める（任意）</label><p><small>共有時点のスナップショットです。リンクを知っている人は閲覧でき、発行済みリンクの取り消しや自動更新はできません。</small></p><button class="primary" data-profile>共有リンクを作る</button><div class="growth-share"></div></section>'
+ root.innerHTML='<section class="public-editor"><h2>公開プロフィール</h2><p>訪問館数・訪問回数・都道府県数・称号のみを共有します。</p><label class="profile-option"><input type="checkbox">ニックネームも含める（任意）</label><p><small>共有時点のスナップショットです。リンクには集計情報が含まれ（暗号化されません）、リンクを知っている人は閲覧でき、発行済みリンクの取り消しや自動更新はできません。</small></p><button class="primary" data-profile>共有リンクを作る</button><div class="growth-share"></div></section>'
  const option=root.querySelector('input'),area=root.querySelector('.growth-share')
  option.onchange=()=>area.replaceChildren()
  root.querySelector('[data-profile]').onclick=()=>{
   const p=profileSnapshot(visits,items,option.checked?nickname():'')
-  shareCard(area,{label:'公開プロフィール',title:p.n?p.n+' の美術館巡り':'わたしの美術館巡り',subtitle:p.m+' 館 / '+p.r+' 回 / '+p.p+' 都道府県',url:routeURL('profile='+encodeProfile(p))})
+  shareCard(area,{label:'公開プロフィール',title:p.n?p.n+' の美術館巡り':'わたしの美術館巡り',subtitle:p.m+' 館 / '+p.r+' 回 / '+p.p+' 都道府県',url:shareURL('profile',p)})
   area.querySelector('details').open=true
  }
 }
