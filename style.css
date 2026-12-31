@@ -429,3 +429,5 @@ label.favorite>*{width:auto;margin:0}
 }
 
 .search-actions #order{min-width:0;max-width:100%;font-size:14px;min-height:44px}
+
+.address-link{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}.address-link span{font-size:12px;white-space:nowrap}

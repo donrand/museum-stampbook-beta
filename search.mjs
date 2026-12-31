@@ -28,6 +28,12 @@ export function cities(items,pref){
  return [...rows.values()].sort((a,b)=>a.code.localeCompare(b.code))
 }
 export const hasCoordinates=m=>Number.isFinite(m.lat)&&Number.isFinite(m.lon)
+// 閉館・移転前の施設は新規の検索対象にしない。過去の記録の参照は別途維持する。
+export const isListedMuseum=m=>m.status!=='closed'&&m.status!=='relocated'
+export function mapLink(m,prefName=''){
+ const query=m.address&&(!m.addressLevel||m.addressLevel==='full')?m.address:[prefName,m.city,m.address,m.name].filter(Boolean).join(' ')
+ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query)
+}
 export const eligibleDestination=m=>!m.status||m.status==='open'||m.status==='unknown'
 
 const radians=degrees=>degrees*Math.PI/180

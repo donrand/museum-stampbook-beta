@@ -3,19 +3,18 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-5'
-import {keepsake,badge,achievements} from './keepsake.mjs'
+import {gacha} from './gacha.mjs?v=20270101-6'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-6'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
-import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-5'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-6'
+import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-6'
 import {today} from './visits.mjs'
-import {drawMap} from './map.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-5'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-6'
 const view=$('#view'),dialog=$('dialog')
-let items=[],prefs={},query='',pref='',city='',order='rank-asc',mode='一覧',limit=36
+let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-asc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳'
@@ -42,7 +41,7 @@ async function saveFeatured(m,button){
 let statusFilter='',page='ホーム',readable=false,modeInfo=storageMode(window,false)
 let savedOnly=false
 let savedIds=new Set(),visitedIds=new Set()
-let myPosition=null,outline=null,focusPosition=false
+let outline=null
 let nearbyCenter=null,nearbyRadius=30,locating=false,locationMessage='',locationRequest=0
 const lookup=q=>items.find(x=>x.qid===q)||state.wanted.find(x=>x.qid===q)||state.visits.find(x=>x.qid===q)
 let vault=null
@@ -70,7 +69,7 @@ function render(){
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.textContent)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
  else if(page==='ホーム'){
-  home(view,items,prefs,state,readable,saveFeatured,render)
+  home(view,listed,prefs,state,readable,saveFeatured,render)
   const section=document.createElement('div')
   section.className='growth-home'
   section.innerHTML='<section id="type-quiz" class="growth-panel"></section><section id="weekend" class="growth-panel"></section>'
@@ -81,8 +80,8 @@ function render(){
   view.querySelector('#spotlight').before(shortcuts)
   shortcuts.querySelector('#quick-quiz').onclick=()=>{section.querySelector('#quiz-start')?.click();section.querySelector('#type-quiz').scrollIntoView({block:'start',behavior:'smooth'})}
   shortcuts.querySelector('#quick-record').onclick=startVisit
-  quiz(section.querySelector('#type-quiz'),{items,prefs,ranks,initial:sharedType,onResult:()=>{shortcuts.querySelector('#quick-quiz b').textContent='診断結果を見る'}})
-  weekend(section.querySelector('#weekend'),{items,prefs,ranks,state})
+  quiz(section.querySelector('#type-quiz'),{items:listed,prefs,ranks,initial:sharedType,onResult:()=>{shortcuts.querySelector('#quick-quiz b').textContent='診断結果を見る'}})
+  weekend(section.querySelector('#weekend'),{items:listed,prefs,ranks,state})
  }
  else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
  else if(page==='探す')search()
@@ -93,7 +92,7 @@ function render(){
 }
 function startVisit(){
  query=pref=city=statusFilter=grade=strength=''
- savedOnly=false;mode='一覧';clearLocation();go('探す')
+ savedOnly=false;clearLocation();go('探す')
  $('.fields input')?.focus()
 }
 function mypage(){
@@ -184,10 +183,11 @@ function openGacha(pool,scope){
  dialog.scrollTop=0
 }
 function addressBlock(m){
- if(!m.address)return '<p class="address">住所未確認</p>'
  const past={closed:'閉館時の所在地',relocated:'移転・改称前の所在地'}[m.status]
  const note=past||{town:'番地は公式サイトでご確認ください',city:'番地は公式サイトでご確認ください'}[m.addressLevel]
- return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
+ const address=m.address?esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':''):'住所未確認'
+ const href=esc(mapLink(m,prefs[m.pref]||''))
+ return '<p class="address">'+(past?address:'<a class="address-link" href="'+href+'" target="_blank" rel="noopener noreferrer">'+address+' <span>地図で開く ↗</span></a>')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m,back){
  $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'+rankPanel(ranks?.[m.qid])+'<div id="museum-share"></div>'
@@ -212,7 +212,7 @@ function detail(m,back){
  dialog.scrollTop=0
 }
 function results(){
- const matches=filterRank(filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city),ranks||{},grade,strength)
+ const matches=filterRank(filterMuseums(listed,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city),ranks||{},grade,strength)
  const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):ranks&&order.startsWith('rank-')?sortByRank(matches,ranks,order==='rank-desc'):matches
  const destinations=filtered.filter(eligibleDestination)
  $('#order').disabled=!!nearbyCenter
@@ -237,27 +237,8 @@ function results(){
   $('#clear').onclick=resetSearch
   return
  }
- const unmapped=filtered.filter(m=>m.lat==null)
- if(mode==='一覧'||unmapped.length===filtered.length){
-  const hint=mode==='地図'?'<p>位置が不明なため、一覧で表示しています。</p>':''
-  out.innerHTML=hint+'<div class="grid">'+filtered.slice(0,limit).map(card).join('')+'</div>'+(filtered.length>limit?'<button id="more">もっと見る</button>':'')
-  if($('#more'))$('#more').onclick=()=>{limit+=36;results()}
- }else{
-  const other=unmapped.length?'<details><summary>位置が不明な '+unmapped.length+' 館</summary>'+unmapped.map(card).join('')+'</details>':''
-  out.innerHTML='<div class="maps"><div id="map"></div><div><div id="near"></div>'+other+'</div></div>'
-  const fit=focusPosition?'position':pref||query||city||savedOnly||nearbyCenter||grade||strength?'items':'japan'
-  if(outline)focusPosition=false
-  drawMap($('#map'),filtered,near=>{
-   if(near.length===1)detail(near[0])
-   else $('#near').innerHTML=near.map(card).join('')
-  },{outline,pref,position:myPosition,fit,locate:()=>requestLocation(false)})
-  mapStatus()
-  if(!outline)loadOutline().then(data=>{
-   if(!$('#map svg'))return
-   if(data)results()
-   else $('#map-status').textContent='日本地図を読み込めませんでした。'
-  })
- }
+ out.innerHTML='<div class="grid">'+filtered.slice(0,limit).map(card).join('')+'</div>'+(filtered.length>limit?'<button id="more">もっと見る</button>':'')
+ if($('#more'))$('#more').onclick=()=>{limit+=36;results()}
 }
 let outlineRequest=null
 function loadOutline(){
@@ -266,14 +247,7 @@ function loadOutline(){
   return data
  }).catch(()=>{outlineRequest=null;return null})
 }
-function mapStatus(){
- const el=$('#map-status')
- if(!el)return
- el.textContent=locationMessage||(myPosition?'青い印が現在地':'')
- $('#locate').disabled=locating
-}
 function updateLocationControls(){
- mapStatus()
  const button=$('#find-nearby')
  if(!button)return
  button.disabled=locating
@@ -289,8 +263,7 @@ function clearLocation(){
  locationMessage=''
  limit=36
 }
-// filter=falseのときは地図に現在地を示すだけで、検索結果は絞り込まない。
-function requestLocation(filter=true){
+function requestLocation(){
  if(locating)return
  if(!navigator.geolocation){
   locationMessage='このブラウザでは位置情報を利用できません。都道府県で検索できます。'
@@ -303,9 +276,7 @@ function requestLocation(filter=true){
  updateLocationControls()
  navigator.geolocation.getCurrentPosition(({coords})=>{
   if(request!==locationRequest)return
-  myPosition=coords
-  focusPosition=true
-  if(filter)nearbyCenter=coords
+  nearbyCenter=coords
   locating=false
   locationMessage=''
   limit=36
@@ -349,7 +320,6 @@ function search(){
   <b id="count" role="status"></b>
   <select id="order" aria-label="並び順"><option value="rank-asc">ランク昇順（C → SS）</option><option value="rank-desc">ランク降順（SS → C）</option><option value="name">館名順</option><option value="city">市区町村順</option></select>
   <button id="open-gacha">美術館ガチャを回す</button>
-  <div class="tabs"><button>一覧</button><button>地図</button></div>
  </div>
  <div id="results"></div>`
  const input=$('.fields input'),select=$('.fields select')
@@ -398,7 +368,7 @@ function search(){
  const citySelect=$('#city'),orderSelect=$('#order')
  function showCities(){
   citySelect.disabled=citySelect.hidden=!pref
-  citySelect.innerHTML='<option value="">'+(pref?'市区町村すべて':'市区町村（県を選択）')+'</option>'+cities(items,pref).map(c=>'<option value="'+c.code+'">'+esc(c.name)+'（'+c.count+'）</option>').join('')
+  citySelect.innerHTML='<option value="">'+(pref?'市区町村すべて':'市区町村（県を選択）')+'</option>'+cities(listed,pref).map(c=>'<option value="'+c.code+'">'+esc(c.name)+'（'+c.count+'）</option>').join('')
   citySelect.value=city
  }
  showCities()
@@ -407,11 +377,6 @@ function search(){
  orderSelect.value=!ranks&&order.startsWith('rank-')?'name':order
  orderSelect.onchange=()=>{order=orderSelect.value;limit=36;results()}
  select.onchange=()=>{pref=select.value;city='';showCities();limit=36;results()}
- for(const b of document.querySelectorAll('.tabs button')){
-  b.classList.toggle('on',mode===b.textContent)
-  b.setAttribute('aria-pressed',String(mode===b.textContent))
-  b.onclick=()=>{mode=b.textContent;search()}
- }
  results()
 }
 view.onclick=e=>{
@@ -429,6 +394,7 @@ async function load(){
    const r=await fetch('./data/places.json',{cache:'no-cache'})
    if(r.ok)items=withPlaces(items,await r.json())
   }catch{}
+  listed=items.filter(isListedMuseum)
   try{
    const r=await fetch('./data/ranks.json',{cache:'no-cache'})
    if(r.ok)ranks=await r.json()
@@ -473,7 +439,7 @@ function openSharedRoute(){
    sharedType=shared.value;page='ホーム';render();$('#type-quiz')?.scrollIntoView({block:'start'});return
   }
   if(shared?.kind==='museum'){
-   const m=items.find(x=>x.qid===shared.value)
+   const m=listed.find(x=>x.qid===shared.value)
    page='探す';render();if(m)detail(m);else notice('共有された美術館が見つかりません。');return
   }
   sharedProfile=shared?.kind==='profile'?shared.value:null
@@ -487,7 +453,7 @@ function openSharedRoute(){
   page='ホーム';render();$('#type-quiz')?.scrollIntoView({block:'start'});return
  }
  if(hash.startsWith('#museum=')){
-  const q=hash.slice(8),m=items.find(x=>x.qid===q)
+  const q=hash.slice(8),m=listed.find(x=>x.qid===q)
   page='探す';render();if(m)detail(m);else notice('共有された美術館が見つかりません。');return
  }
  render()

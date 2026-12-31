@@ -1,7 +1,7 @@
 import {esc} from './ui.mjs'
 import {progress} from './search.mjs'
 import {summarize,today} from './visits.mjs'
-import {awards,prefCounts,yearly,years} from './awards.mjs'
+import {awards,yearly,years} from './awards.mjs'
 const none='#f3efe2',levels=['#eab9a3','#d67f63','#b33b26'],edge='#a9b3a4'
 const shade=n=>!n?none:levels[n<2?0:n<4?1:2]
 // 本州を大きく見せるため、離れた沖縄は左上の枠に描く。
@@ -20,12 +20,10 @@ export function achievements(root,{visits,items,ranks}){
 }
 let chosen='',openYear=false,year=''
 export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickname}){
- const rates=progress(items,visits),counts=prefCounts(visits,items)
+ const rates=progress(items,visits)
  const all=years(visits)
  if(!all.includes(year))year=all.includes(today().slice(0,4))?today().slice(0,4):all[0]||''
- root.innerHTML=`<section class="passport-map"><h2>わたしの日本地図</h2>
-  <div class="japan"></div>
-  <p class="legend">${['1館','2〜3館','4館以上'].map((s,i)=>`<span><span class="swatch" style="background:${levels[i]}"></span>${s}</span>`).join('')}</p>
+ root.innerHTML=`<section class="passport-map"><h2>都道府県別の記録</h2>
   <select id="pref-choice" aria-label="都道府県を選ぶ"><option value="">都道府県を選ぶ</option>${Object.keys(rates).sort().map(c=>`<option value="${c}">${esc(prefs[c])}　${rates[c].visited} / ${rates[c].total} 館</option>`).join('')}</select>
   <div id="pref-detail" aria-live="polite"></div></section>
   ${all.length?`<details class="yearly"><summary>一年のまとめ画像</summary><select id="year-choice" aria-label="年を選ぶ">${all.map(y=>`<option value="${y}">${Number(y)}年</option>`).join('')}</select>
@@ -36,7 +34,6 @@ export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickna
  function choose(code){
   chosen=rates[code]?code:''
   select.value=chosen
-  for(const p of root.querySelectorAll('.japan [data-code]'))p.classList.toggle('chosen',p.dataset.code===chosen)
   const target=el('#pref-detail')
   if(!chosen){target.replaceChildren();return}
   const {visited,total}=rates[chosen]
@@ -45,18 +42,6 @@ export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickna
  }
  select.onchange=()=>choose(select.value)
  choose(chosen)
- loadOutline().then(outline=>{
-  const target=el('.japan')
-  if(!target?.isConnected)return
-  if(!outline){target.textContent='日本地図を読み込めませんでした。';return}
-  const path=([code,d])=>`<path data-code="${code}" d="${d}" fill="${shade(counts[code])}"></path>`
-  const rows=Object.entries(outline)
-  target.innerHTML=`<svg viewBox="${box(main)}" aria-hidden="true"><g transform="scale(.01)">${rows.filter(([c])=>c!=='47').map(path).join('')}</g>
-   <svg x="${inset.x}" y="${inset.y}" width="${inset.w}" height="${inset.h}" viewBox="${box(inset.from)}"><g transform="scale(.01)">${rows.filter(([c])=>c==='47').map(path).join('')}</g></svg>
-   <rect class="frame" x="${inset.x}" y="${inset.y}" width="${inset.w}" height="${inset.h}"></rect></svg>`
-  target.onclick=e=>{const code=e.target.closest('[data-code]')?.dataset.code;if(code)choose(code)}
-  choose(chosen)
- })
  const panel=el('.yearly')
  if(!panel)return ()=>{}
  const pick=el('#year-choice'),canvas=el('canvas'),save=el('#save-year'),share=el('#share-year')
