@@ -355,6 +355,7 @@ label.favorite>*{width:auto;margin:0}
 .rank details[open] summary.axis span:first-child::before{content:"－"}
 .rank p.axis span:first-child{padding-left:22px}
 .rank summary::-webkit-details-marker{display:none}
+.rank .comment{margin:8px 0 10px;line-height:1.8}
 .rank .here{margin:10px 0 4px;padding:10px 12px;background:#f6ebcb;font-size:14px}
 .rank .here b{display:block;font-size:16px;overflow-wrap:anywhere}
 .rank ul{margin:8px 0 12px;padding-left:20px;font-size:14px}

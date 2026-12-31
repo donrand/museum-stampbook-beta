@@ -4,7 +4,7 @@ import {esc} from './ui.mjs'
 // canonは世界共通の美術史教材に載る作品。
 export const axes=[
  {key:'treasure',label:'至宝',factor:2.5,rules:{national:2,canon:2,important:.2}},
- {key:'masterpiece',label:'名作',factor:2,rules:{world:4,widely:2,single:1}},
+ {key:'masterpiece',label:'作家と名作',factor:2,rules:{world:8,widely:4,single:2,artist:1}},
  {key:'only',label:'ここだけ',factor:2,rules:{world:10,largest:7,onsite:7,special:4,group:2}},
  {key:'collection',label:'収集',factor:1.5,rules:{size1000000:12,size100000:10,size10000:6,size1000:4,size100:2,field:1}},
  {key:'building',label:'建物',factor:1,rules:{treasure:10,registered:6,prize:6,garden:6,architect:3}},
@@ -16,14 +16,27 @@ const total=list=>list.reduce((sum,n)=>sum+n,0)
 const top=(list,n)=>total(list.sort((a,b)=>b-a).slice(0,n))
 // 20点まではそのまま、20〜40点の部分は4分の1、40点を超えた部分は50分の1を足す。
 const soften=n=>Math.min(n,20)+Math.max(Math.min(n,40)-20,0)/4+Math.max(n-40,0)/50
+// 作家の点（points）に、館が持つ点数の重みをかける。広く知られた名作を持つなら1点でも満額。版画・素描だけなら半分。
+const hold=x=>x.rule==='artist'?x.points*(x.famous||x.count>=5?1:x.count>=2?.8:.6)*(x.print?.5:1):1
+// 上位5つの6割（最大30点）に、6つ目からは8点以上の作家を1割ずつ（最大20点）足す。byは作品の作者で、作家と二重に数えない。
+function masterpiece(rules,items){
+ const best=new Map()
+ for(const x of items){
+  const key=x.by||x.subject,value=rules[x.rule]*hold(x)
+  if(!(best.get(key)?.value>=value))best.set(key,{value,major:x.points>=8})
+ }
+ const list=[...best.values()].sort((a,b)=>b.value-a.value)
+ const sum=list=>total(list.map(x=>x.value))
+ return round((sum(list.slice(0,5))*.6+Math.min(sum(list.slice(5).filter(x=>x.major))/10,20))/2)
+}
 // subjectが同じ項目は、最も高い1つだけを数える。建物のsubjectは敷地の名前。
 function base(key,rules,items){
  if(key==='treasure')return round(soften(total(items.map(x=>rules[x.rule]*(x.count||1)))))
+ if(key==='masterpiece')return masterpiece(rules,items)
  const kept=new Map()
  for(const {rule,subject} of items)
   if(subject&&!(rules[kept.get(subject)]>=rules[rule]))kept.set(subject,rule)
  const chosen=[...kept.values()],points=(...names)=>chosen.filter(r=>names.includes(r)).map(r=>rules[r])
- if(key==='masterpiece')return top(points('world','widely','single'),5)
  if(key==='only')return top(points('world','largest'),2)+top(points('onsite'),1)+total(points('special'))+top(points('group'),1)
  const fields=total(items.filter(x=>x.rule==='field').map(x=>x.count||1))
  return total(chosen.map(r=>rules[r]))+Math.min(fields,5)
@@ -72,5 +85,5 @@ export function rankPanel(entry){
  }).join('')
  const grade=/^(SS|[SABC])$/.test(r.grade)?'ランク <b>'+r.grade+'</b>':r.grade
  return '<section class="rank" aria-label="ランク"><p class="grade"><span>'+grade+'</span>'+(r.done?'<span class="points">'+r.total.toFixed(1)+' 点</span>':'')+'</p>'+
-  (r.strengths.length?'<p>いちばんの強み　'+r.strengths.join('・')+'</p>':'')+herePart(entry.here)+rows+'</section>'
+  (r.strengths.length?'<p>いちばんの強み　'+r.strengths.join('・')+'</p>':'')+(entry.comment?'<p class="comment">'+esc(entry.comment)+'</p>':'')+herePart(entry.here)+rows+'</section>'
 }
