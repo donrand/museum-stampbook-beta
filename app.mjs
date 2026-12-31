@@ -1,24 +1,23 @@
-import {home} from './news.mjs?v=20270101-ux4'
+import {home} from './news.mjs?v=20270101-ux5'
 import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
-import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux4'
+import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux5'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-ux4'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux4'
+import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux5'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux5'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux4'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux4'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux5'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux5'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux4'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux5'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳',settingsOpen=false
-let works={}
 let ranks=null,grade='',strength=''
 let sharedProfile=null,sharedType=null,ignoreEmptyHash=false
 function go(next){
@@ -159,9 +158,7 @@ function markers(qid){
 }
 function card(m){
  const entry=ranks?.[m.qid],description=page==='探す'?(entry?.comment||entry?.feature||''):''
- const work=page==='探す'?works[m.qid]?.works?.[0]:null
- const image=work&&/^Q[1-9][0-9]*$/.test(work.id)?`<span class="card-art"><img loading="lazy" decoding="async" src="./art/${work.id}.jpg" alt=""><small>所蔵作品</small></span>`:stamp(m)
- return `<button class="card" data-q="${m.qid}">${image}
+ return `<button class="card" data-q="${m.qid}">${stamp(m)}
   <span class="card-copy"><small>${museumLabel(m)}</small><b>${esc(m.name)}</b>
   <span class="markers">${markers(m.qid)}</span>${description?'<span class="card-description">'+esc(description)+'</span>':''}</span><em aria-hidden="true">›</em></button>`
 }
@@ -219,12 +216,13 @@ function detail(m,back){
 function results(){
  const matches=filterRank(filterMuseums(listed,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city),ranks||{},grade,strength)
  const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):ranks&&order.startsWith('rank-')?sortByRank(matches,ranks,order==='rank-desc'):ranks&&order.startsWith('count-')?sortByMeasure(matches,ranks,order.slice(6)):matches
- const destinations=filtered.filter(eligibleDestination)
+ const destinations=gachaPool(filtered,ranks)
  $('#order').disabled=!!nearbyCenter
  const draw=$('#open-gacha')
  const narrowed=query||pref||city||statusFilter||nearbyCenter||savedOnly||grade||strength
  draw.disabled=!destinations.length
- draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から出ます。')
+ $('#gacha-status').textContent=!ranks?'ランク情報を取得できないため、ガチャは利用できません。':filtered.length&&!destinations.length?'抽選対象の美術館がありません（ランクZ・休館中などは対象外）。':''
+ draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から出ます（調査中は対象外）。')
  $('#reset-search').hidden=!narrowed
  const out=$('#results')
  const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0
@@ -324,7 +322,7 @@ function search(){
   </div></details>
   <b id="count" role="status"></b>
   <select id="order" aria-label="並び順"><option value="rank-desc">ランク降順（SS → C）</option><option value="rank-asc">ランク昇順（C → SS）</option>${measures.map(x=>`<option value="count-${x.key}">${x.label}が多い順</option>`).join('')}<option value="name">館名順</option><option value="city">市区町村順</option></select>
-  <button id="open-gacha">ガチャを回す</button>
+  <button id="open-gacha">ガチャを回す</button><span id="gacha-status" role="status"></span>
  </div>
  <div id="results"></div>`
  const input=$('.fields input'),select=$('.fields select')
@@ -384,10 +382,6 @@ function search(){
  select.onchange=()=>{pref=select.value;city='';showCities();limit=36;results()}
  results()
 }
-view.addEventListener('error',e=>{
- const img=e.target.closest?.('.card-art img'),button=img?.closest('[data-q]'),m=button&&lookup(button.dataset.q)
- if(m)img.closest('.card-art').outerHTML=stamp(m)
-},true)
 view.onclick=e=>{
  const q=e.target.closest('[data-q]')?.dataset.q
  if(q){const m=lookup(q);if(m)detail(m)}
@@ -407,10 +401,6 @@ async function load(){
   try{
    const r=await fetch('./data/ranks.json',{cache:'no-cache'})
    if(r.ok)ranks=await r.json()
-  }catch{}
-  try{
-   const r=await fetch('./data/works.json')
-   if(r.ok)works=await r.json()
   }catch{}
   $('#date').textContent=' データ基準日：'+items[0].asOf.replaceAll('-','.')
   await sync().catch(()=>{})
@@ -434,7 +424,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux4')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux5')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made

@@ -467,9 +467,6 @@ header nav svg{display:none}
 #open-gacha{background:transparent;border-color:var(--line);color:#52695c;font-weight:500;font-size:13px;min-height:44px}
 #open-gacha:hover{border-color:var(--ink);color:var(--ink)}
 .card-copy{min-width:0;flex:1}
-.card-art{flex:none;width:76px;text-align:center}
-.card-art img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;background:#e8e4d8}
-.card-art small{font-size:10px;letter-spacing:0;margin-top:3px}
 .card-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font:13px/1.55 system-ui,sans-serif;color:#56685e}
 .strength-marker{color:#355446;background:#e3eae0}
 .rank .grade{background:#f1e8d1;padding:12px 14px;border-radius:10px;margin-bottom:10px}
@@ -495,7 +492,6 @@ header nav svg{display:none}
  .home-shortcuts{margin:14px 0 12px;gap:8px;padding:9px}
  .home-shortcuts button{font-size:14px;min-height:50px}
  .search-actions #open-gacha{order:2;flex:0 0 auto;margin:0 0 0 auto;padding:8px 10px}
- .card-art{width:66px}
  .card{gap:10px}
  .journey-empty{grid-template-columns:repeat(4,minmax(0,1fr))}
  .journey-empty div{padding:8px 4px;text-align:center}
@@ -506,3 +502,5 @@ header nav svg{display:none}
 
 .rank p.axis .axis-bar>span:first-child{padding-left:0}
 .book:empty{padding:0}
+
+#gacha-status{flex:1 0 100%;font-size:13px;color:#676e64} #gacha-status:empty{display:none}

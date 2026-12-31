@@ -1,4 +1,11 @@
 import {esc,stamp} from './ui.mjs'
+import {eligibleDestination} from './search.mjs'
+import {rate} from './rank.mjs'
+
+// 未評価・調査中の館は抽選対象外。ランク情報が読み込めない場合も抽選しない。
+export function gachaPool(items,ranks){
+ return items.filter(m=>eligibleDestination(m)&&/^(SS|[SABC])$/.test(rate(ranks?.[m.qid]).grade))
+}
 
 export function pickMuseum(pool,previous,random=Math.random){
  const rest=pool.length>1?pool.filter(m=>m.qid!==previous?.qid):pool
