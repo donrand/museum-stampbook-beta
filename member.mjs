@@ -25,9 +25,9 @@ export function memberHeader(view,{state,items,tab,select,renamed}){
   <form id="name-form" hidden><label>ニックネーム（空欄にすると削除）<input name="nickname" placeholder="例　みどり" maxlength="24" autocomplete="nickname"></label>
    <div class="actions"><button class="primary">保存</button><button type="button">キャンセル</button></div></form>
   <p id="name-status" role="status"></p>
-  <dl class="journey">${number('訪れた館',j.museums,'館')}${number('訪問',j.visits,'回')}${number('都道府県',j.prefs,'/ 47')}${number('今年の訪問',j.year,'回')}</dl>
+  <dl class="journey${j.first?'':' journey-empty'}">${number('訪れた館',j.museums,'館')}${number('訪問',j.visits,'回')}${number('都道府県',j.prefs,'/ 47')}${number('今年の訪問',j.year,'回')}</dl>
   ${j.first?`<div class="milestones">${milestone('はじめの一館',j.first,date(j.first.day))}${milestone('最近の一館',j.latest,date(j.latest.day))}${milestone('いちばん通った館',j.favorite,j.favorite?j.favorite.count+' 回':'')}</div>`
-   :'<p>最初のスタンプを押すと、ここにあゆみが残ります。「探す」から訪れた美術館を選んでみましょう。</p>'}
+   :'<p>最初のスタンプを押して、あなたの美術館巡りを始めましょう。</p>'}
   <div class="book-tabs">${tabs.map(t=>`<button aria-pressed="${t===tab}">${t}</button>`).join('')}</div></section>`)
  const el=s=>view.querySelector(s)
  const form=el('#name-form'),input=form.elements.nickname,rename=el('#rename')

@@ -23,7 +23,7 @@ export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickna
  const rates=progress(items,visits)
  const all=years(visits)
  if(!all.includes(year))year=all.includes(today().slice(0,4))?today().slice(0,4):all[0]||''
- root.innerHTML=`<section class="passport-map"><h2>都道府県別の記録</h2>
+ root.innerHTML=`<section class="passport-map"><h2>都道府県別の記録</h2><div id="visit-map"></div>
   <select id="pref-choice" aria-label="都道府県を選ぶ"><option value="">都道府県を選ぶ</option>${Object.keys(rates).sort().map(c=>`<option value="${c}">${esc(prefs[c])}　${rates[c].visited} / ${rates[c].total} 館</option>`).join('')}</select>
   <div id="pref-detail" aria-live="polite"></div></section>
   ${all.length?`<details class="yearly"><summary>一年のまとめ画像</summary><select id="year-choice" aria-label="年を選ぶ">${all.map(y=>`<option value="${y}">${Number(y)}年</option>`).join('')}</select>
@@ -31,6 +31,13 @@ export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickna
   <div class="actions"><button class="primary" id="save-year" disabled>画像を保存</button><button id="share-year" hidden>共有する</button></div><p id="year-status" role="status"></p></details>`:''}`
  const el=s=>root.querySelector(s)
  const select=el('#pref-choice')
+ if(visits.length)loadOutline().then(data=>{
+  const target=el('#visit-map')
+  if(!data||!target?.isConnected)return
+  const land=code=>'<path class="map-land'+(rates[code]?.visited?' map-visited':'')+'" d="'+esc(data[code])+'"/>'
+  const visited=Object.values(rates).filter(r=>r.visited).length
+  target.innerHTML='<div class="visit-map"><svg viewBox="4600 0 17200 15800" role="img" aria-label="'+visited+'都道府県を訪問済み"><g>'+Object.keys(data).filter(c=>c!=='47').map(land).join('')+'</g><svg x="5200" y="600" width="3400" height="3800" viewBox="4150 18800 1275 1425"><rect x="4150" y="18800" width="1275" height="1425" fill="#e9efea"/>'+ (data['47']?land('47'):'')+'</svg></svg><p>緑：訪問済み　'+visited+' / 47 都道府県</p></div>'
+ })
  function choose(code){
   chosen=rates[code]?code:''
   select.value=chosen

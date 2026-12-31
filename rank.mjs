@@ -101,14 +101,16 @@ const herePart=here=>here?'<p class="here">ここでしか見られない作品<
 export function rankPanel(entry){
  if(!entry)return ''
  const r=rate(entry)
+ const max=Math.max(1,...r.scores.map(s=>s.points))
  const rows=r.scores.map(s=>{
   const items=entry[s.key]?.items||[]
   const head='<span>'+s.label+(entry[s.key]?.estimated?'（推定）':'')+'</span>'+(r.done?'<span>'+s.points.toFixed(1)+' 点</span>':'')
-  if(!items.length)return r.done?'<p class="axis">'+head+'</p>':''
-  return '<details><summary class="axis">'+head+'</summary><ul>'+items.map(x=>
+  const bar=r.done?'<span class="axis-bar" aria-hidden="true"><span style="width:'+Math.round(s.points/max*100)+'%"></span></span>':''
+  if(!items.length)return r.done?'<p class="axis">'+head+bar+'</p>':''
+  return '<details><summary class="axis">'+head+bar+'</summary><ul>'+items.map(x=>
    '<li>'+esc(x.note)+(x.url?'<small><span>'+esc(x.checked)+' 確認</span></small>':'')+'</li>').join('')+'</ul></details>'
  }).join('')
  const grade=/^(SS|[SABCZ])$/.test(r.grade)?'ランク <b>'+r.grade+'</b>':r.grade
  return '<section class="rank" aria-label="ランク"><p class="grade"><span>'+grade+'</span>'+(r.done?'<span class="points">'+r.total.toFixed(1)+' 点</span>':'<span>調査中</span>')+'</p>'+
-  (r.strengths.length?'<p>いちばんの強み　'+r.strengths.join('・')+'</p>':'')+(entry.comment?'<p class="comment">'+esc(entry.comment)+'</p>':'')+herePart(entry.here)+rows+'</section>'
+  (r.strengths.length?'<p>いちばんの強み　'+r.strengths.join('・')+'</p>':'')+(entry.comment?'<p class="comment">'+esc(entry.comment)+'</p>':'')+herePart(entry.here)+(r.done?'<p class="axis-caption">評価項目別の獲得点（館内比較）</p>':'')+rows+'</section>'
 }

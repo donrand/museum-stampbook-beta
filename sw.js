@@ -1,10 +1,10 @@
 // The external guide has expiry and revocation rules. Never cache it here.
-const files=['app.mjs?v=20270101-ux3','style.css?v=20270101-ux3','growth.mjs?v=20270101-ux3','gacha.mjs?v=20270101-ux3','rank.mjs?v=20270101-ux3','search.mjs?v=20270101-ux3','keepsake.mjs?v=20270101-ux3','growth.mjs','vault.mjs?v=20270101-ux3','config.mjs','passport.mjs','sync.mjs','vault.mjs','shelf.mjs','awards.mjs','keepsake.mjs','member.mjs','transfer.mjs','gacha.mjs','feature.mjs','data/works.json','rank.mjs','data/ranks.json','news.mjs','index.html','about.html','sources.html','ranking-guide.html','privacy.html','style.css','app.mjs','backup.mjs','book.mjs','capabilities.mjs',
+const files=['news.mjs?v=20270101-ux4','member.mjs?v=20270101-ux4','app.mjs?v=20270101-ux4','style.css?v=20270101-ux4','growth.mjs?v=20270101-ux4','gacha.mjs?v=20270101-ux4','rank.mjs?v=20270101-ux4','search.mjs?v=20270101-ux4','keepsake.mjs?v=20270101-ux4','growth.mjs','vault.mjs?v=20270101-ux4','config.mjs','passport.mjs','sync.mjs','vault.mjs','shelf.mjs','awards.mjs','keepsake.mjs','member.mjs','transfer.mjs','gacha.mjs','feature.mjs','data/works.json','rank.mjs','data/ranks.json','news.mjs','index.html','about.html','sources.html','ranking-guide.html','privacy.html','style.css','app.mjs','backup.mjs','book.mjs','capabilities.mjs',
  'guide.mjs','search.mjs','store.mjs','ui.mjs','visits.mjs',
  'data/prefs.json','data/places.json','data/japan.json','data/museums.json','manifest.webmanifest','icon192.png','icon512.png']
 const scope=self.registration.scope
 const prefix='stampbook:'+scope+':'
-const version=prefix+'13.25'
+const version=prefix+'13.26'
 const allowed=new Set(files.map(path=>new URL(path,scope).href))
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])))

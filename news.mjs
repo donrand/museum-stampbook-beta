@@ -26,10 +26,9 @@ const facade=`<svg viewBox="0 0 420 240" aria-hidden="true">
 const external='target="_blank" rel="noopener noreferrer"'
 export async function home(view,items,prefs,state,readable,save,retry){
  const index=new Map(items.map(m=>[m.qid,m]))
- view.innerHTML='<section class="news"><div class="mast"><div><small>DAILY MUSEUM　 /　 JAPAN</small><h1>今日のおすすめ美術館</h1></div><button id="browse">美術館を探す →</button></div><section id="spotlight">作品を読み込んでいます…</section><h2 class="news-title">美術館ニュース</h2><div id="stories" role="status">新着情報を読み込んでいます…</div></section>'
+ view.innerHTML='<section class="news"><div class="mast"><div><small>DAILY MUSEUM　 /　 JAPAN</small><h1>今日のおすすめ美術館</h1></div></div><section id="spotlight">作品を読み込んでいます…</section><h2 class="news-title">美術館ニュース</h2><div id="stories" role="status">新着情報を読み込んでいます…</div></section>'
  spotlight(view.querySelector('#spotlight'),items,prefs,state,save)
  const box=view.querySelector('#stories')
- view.querySelector('#browse').onclick=()=>document.querySelector('nav [data-page="探す"]').click()
  const controller=new AbortController()
  const timer=setTimeout(()=>controller.abort(),9000)
  let data

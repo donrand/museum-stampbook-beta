@@ -1,23 +1,24 @@
-import {home} from './news.mjs'
+import {home} from './news.mjs?v=20270101-ux4'
 import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
-import {memberHeader,nickname,setNickname} from './member.mjs'
+import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux4'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-ux3'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux3'
+import {gacha} from './gacha.mjs?v=20270101-ux4'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux4'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux3'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux3'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux4'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux4'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux3'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux4'
 const view=$('#view'),dialog=$('dialog')
-let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-asc',limit=36
+let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
-let tab='スタンプ帳'
+let tab='スタンプ帳',settingsOpen=false
+let works={}
 let ranks=null,grade='',strength=''
 let sharedProfile=null,sharedType=null,ignoreEmptyHash=false
 function go(next){
@@ -77,9 +78,10 @@ function render(){
   view.querySelector('.news-title').before(section)
   const shortcuts=document.createElement('div')
   shortcuts.className='home-shortcuts'
-  shortcuts.innerHTML='<button id="quick-record" class="primary">訪問を記録する</button>'
-  view.querySelector('#spotlight').after(shortcuts)
+  shortcuts.innerHTML='<button id="quick-record" class="primary">訪問を記録する</button><button id="browse">美術館を探す</button>'
+  view.querySelector('.mast').before(shortcuts)
   shortcuts.querySelector('#quick-record').onclick=startVisit
+  shortcuts.querySelector('#browse').onclick=()=>go('探す')
   quiz(section.querySelector('#type-quiz'),{items:listed,prefs,ranks,initial:sharedType})
   weekend(section.querySelector('#weekend'),{items:listed,prefs,ranks,state})
  }
@@ -96,9 +98,11 @@ function startVisit(){
  $('.fields input')?.focus()
 }
 function mypage(){
- view.innerHTML='<div class="book">'+(tab==='スタンプ帳'?book(state,lookup,card):'')+'</div><section id="vault"></section><section id="transfer"></section>'
+ const first=!visitedIds.size
+ view.innerHTML='<div class="book">'+(tab==='スタンプ帳'&&!first?book(state,lookup,card):'')+'</div><details class="account-settings"'+(settingsOpen?' open':'')+'><summary>記録の保存・共有・引き継ぎ</summary><section id="vault"></section><section id="transfer"></section><div id="profile-settings"></div></details>'
+ view.querySelector('.account-settings').ontoggle=e=>{if(e.currentTarget.isConnected)settingsOpen=e.currentTarget.open}
  let redrawYear=()=>{}
- if(tab==='スタンプ帳'){
+ if(tab==='スタンプ帳'&&!first){
   const box=document.createElement('div')
   view.querySelector('.book').prepend(box)
   redrawYear=keepsake(box,{items,prefs,visits:state.visits,loadOutline,lookup,card,nickname})
@@ -113,8 +117,8 @@ function mypage(){
  if(tab==='実績')achievements(view.querySelector('.book'),{visits:state.visits,items,ranks})
  memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>{redrawYear();vault?.touch()}})
  const member=view.querySelector('.member')
- member.insertAdjacentHTML('afterend',levelPanel(visitedIds.size))
- if(!visitedIds.size&&modeInfo.canWrite){
+ if(!first||tab==='実績')member.insertAdjacentHTML('afterend',levelPanel(visitedIds.size))
+ if(first&&tab==='スタンプ帳'&&modeInfo.canWrite){
   member.insertAdjacentHTML('afterend','<button class="primary empty-start">最初の美術館を記録する</button>')
   view.querySelector('.empty-start').onclick=startVisit
  }
@@ -123,11 +127,7 @@ function mypage(){
   member.insertAdjacentHTML('afterend','<button class="my-type"><span><small>あなたの美術館タイプ</small><b>'+esc(types[own].name)+'</b></span><span>結果を見る ›</span></button>')
   view.querySelector('.my-type').onclick=()=>{go('ホーム');$('#type-quiz').scrollIntoView({block:'start',behavior:'smooth'})}
  }
- if(tab==='スタンプ帳'){
-  const profile=document.createElement('div')
-  view.querySelector('.book').after(profile)
-  profilePanel(profile,{visits:state.visits,items,nickname})
- }
+ profilePanel($('#profile-settings'),{visits:state.visits,items,nickname})
  vault?.panel($('#vault'))
  transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{
   await sync().catch(()=>{})
@@ -150,16 +150,20 @@ function rankBadge(m){
 function markers(qid){
  if(page!=='探す')return ''
  const count=!nearbyCenter&&order.startsWith('count-')?measureText(ranks?.[qid],order.slice(6)):''
- const ranked=rankBadge({qid})+(count?'<span class="count-marker">'+count+'</span>':'')
+ const trait=ranks?.[qid]&&rate(ranks[qid]).strengths.join('・')
+ const ranked=rankBadge({qid})+(trait?'<span class="strength-marker">'+esc(trait)+'</span>':'')+(count?'<span class="count-marker">'+count+'</span>':'')
  if(!readable)return ranked
  const saved=savedIds.has(qid)?'<span class="saved-marker">行きたい</span>':''
  const visited=visitedIds.has(qid)?'<span class="visited-marker">訪問済み</span>':''
  return ranked+saved+visited
 }
 function card(m){
- return `<button class="card" data-q="${m.qid}">${stamp(m)}
-  <span><small>${museumLabel(m)}</small><b>${esc(m.name)}</b>
-  <span class="markers">${markers(m.qid)}</span></span><em>›</em></button>`
+ const entry=ranks?.[m.qid],description=page==='探す'?(entry?.comment||entry?.feature||''):''
+ const work=page==='探す'?works[m.qid]?.works?.[0]:null
+ const image=work&&/^Q[1-9][0-9]*$/.test(work.id)?`<span class="card-art"><img loading="lazy" decoding="async" src="./art/${work.id}.jpg" alt=""><small>所蔵作品</small></span>`:stamp(m)
+ return `<button class="card" data-q="${m.qid}">${image}
+  <span class="card-copy"><small>${museumLabel(m)}</small><b>${esc(m.name)}</b>
+  <span class="markers">${markers(m.qid)}</span>${description?'<span class="card-description">'+esc(description)+'</span>':''}</span><em aria-hidden="true">›</em></button>`
 }
 function refreshCards(){
  if(page!=='探す')return render()
@@ -319,8 +323,8 @@ function search(){
    <select id="strength" aria-label="いちばんの強み"><option value="">強みすべて</option>${axes.map(a=>`<option>${a.label}</option>`).join('')}</select>
   </div></details>
   <b id="count" role="status"></b>
-  <select id="order" aria-label="並び順"><option value="rank-asc">ランク昇順（C → SS）</option><option value="rank-desc">ランク降順（SS → C）</option>${measures.map(x=>`<option value="count-${x.key}">${x.label}が多い順</option>`).join('')}<option value="name">館名順</option><option value="city">市区町村順</option></select>
-  <button id="open-gacha">美術館ガチャを回す</button>
+  <select id="order" aria-label="並び順"><option value="rank-desc">ランク降順（SS → C）</option><option value="rank-asc">ランク昇順（C → SS）</option>${measures.map(x=>`<option value="count-${x.key}">${x.label}が多い順</option>`).join('')}<option value="name">館名順</option><option value="city">市区町村順</option></select>
+  <button id="open-gacha">ガチャを回す</button>
  </div>
  <div id="results"></div>`
  const input=$('.fields input'),select=$('.fields select')
@@ -380,6 +384,10 @@ function search(){
  select.onchange=()=>{pref=select.value;city='';showCities();limit=36;results()}
  results()
 }
+view.addEventListener('error',e=>{
+ const img=e.target.closest?.('.card-art img'),button=img?.closest('[data-q]'),m=button&&lookup(button.dataset.q)
+ if(m)img.closest('.card-art').outerHTML=stamp(m)
+},true)
 view.onclick=e=>{
  const q=e.target.closest('[data-q]')?.dataset.q
  if(q){const m=lookup(q);if(m)detail(m)}
@@ -399,6 +407,10 @@ async function load(){
   try{
    const r=await fetch('./data/ranks.json',{cache:'no-cache'})
    if(r.ok)ranks=await r.json()
+  }catch{}
+  try{
+   const r=await fetch('./data/works.json')
+   if(r.ok)works=await r.json()
   }catch{}
   $('#date').textContent=' データ基準日：'+items[0].asOf.replaceAll('-','.')
   await sync().catch(()=>{})
@@ -422,11 +434,11 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux3')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux4')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made
-  if(returned)go('マイページ')
+  if(returned){settingsOpen=true;go('マイページ')}
   else if(page==='マイページ')vault.panel($('#vault'))
  }catch(e){console.error(e)}
 }
