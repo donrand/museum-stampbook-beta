@@ -4,6 +4,12 @@ export function pickMuseum(pool,previous,random=Math.random){
  const rest=pool.length>1?pool.filter(m=>m.qid!==previous?.qid):pool
  return rest[Math.floor(random()*rest.length)]
 }
+// 同じ館は重ねない。
+export function pickMany(pool,count,random=Math.random){
+ const rest=[...pool],list=[]
+ while(list.length<count&&rest.length)list.push(...rest.splice(Math.floor(random()*rest.length),1))
+ return list
+}
 export function greeting(visited,wanted){
  if(visited)return 'おなじみの館と再会！'
  if(wanted)return '行きたい館が出ました！'
@@ -23,21 +29,22 @@ const machine=`<svg class="machine" viewBox="0 0 250 330" aria-hidden="true">
  <g class="knob"><circle cx="125" cy="224" r="25" fill="#faf8f1" stroke="#203832" stroke-width="3"/><rect x="104" y="218" width="42" height="12" rx="6" fill="#c08a3e" stroke="#203832" stroke-width="2"/></g>
  <path d="M96 302v-20a29 24 0 0 1 58 0v20z" fill="#203832"/></svg>`
 
-export function gacha(root,{pool,scope,label,isVisited,isWanted,want,detail,close}){
+export function gacha(root,{pool,scope,label,badge,isVisited,isWanted,want,detail,close}){
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
  const wait=ms=>calm?Promise.resolve():new Promise(done=>setTimeout(done,ms))
+ const many=Math.min(10,pool.length)
  let previous=null,busy=false
  root.innerHTML=`<button class="close" aria-label="閉じる">×</button><div class="gacha">
   <h2>次はどこへ行こう？</h2><p>${esc(scope)}</p>
   <div class="stage">${machine}<div class="capsule" hidden><i></i><i></i></div></div>
   <div class="prize" aria-live="polite"></div>
-  <button id="turn" class="primary">ハンドルを回す</button></div>`
+  <div class="turns"><button id="turn" class="primary">ハンドルを回す</button>${many>1?`<button id="turn-many">${many}連で回す</button>`:''}</div></div>`
  const box=root.querySelector('.gacha'),capsule=root.querySelector('.capsule')
- const prize=root.querySelector('.prize'),turn=root.querySelector('#turn')
+ const prize=root.querySelector('.prize'),turn=root.querySelector('#turn'),turnMany=root.querySelector('#turn-many')
  root.querySelector('.close').onclick=close
  function show(m){
   const wanted=isWanted(m.qid)
-  prize.innerHTML=`<p class="cheer">${greeting(isVisited(m.qid),wanted)}</p>${stamp(m)}<small>${label(m)}</small><h3>${esc(m.name)}</h3>
+  prize.innerHTML=`<p class="cheer">${greeting(isVisited(m.qid),wanted)}</p>${stamp(m)}<small>${label(m)}</small><h3>${esc(m.name)}</h3><p class="markers">${badge(m)}</p>
    <div class="actions"><button id="prize-want" aria-pressed="${wanted}">${wanted?'✓ 行きたいに保存済み':'＋ 行きたい'}</button><button id="prize-detail">くわしく見る</button></div><p role="status"></p>`
   const save=prize.querySelector('#prize-want')
   save.disabled=wanted
@@ -48,13 +55,23 @@ export function gacha(root,{pool,scope,label,isVisited,isWanted,want,detail,clos
   }
   prize.querySelector('#prize-detail').onclick=()=>detail(m)
  }
- turn.onclick=async()=>{
+ function showMany(list){
+  prize.innerHTML='<ol class="haul">'+list.map(m=>`<li><button data-q="${m.qid}">${stamp(m)}<span><small>${label(m)}</small><b>${esc(m.name)}</b><span class="markers">${badge(m)}</span></span></button></li>`).join('')+'</ol>'
+  for(const button of prize.querySelectorAll('[data-q]')){
+   const m=list.find(x=>x.qid===button.dataset.q)
+   button.onclick=()=>detail(m,()=>{root.replaceChildren(...page);button.focus()})
+  }
+ }
+ async function spin(count){
   if(busy)return
   busy=turn.disabled=true
+  if(turnMany)turnMany.disabled=true
   prize.replaceChildren()
+  root.closest('dialog').scrollTop=0
   box.className='gacha turning'
   turn.textContent='ガチャガチャ…'
-  previous=pickMuseum(pool,previous)
+  const list=count>1?pickMany(pool,count):[pickMuseum(pool,previous)]
+  previous=list.at(-1)
   await wait(1100)
   capsule.hidden=false
   capsule.style.setProperty('--capsule',color(previous))
@@ -66,8 +83,13 @@ export function gacha(root,{pool,scope,label,isVisited,isWanted,want,detail,clos
   if(!box.isConnected)return
   capsule.hidden=true
   box.className='gacha opened'
-  show(previous)
+  if(count>1)showMany(list)
+  else show(previous)
   turn.textContent='もう一度回す'
   busy=turn.disabled=false
+  if(turnMany)turnMany.disabled=false
  }
+ const page=[...root.childNodes]
+ turn.onclick=()=>spin(1)
+ if(turnMany)turnMany.onclick=()=>spin(many)
 }

@@ -100,10 +100,13 @@ function museumLabel(m){
  if(statusLabels[m.status])labels.push(statusLabels[m.status])
  return esc(labels.join(' · '))
 }
+function rankBadge(m){
+ const g=ranks?.[m.qid]&&rate(ranks[m.qid]).grade
+ return /^(SS|[SABC])$/.test(g||'')?'<span class="rank-marker">ランク '+g+'</span>':''
+}
 function markers(qid){
  if(page!=='探す')return ''
- const rank=ranks?.[qid]&&rate(ranks[qid])
- const ranked=rank?.done&&rank.total>0?'<span class="rank-marker">ランク '+rank.grade+'</span>':''
+ const ranked=rankBadge({qid})
  if(!readable)return ranked
  const saved=savedIds.has(qid)?'<span class="saved-marker">行きたい</span>':''
  const visited=visitedIds.has(qid)?'<span class="visited-marker">訪問済み</span>':''
@@ -124,7 +127,7 @@ function refreshCards(){
 function openGacha(pool,scope){
  dialog.dataset.q=''
  dialog.oncancel=null
- gacha($('#sheet'),{pool,scope,label:museumLabel,detail,
+ gacha($('#sheet'),{pool,scope,label:museumLabel,badge:rankBadge,detail,
   isVisited:q=>visitedIds.has(q),isWanted:q=>savedIds.has(q),close:()=>dialog.close(),
   want:async m=>{
    if(!modeInfo.canWrite)throw Error(modeInfo.reason)
@@ -141,16 +144,17 @@ function addressBlock(m){
  const note=past||{town:'番地は公式サイトでご確認ください',city:'番地は公式サイトでご確認ください'}[m.addressLevel]
  return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
-function detail(m){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div>'+rankPanel(ranks?.[m.qid])+'<div id="record"></div><div id="guide"></div>'
+function detail(m,back){
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div>'+rankPanel(ranks?.[m.qid])+'<div id="record"></div><div id="guide"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
+ if(back)$('.back').onclick=()=>{if(!discardDraft())return;dialog.dataset.q='';dialog.oncancel=null;back()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
  if(modeInfo.canWrite)record(m,state,async()=>{
   const before=state.visits
   await sync()
   refreshCards()
   if(!dialog.open||dialog.dataset.q!==m.qid)return
-  detail(m)
+  detail(m,back)
   const fresh=added(before,state.visits,items)
   if(fresh.length)$('#record').insertAdjacentHTML('beforebegin','<div class="new-badges" role="status"><p>記念の印が増えました</p><div>'+fresh.map(badge).join('')+'</div></div>')
  })
@@ -169,7 +173,7 @@ function results(){
  const draw=$('#open-gacha')
  const narrowed=query||pref||city||statusFilter||nearbyCenter||savedOnly||grade||strength
  draw.disabled=!destinations.length
- draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から、1館が出ます。')
+ draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から出ます。')
  $('#reset-search').hidden=!narrowed
  const out=$('#results')
  const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0

@@ -242,7 +242,15 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .prize h3{font:600 24px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif;margin:4px 0;overflow-wrap:anywhere}
 .prize .actions{justify-content:center}
 .cheer{color:var(--red);font-weight:700;margin:0 0 10px}
-#turn{min-width:210px;margin-top:12px}
+.turns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.turns button{min-width:140px;min-height:48px}
+.prize .markers:not(:empty){justify-content:center;margin:8px 0 0}
+.haul{list-style:none;margin:0;padding:0;text-align:left}
+.haul button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left}
+.haul .stamp{width:56px;flex:none;margin:0}
+.haul button>span{min-width:0;flex:1}
+.haul b{display:block;overflow-wrap:anywhere}
+.prize .haul .markers:not(:empty){justify-content:flex-start;margin-top:4px}
 @media(max-width:700px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.book-tabs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:no-preference){
  .turning .knob{animation:knob 1.1s ease-in-out}

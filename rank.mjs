@@ -58,7 +58,7 @@ export function rankPanel(entry){
   const head='<span>'+s.label+(entry[s.key]?.estimated?'（推定）':'')+'</span>'+(r.done?'<span>'+s.points.toFixed(1)+' 点</span>':'')
   if(!items.length)return r.done?'<p class="axis">'+head+'</p>':''
   return '<details><summary class="axis">'+head+'</summary><ul>'+items.map(x=>
-   '<li>'+esc(x.note)+'<small>'+'<span>'+esc(x.checked)+' 確認</span></small></li>').join('')+'</ul></details>'
+   '<li>'+esc(x.note)+(x.url?'<small><span>'+esc(x.checked)+' 確認</span></small>':'')+'</li>').join('')+'</ul></details>'
  }).join('')
  const grade=/^(SS|[SABC])$/.test(r.grade)?'ランク <b>'+r.grade+'</b>':r.grade
  return '<section class="rank" aria-label="ランク"><p class="grade"><span>'+grade+'</span>'+(r.done?'<span class="points">'+r.total.toFixed(1)+' 点</span>':'')+'</p>'+
