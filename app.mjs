@@ -3,19 +3,19 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-4'
+import {gacha} from './gacha.mjs?v=20270101-5'
 import {keepsake,badge,achievements} from './keepsake.mjs'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
 import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
-import {axes,rate,filterRank,rankPanel} from './rank.mjs'
+import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-5'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-4'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-5'
 const view=$('#view'),dialog=$('dialog')
-let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
+let items=[],prefs={},query='',pref='',city='',order='rank-asc',mode='一覧',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳'
@@ -213,7 +213,7 @@ function detail(m,back){
 }
 function results(){
  const matches=filterRank(filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city),ranks||{},grade,strength)
- const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):matches
+ const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):ranks&&order.startsWith('rank-')?sortByRank(matches,ranks,order==='rank-desc'):matches
  const destinations=filtered.filter(eligibleDestination)
  $('#order').disabled=!!nearbyCenter
  const draw=$('#open-gacha')
@@ -225,7 +225,7 @@ function results(){
  const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0
  $('#missing-coordinates').textContent=missing?('位置が不明な'+missing+'館は含まれていません。'):''
  $('#count').textContent=filtered.length.toLocaleString()+' 館'
- const active=[statusFilter,grade,strength,order!=='name'&&!nearbyCenter].filter(Boolean).length
+ const active=[statusFilter,grade,strength].filter(Boolean).length
  $('#filter-count').textContent=active?active+'件適用中':'条件を追加'
  if(!filtered.length){
   if(missing){
@@ -339,15 +339,15 @@ function search(){
   <select id="city" aria-label="市区町村"></select>
  </div>
  <div class="row search-actions">
-  <details id="advanced-filters" ${statusFilter||grade||strength||order!=='name'?'open':''}><summary>詳細フィルター <span id="filter-count"></span></summary><div class="stats">
+  <details id="advanced-filters" ${statusFilter||grade||strength?'open':''}><summary>詳細フィルター <span id="filter-count"></span></summary><div class="stats">
    <select id="visitFilter" aria-label="訪問状況">
     <option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option>
    </select>
-   <select id="rank" aria-label="ランク"><option value="">ランクすべて</option>${['SS','S','A','B','C'].map(g=>`<option value="${g}">ランク ${g}</option>`).join('')}</select>
+   <select id="rank" aria-label="ランク"><option value="">ランクすべて</option>${['C','B','A','S','SS'].map(g=>`<option value="${g}">ランク ${g}</option>`).join('')}</select>
    <select id="strength" aria-label="いちばんの強み"><option value="">強みすべて</option>${axes.map(a=>`<option>${a.label}</option>`).join('')}</select>
-   <select id="order" aria-label="並び順"><option value="name">館名順</option><option value="city">市区町村順</option></select>
   </div></details>
   <b id="count" role="status"></b>
+  <select id="order" aria-label="並び順"><option value="rank-asc">ランク昇順（C → SS）</option><option value="rank-desc">ランク降順（SS → C）</option><option value="name">館名順</option><option value="city">市区町村順</option></select>
   <button id="open-gacha">美術館ガチャを回す</button>
   <div class="tabs"><button>一覧</button><button>地図</button></div>
  </div>
@@ -403,7 +403,8 @@ function search(){
  }
  showCities()
  citySelect.onchange=()=>{city=citySelect.value;limit=36;results()}
- orderSelect.value=order
+ for(const option of orderSelect.options)if(option.value.startsWith('rank-'))option.disabled=!ranks
+ orderSelect.value=!ranks&&order.startsWith('rank-')?'name':order
  orderSelect.onchange=()=>{order=orderSelect.value;limit=36;results()}
  select.onchange=()=>{pref=select.value;city='';showCities();limit=36;results()}
  for(const b of document.querySelectorAll('.tabs button')){

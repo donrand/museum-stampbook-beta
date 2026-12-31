@@ -47,6 +47,16 @@ export function filterRank(items,ranks,grade,strength){
   return r.done&&(!grade||r.grade===grade)&&(!strength||r.strengths.includes(strength))
  })
 }
+// 点数が確認できるランクのみ並べ替え、ランクなし・調査中は常に末尾。
+export function sortByRank(items,ranks,descending=false){
+ const scored=items.map(m=>({m,r:rate(ranks?.[m.qid])}))
+ const points=r=>/^(SS|[SABC])$/.test(r.grade)?r.total:null
+ return scored.sort((a,b)=>{
+  const x=points(a.r),y=points(b.r)
+  if(x===null||y===null)return x===y?0:x===null?1:-1
+  return descending?y-x:x-y
+ }).map(x=>x.m)
+}
 // 点数とは別に、その館でしか見られない作品を1つ伝える。低いランクや調査中の館でも出す。
 const herePart=here=>here?'<p class="here">ここでしか見られない作品<b>'+esc(here.work)+'</b><small><span>'+(here.always?'常設':'展示替えあり')+'</span>'+'<span>'+esc(here.checked)+' 確認</span></small></p>':''
 // 調査中の館は、点数を出さずに調べた強みの根拠だけを見せる。

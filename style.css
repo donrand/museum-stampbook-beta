@@ -427,3 +427,5 @@ label.favorite>*{width:auto;margin:0}
  .search-actions #open-gacha{order:2;flex:1 0 100%;margin:0}
  .home-shortcuts button{padding:10px;font-size:14px}
 }
+
+.search-actions #order{min-width:0;max-width:100%;font-size:14px;min-height:44px}
