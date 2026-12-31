@@ -26,9 +26,11 @@ export function fits(key,text){
 export function track(state,{rows:current,generation},now){
  const recreated=state.generation?state.generation!==generation.id:generation.fresh
  if(recreated){
-  // The records database was recreated. Read from revision zero to restore its contents.
-  state={owner:state.owner,rev:0,base:{}}
+  // 訪問と行きたいを復元する。別の場所に保存した名前の同期状態は引き継ぐ。
+  const name=state.base['n:n']
+  state={owner:state.owner,rev:0,base:name?{'n:n':name}:{}}
  }
+ if(state.rev===0)state.visitDeletionsReplayed=true
  state.generation=generation.id
  const {base}=state
  const mark=(key,text)=>{base[key]={text,at:Math.max(now,(base[key]?.at||0)+1),dirty:true,...(!fits(key,text)&&{held:true})}}
@@ -97,6 +99,31 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
   await store.save(next)
   return next
  }
+ // 旧版が読み飛ばした可能性のある訪問の削除だけを再取得する。
+ // 通常の同期位置と端末の編集中の内容はそのまま保持する。
+ async function replayVisitDeletions(state,connection){
+  let changed=false
+  while(!state.visitDeletionsReplayed){
+   const page=await connection.pull(state.visitDeletionCursor??0)
+   if(page.error)return {error:page.error,changed}
+   const changes=page.items.filter(x=>x.kind==='v'&&x.deleted)
+    .map(x=>({key:'v:'+x.id,text:null,deletedVisit:true}))
+   if(changes.length){
+    connection.assertCurrent()
+    await local.apply(changes,connection.assertCurrent)
+    for(const {key} of changes)delete state.base[key]
+    changed=true
+   }
+   connection.assertCurrent()
+   if(page.more)state.visitDeletionCursor=page.rev
+   else{
+    delete state.visitDeletionCursor
+    state.visitDeletionsReplayed=true
+   }
+   await store.save(state)
+  }
+  return {changed}
+ }
  async function receive(state,connection){
   let changed=false
   for(;;){
@@ -106,7 +133,8 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
    for(const x of page.items){
     const key=x.kind+':'+x.id,b=state.base[key],text=remoteText(x)
     const deletedVisit=x.kind==='v'&&x.deleted
-    if(!deletedVisit&&b?.dirty&&b.at>x.at)continue
+    const pendingVisitDeletion=x.kind==='v'&&b?.dirty&&b.text===null
+    if(!deletedVisit&&(pendingVisitDeletion||b?.dirty&&b.at>x.at))continue
     if(deletedVisit||(b?.text??null)!==text)changes.push({key,expect:b?.text??null,text,deletedVisit})
     if(text===null)delete state.base[key]
     else state.base[key]={text,at:x.at}
@@ -160,7 +188,9 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
  }
  async function run(uid,state,connection){
   if(state?.owner!==uid)return {error:'owner'}
-  let changed=false
+  const replay=await replayVisitDeletions(state,connection)
+  if(replay.error)return replay
+  let changed=replay.changed
   for(let i=0;i<3;i++){
    const got=await receive(state,connection)
    changed||=got.changed
@@ -200,7 +230,7 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
    connection.assertCurrent()
    if(changes.length)await local.apply(changes,connection.assertCurrent)
    connection.assertCurrent()
-   const state={owner:uid,rev:since,base,generation:generation.id}
+   const state={owner:uid,rev:since,base,generation:generation.id,visitDeletionsReplayed:true}
    await store.save(state)
    return {...await run(uid,state,connection),changed:true}
   }),
@@ -212,10 +242,15 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
    const state=await fresh()
    const {pending,held}=counts(state)
    if(state?.owner!==uid||pending||held)return false
-   const {rows}=await local.read()
+   const {rows,generation}=await local.read()
+   if(generation.id!==state.generation||rows.size!==Object.keys(state.base).length||
+      [...rows].some(([key,text])=>state.base[key]?.text!==text))return false
+   assertCurrent()
+   // Detach first. If local deletion is interrupted, no later sync may
+   // interpret the missing device records as deletions to send to the cloud.
+   await store.save(null)
    assertCurrent()
    await local.apply([...rows].map(([key,text])=>({key,expect:text,text:null})),assertCurrent)
-   await store.save(null)
    return true
   })
  }
