@@ -1,7 +1,7 @@
 import {esc} from './ui.mjs'
 import {progress} from './search.mjs'
 import {summarize,today} from './visits.mjs'
-import {earned,upcoming,prefCounts,yearly,years} from './awards.mjs'
+import {awards,prefCounts,yearly,years} from './awards.mjs'
 const none='#f3efe2',levels=['#eab9a3','#d67f63','#b33b26'],edge='#a9b3a4'
 const shade=n=>!n?none:levels[n<2?0:n<4?1:2]
 // 本州を大きく見せるため、離れた沖縄は左上の枠に描く。
@@ -11,12 +11,16 @@ export function badge(a){
  const done=Boolean(a.day)
  return `<figure class="badge${done?'':' next'}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="41" stroke-width="1"/>
   <text x="50" y="${a.sub?57:63}" font-size="${a.mark.length>2?28:35}">${a.mark}</text><text x="50" y="77" font-size="15">${a.sub}</text></svg>
-  <figcaption><b>${a.name}</b><small>${done?a.day.replaceAll('-','.'):a.rest}</small></figcaption></figure>`
+  <figcaption><b>${a.name}</b><small>${done?a.day.replaceAll('-','.'):a.rest}</small>${done?'':`<progress aria-hidden="true" value="${a.value}" max="${a.goal}"></progress>`}</figcaption></figure>`
+}
+export function achievements(root,{visits,items,ranks}){
+ const all=awards(visits,items,ranks)
+ root.innerHTML=`<h2>実績</h2><p><span class="total">${all.filter(a=>a.day).length} / ${all.length}</span></p>`+
+  [...new Set(all.map(a=>a.group))].map(g=>`<section class="badges"><h3>${g}</h3><div>${all.filter(a=>a.group===g).map(badge).join('')}</div></section>`).join('')
 }
 let chosen='',openYear=false,year=''
 export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickname}){
  const rates=progress(items,visits),counts=prefCounts(visits,items)
- const done=earned(visits,items),next=upcoming(visits,items)
  const all=years(visits)
  if(!all.includes(year))year=all.includes(today().slice(0,4))?today().slice(0,4):all[0]||''
  root.innerHTML=`<section class="passport-map"><h2>わたしの日本地図</h2>
@@ -24,7 +28,6 @@ export function keepsake(root,{items,prefs,visits,loadOutline,lookup,card,nickna
   <p class="legend">${['1館','2〜3館','4館以上'].map((s,i)=>`<span><span class="swatch" style="background:${levels[i]}"></span>${s}</span>`).join('')}</p>
   <select id="pref-choice" aria-label="都道府県を選ぶ"><option value="">都道府県を選ぶ</option>${Object.keys(rates).sort().map(c=>`<option value="${c}">${esc(prefs[c])}　${rates[c].visited} / ${rates[c].total} 館</option>`).join('')}</select>
   <div id="pref-detail" aria-live="polite"></div></section>
-  <section class="badges"><h2>記念の印</h2><div>${done.map(badge).join('')}${next.map(badge).join('')}</div></section>
   ${all.length?`<details class="yearly"><summary>一年のまとめ画像</summary><select id="year-choice" aria-label="年を選ぶ">${all.map(y=>`<option value="${y}">${Number(y)}年</option>`).join('')}</select>
   <canvas width="1080" height="1350" role="img"></canvas>
   <div class="actions"><button class="primary" id="save-year" disabled>画像を保存</button><button id="share-year" hidden>共有する</button></div><p id="year-status" role="status"></p></details>`:''}`

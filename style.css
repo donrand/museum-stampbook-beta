@@ -255,7 +255,8 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .haul button>span{min-width:0;flex:1}
 .haul b{display:block;overflow-wrap:anywhere}
 .prize .haul .markers:not(:empty){justify-content:flex-start;margin-top:4px}
-@media(max-width:700px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.book-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.book-tabs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){.book-tabs{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:no-preference){
  .turning .knob{animation:knob 1.1s ease-in-out}
  .turning .machine{animation:shake .18s linear infinite}
@@ -296,6 +297,8 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .badge b,.badge small{display:block;font-size:13px}
 .badge.next svg{opacity:.4;filter:grayscale(1);stroke-dasharray:4 4}
 .badge.next b{color:#676e64}
+.badge progress{display:block;width:72px;height:6px;margin:6px auto 0;accent-color:var(--red)}
+.badges h3{margin:0;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .new-badges{text-align:center;border:1px solid #d4a694;background:#fff7ef;border-radius:14px;padding:16px;margin-bottom:18px}
 .new-badges p{margin:0;font-weight:600;color:#913621}
 .new-badges>div{display:flex;flex-wrap:wrap;justify-content:center}

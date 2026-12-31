@@ -13,7 +13,7 @@ export function setNickname(name){
   return true
  }catch{return false}
 }
-const tabs=['スタンプ帳','行きたい','履歴']
+const tabs=['スタンプ帳','行きたい','履歴','実績']
 const date=day=>day.replaceAll('-','.')
 export function memberHeader(view,{state,items,tab,select,renamed}){
  const j=journey(state.visits,items)

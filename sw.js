@@ -4,7 +4,7 @@ const files=['config.mjs','passport.mjs','sync.mjs','vault.mjs','shelf.mjs','awa
  'data/prefs.json','data/places.json','data/japan.json','data/museums.json','manifest.webmanifest','icon192.png','icon512.png']
 const scope=self.registration.scope
 const prefix='stampbook:'+scope+':'
-const version=prefix+'13.13'
+const version=prefix+'13.14'
 const allowed=new Set(files.map(path=>new URL(path,scope).href))
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])))

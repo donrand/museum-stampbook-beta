@@ -4,7 +4,7 @@ import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
 import {gacha} from './gacha.mjs'
-import {keepsake,badge} from './keepsake.mjs'
+import {keepsake,badge,achievements} from './keepsake.mjs'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
@@ -84,6 +84,7 @@ function mypage(){
   calendar($('#calendar'),state.visits,lookup,card)
   history($('#history'),shelf)
  }
+ if(tab==='実績')achievements(view.querySelector('.book'),{visits:state.visits,items,ranks})
  memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>{redrawYear();vault?.touch()}})
  vault?.panel($('#vault'))
  transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{
@@ -155,8 +156,8 @@ function detail(m,back){
   refreshCards()
   if(!dialog.open||dialog.dataset.q!==m.qid)return
   detail(m,back)
-  const fresh=added(before,state.visits,items)
-  if(fresh.length)$('#record').insertAdjacentHTML('beforebegin','<div class="new-badges" role="status"><p>記念の印が増えました</p><div>'+fresh.map(badge).join('')+'</div></div>')
+  const fresh=added(before,state.visits,items,ranks)
+  if(fresh.length)$('#record').insertAdjacentHTML('beforebegin','<div class="new-badges" role="status"><p>実績を達成しました</p><div>'+fresh.map(badge).join('')+'</div></div>')
  })
  else $('#record').textContent=modeInfo.reason
  dialog.dataset.q=m.qid
