@@ -1,18 +1,18 @@
-import {home} from './news.mjs?v=20270101-ux5'
+import {home} from './news.mjs?v=20270101-ux6'
 import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
-import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux5'
+import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux6'
 import {transferPanel} from './transfer.mjs'
-import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux5'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux5'
+import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux6'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux6'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux5'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux5'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux6'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux6'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux5'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux6'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -70,7 +70,7 @@ function render(){
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.dataset.page)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
  else if(page==='ホーム'){
-  home(view,listed,prefs,state,readable,saveFeatured,render)
+  home(view,listed,prefs,state,readable,saveFeatured,render,ranks)
   const section=document.createElement('div')
   section.className='growth-home'
   section.innerHTML='<section id="type-quiz" class="growth-panel"></section><section id="weekend" class="growth-panel"></section>'
@@ -424,7 +424,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux5')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux6')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made

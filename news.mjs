@@ -1,4 +1,4 @@
-import {spotlight} from './feature.mjs'
+import {spotlight} from './feature.mjs?v=20270101-ux6'
 import {esc} from './ui.mjs'
 import {today,validDay} from './visits.mjs'
 
@@ -24,10 +24,10 @@ const facade=`<svg viewBox="0 0 420 240" aria-hidden="true">
  <path d="M15 45l9 4 11-8m12-16 9 5 9-8m42 18 7 4 8-6" stroke="#eddfbc" stroke-width="2" fill="none"/>
  </svg>`
 const external='target="_blank" rel="noopener noreferrer"'
-export async function home(view,items,prefs,state,readable,save,retry){
+export async function home(view,items,prefs,state,readable,save,retry,ranks){
  const index=new Map(items.map(m=>[m.qid,m]))
  view.innerHTML='<section class="news"><div class="mast"><div><small>DAILY MUSEUM　 /　 JAPAN</small><h1>今日のおすすめ美術館</h1></div></div><section id="spotlight">作品を読み込んでいます…</section><h2 class="news-title">美術館ニュース</h2><div id="stories" role="status">新着情報を読み込んでいます…</div></section>'
- spotlight(view.querySelector('#spotlight'),items,prefs,state,save)
+ spotlight(view.querySelector('#spotlight'),items,prefs,state,save,ranks)
  const box=view.querySelector('#stories')
  const controller=new AbortController()
  const timer=setTimeout(()=>controller.abort(),9000)
@@ -40,7 +40,7 @@ export async function home(view,items,prefs,state,readable,save,retry){
  }catch{
   if(box.isConnected){
    box.innerHTML='<p>ニュースを取得できませんでした。</p><button>再試行</button>'
-   box.querySelector('button').onclick=()=>retry?retry():home(view,items,prefs,state,readable,save)
+   box.querySelector('button').onclick=()=>retry?retry():home(view,items,prefs,state,readable,save,undefined,ranks)
   }
   return
  }finally{clearTimeout(timer)}
