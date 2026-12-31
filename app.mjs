@@ -3,7 +3,7 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-3'
+import {gacha} from './gacha.mjs?v=20270101-4'
 import {keepsake,badge,achievements} from './keepsake.mjs'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
@@ -13,7 +13,7 @@ import {axes,rate,filterRank,rankPanel} from './rank.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types} from './growth.mjs?v=20270101-3'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-4'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -66,16 +66,22 @@ async function reload(){
 }
 function render(){
  const labels=['ホーム','探す','マイページ']
- $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'">'+s+'</button>').join('')
+ $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'"'+(page===s?' aria-current="page"':'')+'>'+s+'</button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.textContent)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
  else if(page==='ホーム'){
-  home(view,items,prefs,state,readable,saveFeatured)
+  home(view,items,prefs,state,readable,saveFeatured,render)
   const section=document.createElement('div')
   section.className='growth-home'
   section.innerHTML='<section id="type-quiz" class="growth-panel"></section><section id="weekend" class="growth-panel"></section>'
   view.querySelector('.news-title').before(section)
-  quiz(section.querySelector('#type-quiz'),{items,prefs,ranks,initial:sharedType})
+  const shortcuts=document.createElement('div')
+  shortcuts.className='home-shortcuts'
+  shortcuts.innerHTML='<button class="primary" id="quick-quiz"><b>'+ (storedType()?'診断結果を見る':'美術館タイプ診断')+'</b><small>6問・16タイプ</small></button><button id="quick-record"><b>訪問を記録する</b><small>美術館を検索してスタンプを集める</small></button>'
+  view.querySelector('#spotlight').before(shortcuts)
+  shortcuts.querySelector('#quick-quiz').onclick=()=>{section.querySelector('#quiz-start')?.click();section.querySelector('#type-quiz').scrollIntoView({block:'start',behavior:'smooth'})}
+  shortcuts.querySelector('#quick-record').onclick=startVisit
+  quiz(section.querySelector('#type-quiz'),{items,prefs,ranks,initial:sharedType,onResult:()=>{shortcuts.querySelector('#quick-quiz b').textContent='診断結果を見る'}})
   weekend(section.querySelector('#weekend'),{items,prefs,ranks,state})
  }
  else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
@@ -84,6 +90,11 @@ function render(){
   view.innerHTML='<p>この端末の記録を読み取れません。ブラウザの保存設定を確認してください。</p><button id="retry">再読込</button>'
   $('#retry').onclick=()=>sync().catch(()=>{}).then(render)
  }else mypage()
+}
+function startVisit(){
+ query=pref=city=statusFilter=grade=strength=''
+ savedOnly=false;mode='一覧';clearLocation();go('探す')
+ $('.fields input')?.focus()
 }
 function mypage(){
  view.innerHTML='<div class="book">'+(tab==='スタンプ帳'?book(state,lookup,card):'')+'</div><section id="vault"></section><section id="transfer"></section>'
@@ -104,6 +115,15 @@ function mypage(){
  memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>{redrawYear();vault?.touch()}})
  const member=view.querySelector('.member')
  member.insertAdjacentHTML('afterend',levelPanel(visitedIds.size))
+ if(!visitedIds.size&&modeInfo.canWrite){
+  member.insertAdjacentHTML('afterend','<button class="primary empty-start">最初の美術館を記録する</button>')
+  view.querySelector('.empty-start').onclick=startVisit
+ }
+ const own=storedType()
+ if(own){
+  member.insertAdjacentHTML('afterend','<button class="my-type"><span><small>あなたの美術館タイプ</small><b>'+esc(types[own].name)+'</b></span><span>結果を見る ›</span></button>')
+  view.querySelector('.my-type').onclick=()=>{go('ホーム');$('#type-quiz').scrollIntoView({block:'start',behavior:'smooth'})}
+ }
  if(tab==='スタンプ帳'){
   const profile=document.createElement('div')
   view.querySelector('.book').after(profile)
@@ -170,7 +190,7 @@ function addressBlock(m){
  return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m,back){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div>'+rankPanel(ranks?.[m.qid])+'<div id="record"></div><div id="guide"></div><div id="museum-share"></div>'
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'+rankPanel(ranks?.[m.qid])+'<div id="museum-share"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  if(back)$('.back').onclick=()=>{if(!discardDraft())return;dialog.dataset.q='';dialog.oncancel=null;back()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
@@ -205,6 +225,8 @@ function results(){
  const missing=nearbyCenter?matches.filter(m=>!hasCoordinates(m)).length:0
  $('#missing-coordinates').textContent=missing?('位置が不明な'+missing+'館は含まれていません。'):''
  $('#count').textContent=filtered.length.toLocaleString()+' 館'
+ const active=[statusFilter,grade,strength,order!=='name'&&!nearbyCenter].filter(Boolean).length
+ $('#filter-count').textContent=active?active+'件適用中':'条件を追加'
  if(!filtered.length){
   if(missing){
    out.innerHTML='<p class="empty">この範囲に美術館はありません。</p>'
@@ -317,14 +339,15 @@ function search(){
   <select id="city" aria-label="市区町村"></select>
  </div>
  <div class="row search-actions">
-  <div class="stats"><b id="count" role="status"></b>
+  <details id="advanced-filters" ${statusFilter||grade||strength||order!=='name'?'open':''}><summary>詳細フィルター <span id="filter-count"></span></summary><div class="stats">
    <select id="visitFilter" aria-label="訪問状況">
     <option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option>
    </select>
    <select id="rank" aria-label="ランク"><option value="">ランクすべて</option>${['SS','S','A','B','C'].map(g=>`<option value="${g}">ランク ${g}</option>`).join('')}</select>
    <select id="strength" aria-label="いちばんの強み"><option value="">強みすべて</option>${axes.map(a=>`<option>${a.label}</option>`).join('')}</select>
    <select id="order" aria-label="並び順"><option value="name">館名順</option><option value="city">市区町村順</option></select>
-  </div>
+  </div></details>
+  <b id="count" role="status"></b>
   <button id="open-gacha">美術館ガチャを回す</button>
   <div class="tabs"><button>一覧</button><button>地図</button></div>
  </div>
@@ -374,7 +397,7 @@ function search(){
  input.oninput=()=>{query=input.value;limit=36;results()}
  const citySelect=$('#city'),orderSelect=$('#order')
  function showCities(){
-  citySelect.disabled=!pref
+  citySelect.disabled=citySelect.hidden=!pref
   citySelect.innerHTML='<option value="">'+(pref?'市区町村すべて':'市区町村（県を選択）')+'</option>'+cities(items,pref).map(c=>'<option value="'+c.code+'">'+esc(c.name)+'（'+c.count+'）</option>').join('')
   citySelect.value=city
  }

@@ -395,3 +395,35 @@ label.favorite>*{width:auto;margin:0}
 .growth-stats div{background:#edf0e9;padding:12px 3px;border-radius:10px}
 .growth-stats b{display:block;font-size:clamp(20px,5vw,32px);overflow-wrap:anywhere;line-height:1.3}
 @media(max-width:660px){.growth-home{grid-template-columns:1fr;gap:12px}.growth-panel,.growth-public,.public-editor,.growth-level{padding:14px}.growth-museum{padding:8px}.growth-museum small{letter-spacing:0}}
+
+/* 主要操作を先に、詳細条件は必要なときに */
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.home-shortcuts button{min-height:76px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px;line-height:1.35}
+.home-shortcuts small{font-size:12px;letter-spacing:0}
+.home-shortcuts .primary small{color:#e1d9c7}
+#type-quiz{scroll-margin-top:16px}
+.quick-share{width:100%;margin-top:12px}
+.quick-share-status:empty{display:none}
+.share-card summary{cursor:pointer;padding:8px 4px;min-height:44px}
+.empty-start,.my-type{width:100%;margin:8px 0}
+.my-type{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px}
+.my-type b,.my-type small{display:block}
+#advanced-filters{flex:1 0 100%;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fffdf8;min-width:0}
+#advanced-filters summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+#advanced-filters summary::after{content:'＋'}
+#advanced-filters[open] summary::after{content:'−'}
+#filter-count{margin-left:auto;font-size:12px;font-weight:400}
+#advanced-filters .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 0 12px;width:100%}
+#advanced-filters select{min-width:0;width:100%}
+.fields #city[hidden]{display:none}
+.search-actions{row-gap:8px}
+.search-actions #count{margin-right:auto}
+#record{margin-bottom:12px}
+#guide{margin-bottom:12px}
+@media(max-width:660px){
+ nav button{min-height:44px}
+ .identity{padding:8px 0 12px}
+ .identity .stamp{width:72px;margin-bottom:4px}
+ .search-actions #open-gacha{order:2;flex:1 0 100%;margin:0}
+ .home-shortcuts button{padding:10px;font-size:14px}
+}

@@ -60,7 +60,14 @@ export function routeURL(hash=''){
 function museumRows(items,prefs,ranks){
  return items.map(m=>'<button class="growth-museum" data-q="'+esc(m.qid)+'">'+stamp(m)+'<span><small>'+esc(prefs[m.pref]||'地域未確認')+'</small><b>'+esc(m.name)+'</b><small>'+esc(ranks?.[m.qid]?.feature||'')+'</small></span><em>›</em></button>').join('')
 }
-export function quiz(root,{items,prefs,ranks,initial}){
+const diagnosisKey='museum-stampbook:diagnosis'
+export function storedType(storage){
+ try{const key=(storage??globalThis.localStorage).getItem(diagnosisKey);return Object.hasOwn(types,key)?key:null}catch{return null}
+}
+export function saveType(key,storage){
+ try{if(Object.hasOwn(types,key))(storage??globalThis.localStorage).setItem(diagnosisKey,key)}catch{}
+}
+export function quiz(root,{items,prefs,ranks,initial,onResult}){
  let answers=[]
  function start(){
   root.innerHTML='<h2>美術館タイプ診断</h2><p>6問で16タイプから、あなたに合う美術館を探します。</p><button class="primary" id="quiz-start">診断する</button>'
@@ -70,16 +77,17 @@ export function quiz(root,{items,prefs,ranks,initial}){
   const n=answers.length,[title,...options]=questions[n]
   root.innerHTML='<div class="quiz-step"><small>質問 '+(n+1)+' / '+questions.length+'</small><progress value="'+n+'" max="'+questions.length+'"></progress><h2>'+esc(title)+'</h2><div class="quiz-options">'+options.map((s,i)=>'<button data-answer="'+keys[i]+'">'+esc(s)+'</button>').join('')+'</div><button id="quiz-back">'+(n?'前の質問':'最初に戻る')+'</button></div>'
   root.querySelector('#quiz-back').onclick=()=>{if(n){answers.pop();question()}else start()}
-  for(const b of root.querySelectorAll('[data-answer]'))b.onclick=()=>{answers.push(b.dataset.answer);if(answers.length===questions.length)result(diagnose(answers));else question()}
+  for(const b of root.querySelectorAll('[data-answer]'))b.onclick=()=>{answers.push(b.dataset.answer);if(answers.length===questions.length)result(diagnose(answers),false,true);else question()}
  }
- function result(key,shared=false){
+ function result(key,shared=false,persist=false){
   if(!Object.hasOwn(types,key)){start();return}
+  if(persist){saveType(key);onResult?.()}
   const type=types[key],recs=recommendations(items,ranks,key)
-  root.innerHTML='<div class="quiz-result"><small>'+(shared?'共有された美術館タイプ':'あなたの美術館タイプ')+'</small><h2>'+esc(type.name)+'</h2><p>'+esc(type.description)+'</p><p class="source">好みの傾向を楽しむための診断です。おすすめは美術館データ（推定を含む）の強みを参考にしています。</p></div><h3>おすすめの美術館</h3>'+ (recs.length?museumRows(recs,prefs,ranks):'<p>おすすめの館情報は現在取得できません。</p>')+'<div class="growth-share"></div><button id="quiz-again">'+(shared?'自分のタイプを診断する':'もう一度診断する')+'</button>'
+  root.innerHTML='<div class="quiz-result"><small>'+(shared?'共有された美術館タイプ':'あなたの美術館タイプ')+'</small><h2>'+esc(type.name)+'</h2><p>'+esc(type.description)+'</p><p class="source">好みの傾向を楽しむための診断です。おすすめは美術館データ（推定を含む）の強みを参考にしています。</p></div><div class="growth-share"></div><h3>おすすめの美術館</h3>'+ (recs.length?museumRows(recs,prefs,ranks):'<p>おすすめの館情報は現在取得できません。</p>')+'<button id="quiz-again">'+(shared?'自分のタイプを診断する':'もう一度診断する')+'</button>'
   shareCard(root.querySelector('.growth-share'),{label:'美術館タイプ診断',title:type.name,subtitle:type.description,url:shareURL('type',key)})
   root.querySelector('#quiz-again').onclick=()=>{answers=[];question()}
  }
- if(initial&&Object.hasOwn(types,initial))result(initial,true);else start()
+ if(initial&&Object.hasOwn(types,initial))result(initial,true);else if(storedType())result(storedType());else start()
 }
 
 // 2. 端末内で共有画像を生成。アプリの個人情報・画像をサーバーに送らない。
@@ -122,9 +130,16 @@ export function paintCard(canvas,{label,title,subtitle,url}){
  ctx.fillText(lines(ctx,base,900,1)[0]||'',90,1265)
 }
 export function shareCard(root,content){
- root.innerHTML='<details class="share-card"><summary>共有カードを作る</summary><canvas width="1080" height="1350" role="img" aria-label="'+esc(content.title)+'の共有カード"></canvas><div class="actions"><button class="primary" data-save disabled>画像を保存</button><button data-share hidden>共有する</button><button data-copy>リンクをコピー</button></div><input data-link aria-label="共有リンク" readonly><p role="status"></p></details>'
- const details=root.querySelector('details'),canvas=root.querySelector('canvas'),save=root.querySelector('[data-save]'),share=root.querySelector('[data-share]'),link=root.querySelector('[data-link]'),status=root.querySelector('[role=status]')
+ root.innerHTML='<button class="primary quick-share" data-quick-share>リンクを共有</button><p class="quick-share-status" role="status"></p><details class="share-card"><summary>画像カードを作る</summary><canvas width="1080" height="1350" role="img" aria-label="'+esc(content.title)+'の共有カード"></canvas><div class="actions"><button class="primary" data-save disabled>画像を保存</button><button data-share hidden>共有する</button><button data-copy>リンクをコピー</button></div><input data-link aria-label="共有リンク" readonly><p role="status"></p></details>'
+ const details=root.querySelector('details'),canvas=root.querySelector('canvas'),save=root.querySelector('[data-save]'),share=root.querySelector('[data-share]'),link=root.querySelector('[data-link]'),status=details.querySelector('[role=status]')
  link.value=content.url
+ root.querySelector('[data-quick-share]').onclick=async()=>{
+  const feedback=root.querySelector('.quick-share-status')
+  try{
+   if(navigator.share){await navigator.share({title:content.title,url:content.url});return}
+   await navigator.clipboard.writeText(content.url);feedback.textContent='リンクをコピーしました。'
+  }catch(e){if(e.name!=='AbortError'){details.open=true;link.select();feedback.textContent='下のリンクを手動でコピーしてください。'}}
+ }
  let file=null
  details.ontoggle=()=>{
   if(!details.open||file)return
