@@ -1,14 +1,14 @@
 import {createPassport,SignedOut} from './passport.mjs'
 import {createSync,textOf,recordOf} from './sync.mjs'
 import {snapshot,snapshotWithGeneration,applyChanges} from './store.mjs'
-import {nickname,setNickname} from './member.mjs'
+import {nickname,setNickname,storedNickname} from './member.mjs'
 import {esc} from './ui.mjs'
 
 const local={
  async read(){
-  const {visits,wanted,generation}=await snapshotWithGeneration(),name=nickname()
+  const {visits,wanted,generation}=await snapshotWithGeneration(),name=storedNickname()
   const rows=new Map([...visits.map(v=>['v:'+v.id,textOf('v',v)]),...wanted.map(m=>['w:'+m.qid,textOf('w',m)]),...(name?[['n:n',textOf('n',{name})]]:[])])
-  return {rows,generation}
+  return {rows,generation,nicknameCleared:name===''}
  },
  async apply(changes,assertCurrent){
   await applyChanges(changes.filter(c=>c.key[0]!=='n').map(({key,expect,text,deletedVisit})=>({kind:key[0],id:key.slice(2),value:recordOf(key,text),
@@ -51,7 +51,7 @@ export const stateText=({pending,held,stop,busy})=>{
 }
 export function createVault(config,{changed}){
  const passport=createPassport(config),sync=createSync({local,store,api:passport.forUser,lock})
- let root=null,info={owner:null,pending:0,held:0},stop='',busy=false,message='',screen='',timer=0,failures=0,last=0
+ let root=null,info={owner:null,pending:0,held:0},stop='',busy=false,leaving=false,message='',screen='',timer=0,failures=0,last=0
  const uid=()=>passport.user()?.id
  const button=(id,label,kind='')=>`<button id="${id}"${kind?` class="${kind}"`:''}>${label}</button>`
  function later(ms){clearTimeout(timer);timer=setTimeout(work,ms)}
@@ -75,7 +75,7 @@ export function createVault(config,{changed}){
  }
  async function work(){
   const owner=uid()
-  if(!owner)return
+  if(!owner||leaving)return
   if(info.owner===owner)return attempt(()=>sync.run(owner))
   if(!info.owner&&!(await local.read()).rows.size&&uid()===owner)return attempt(()=>sync.adopt(owner))
   draw()
@@ -121,13 +121,20 @@ export function createVault(config,{changed}){
   async skip(){await passport.logout()},
   out(){screen='out'},del(){screen='del'},back(){screen=''},
   async leave(owner){
-   if(root.querySelector('[value=erase]').checked){
-    if(!await sync.erase(owner,passport.forUser(owner).assertCurrent)){message='未保管の記録があるため、消しませんでした。';return}
-    await changed()
-   }
-   clearTimeout(timer)
-   if(uid()===owner)await passport.logout()
-   screen='';stop=''
+   leaving=true
+   try{
+    let remaining=false
+    if(root.querySelector('[value=erase]').checked){
+     const result=await sync.erase(owner,passport.forUser(owner).assertCurrent)
+     if(result==='blocked'){message='未保管の記録があるため、消しませんでした。';return}
+     remaining=result==='remaining'
+     await changed()
+    }
+    clearTimeout(timer)
+    if(uid()===owner)await passport.logout()
+    screen='';stop=''
+    if(remaining)message='この端末に消去できなかった記録が残っています。マイページでご確認ください。'
+   }finally{leaving=false}
   },
   async erase(owner){
    clearTimeout(timer)

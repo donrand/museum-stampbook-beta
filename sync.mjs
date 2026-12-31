@@ -23,12 +23,18 @@ export function fits(key,text){
  if(!/^Q[1-9]\d{0,11}$/.test(r.qid)||long(r.name,200))return false
  return key[0]==='w'?!long(r.memo,200):/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(r.id)&&validDay(r.day)&&!long(r.note,2000)&&!long(r.show,100)
 }
-export function track(state,{rows:current,generation},now){
+export function track(state,{rows:current,generation,nicknameCleared},now){
  const recreated=state.generation?state.generation!==generation.id:generation.fresh
  if(recreated){
   // 訪問と行きたいを復元する。別の場所に保存した名前の同期状態は引き継ぐ。
   const name=state.base['n:n']
   state={owner:state.owner,rev:0,base:name?{'n:n':name}:{}}
+ }
+ // 名前を空欄で保存したときだけ、クラウドにも削除を伝える。
+ // 保存領域から名前が失われた場合は、再取得するまで同期位置を戻す。
+ if(!nicknameCleared&&!current.has('n:n')&&state.base['n:n']){
+  delete state.base['n:n']
+  state.rev=0
  }
  if(state.rev===0)state.visitDeletionsReplayed=true
  state.generation=generation.id
@@ -237,21 +243,21 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
   forget:uid=>lock(async()=>{
    if((await store.load())?.owner===uid)await store.save(null)
   }),
-  // 未保管の記録があるときは消さずにfalseを返す。
+  // 未保管の記録は残す。同期解除後にも読み直して消去できなかった記録を検出する。
   erase:(uid,assertCurrent)=>lock(async()=>{
    const state=await fresh()
    const {pending,held}=counts(state)
-   if(state?.owner!==uid||pending||held)return false
+   if(state?.owner!==uid||pending||held)return 'blocked'
    const {rows,generation}=await local.read()
    if(generation.id!==state.generation||rows.size!==Object.keys(state.base).length||
-      [...rows].some(([key,text])=>state.base[key]?.text!==text))return false
+      [...rows].some(([key,text])=>state.base[key]?.text!==text))return 'blocked'
    assertCurrent()
    // Detach first. If local deletion is interrupted, no later sync may
    // interpret the missing device records as deletions to send to the cloud.
    await store.save(null)
    assertCurrent()
    await local.apply([...rows].map(([key,text])=>({key,expect:text,text:null})),assertCurrent)
-   return true
+   return (await local.read()).rows.size?'remaining':'cleared'
   })
  }
 }

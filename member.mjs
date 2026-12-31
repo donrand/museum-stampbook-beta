@@ -2,14 +2,14 @@ import {esc} from './ui.mjs'
 import {journey} from './visits.mjs'
 
 const key='museum-stampbook:nickname'
-export function nickname(){
- try{return localStorage.getItem(key)?.trim()||''}catch{return ''}
+export function storedNickname(){
+ try{return localStorage.getItem(key)?.trim()??null}catch{return null}
 }
+export function nickname(){return storedNickname()??''}
 export function setNickname(name){
  try{
   const value=[...name.trim()].slice(0,24).join('')
-  if(value)localStorage.setItem(key,value)
-  else localStorage.removeItem(key)
+  localStorage.setItem(key,value)
   return true
  }catch{return false}
 }
