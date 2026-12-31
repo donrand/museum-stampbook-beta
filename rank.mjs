@@ -46,7 +46,8 @@ export function rate(entry){
   const known=!!entry?.[key],n=known?base(key,rules,entry[key].items):0
   return {key,label,base:n,points:round(n*factor),known}
  })
- if(!scores.every(s=>s.known))return {done:false,scores,total:null,grade:'調査中',strengths:[]}
+ // Zは調査中。情報が足りないので、点数はつけない。
+ if(!scores.every(s=>s.known))return {done:false,scores,total:null,grade:'Z',strengths:[]}
  const sum=round(scores.reduce((n,s)=>n+s.points,0))
  const peak=Math.max(...scores.map(s=>s.base))
  return {done:true,scores,total:sum,
@@ -57,7 +58,7 @@ export function filterRank(items,ranks,grade,strength){
  if(!grade&&!strength)return items
  return items.filter(m=>{
   const r=rate(ranks[m.qid])
-  return r.done&&(!grade||r.grade===grade)&&(!strength||r.strengths.includes(strength))
+  return (r.done||grade==='Z')&&(!grade||r.grade===grade)&&(!strength||r.strengths.includes(strength))
  })
 }
 // 点数が確認できるランクのみ並べ替え、ランクなし・調査中は常に末尾。
@@ -83,7 +84,7 @@ export function rankPanel(entry){
   return '<details><summary class="axis">'+head+'</summary><ul>'+items.map(x=>
    '<li>'+esc(x.note)+(x.url?'<small><span>'+esc(x.checked)+' 確認</span></small>':'')+'</li>').join('')+'</ul></details>'
  }).join('')
- const grade=/^(SS|[SABC])$/.test(r.grade)?'ランク <b>'+r.grade+'</b>':r.grade
- return '<section class="rank" aria-label="ランク"><p class="grade"><span>'+grade+'</span>'+(r.done?'<span class="points">'+r.total.toFixed(1)+' 点</span>':'')+'</p>'+
+ const grade=/^(SS|[SABCZ])$/.test(r.grade)?'ランク <b>'+r.grade+'</b>':r.grade
+ return '<section class="rank" aria-label="ランク"><p class="grade"><span>'+grade+'</span>'+(r.done?'<span class="points">'+r.total.toFixed(1)+' 点</span>':'<span>調査中</span>')+'</p>'+
   (r.strengths.length?'<p>いちばんの強み　'+r.strengths.join('・')+'</p>':'')+(entry.comment?'<p class="comment">'+esc(entry.comment)+'</p>':'')+herePart(entry.here)+rows+'</section>'
 }

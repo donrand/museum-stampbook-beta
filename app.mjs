@@ -3,17 +3,17 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-ux1'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux1'
+import {gacha} from './gacha.mjs?v=20270101-ux2'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux2'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux1'
-import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-ux1'
-import {ranking} from './ranking.mjs?v=20270101-ux1'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux2'
+import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-ux2'
+import {ranking} from './ranking.mjs?v=20270101-ux2'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux1'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux2'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-asc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -147,7 +147,7 @@ function museumLabel(m){
 }
 function rankBadge(m){
  const g=ranks?.[m.qid]&&rate(ranks[m.qid]).grade
- return /^(SS|[SABC])$/.test(g||'')?'<span class="rank-marker">ランク '+g+'</span>':''
+ return /^(SS|[SABCZ])$/.test(g||'')?'<span class="rank-marker">ランク '+g+'</span>':''
 }
 function markers(qid){
  if(page!=='探す')return ''
@@ -316,7 +316,7 @@ function search(){
    <select id="visitFilter" aria-label="訪問状況">
     <option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option>
    </select>
-   <select id="rank" aria-label="ランク"><option value="">ランクすべて</option>${['C','B','A','S','SS'].map(g=>`<option value="${g}">ランク ${g}</option>`).join('')}</select>
+   <select id="rank" aria-label="ランク"><option value="">ランクすべて</option>${['C','B','A','S','SS'].map(g=>`<option value="${g}">ランク ${g}</option>`).join('')}<option value="Z">ランク Z（調査中）</option></select>
    <select id="strength" aria-label="いちばんの強み"><option value="">強みすべて</option>${axes.map(a=>`<option>${a.label}</option>`).join('')}</select>
   </div></details>
   <b id="count" role="status"></b>
@@ -423,7 +423,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux1')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux2')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made
