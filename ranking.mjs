@@ -29,7 +29,7 @@ let current='total',limit=STEP
 export function ranking(view,{items,ranks,label}){
  const board=boards.find(b=>b.key===current),rows=leaders(items,ranks,current)
  const number=n=>n.toLocaleString('ja-JP',{minimumFractionDigits:board.digits||0,maximumFractionDigits:board.digits||0})
- view.innerHTML='<section class="ranking"><h1>美術館ランキング</h1><div class="boards" role="group" aria-label="項目">'+boards.map(b=>'<button data-board="'+b.key+'" aria-pressed="'+(b.key===current)+'">'+b.label+'</button>').join('')+'</div>'+
+ view.innerHTML='<section class="ranking"><h1>美術館ランキング</h1><p class="ranking-help">調査済みの館を独自基準で集計。<a href="./ranking-guide.html">評価基準を見る</a></p><div class="boards" role="group" aria-label="項目">'+boards.map(b=>'<button data-board="'+b.key+'" aria-pressed="'+(b.key===current)+'">'+b.label+'</button>').join('')+'</div>'+
   (board.note?'<p class="board-note">'+board.note+'</p>':'')+
   (rows.length?'<ol>'+rows.slice(0,limit).map(x=>'<li><button class="card" data-q="'+esc(x.m.qid)+'"><span class="place" aria-label="'+x.place+'位">'+x.place+'</span>'+stamp(x.m)+'<span class="who"><small>'+label(x.m)+'</small><b>'+esc(x.m.name)+'</b></span><span class="value"><b>'+number(x.value)+'</b> '+board.unit+(x.estimated?'<small>推定</small>':'')+'</span></button></li>').join('')+'</ol>':'<p>ランキングを読み込めません。</p>')+
   (rows.length>limit?'<button class="more-ranking">もっと見る</button>':'')+'</section>'

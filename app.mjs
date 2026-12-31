@@ -3,17 +3,17 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-8'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-8'
+import {gacha} from './gacha.mjs?v=20270101-ux1'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux1'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-8'
-import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-8'
-import {ranking} from './ranking.mjs'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux1'
+import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-ux1'
+import {ranking} from './ranking.mjs?v=20270101-ux1'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-8'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux1'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-asc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -66,8 +66,9 @@ async function reload(){
 }
 function render(){
  const labels=['ホーム','探す','ランキング','マイページ']
- $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'"'+(page===s?' aria-current="page"':'')+'>'+s+'</button>').join('')
- for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.textContent)
+ const icons=['<path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/>','<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>','<path d="M4 20h16M5 17v-5h4v5M10 17V4h4v13M15 17V8h4v9"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>']
+ $('nav').innerHTML=labels.map((s,i)=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'"'+(page===s?' aria-current="page"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg><span>'+s+'</span></button>').join('')
+ for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.dataset.page)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
  else if(page==='ホーム'){
   home(view,listed,prefs,state,readable,saveFeatured,render)
@@ -77,11 +78,10 @@ function render(){
   view.querySelector('.news-title').before(section)
   const shortcuts=document.createElement('div')
   shortcuts.className='home-shortcuts'
-  shortcuts.innerHTML='<button class="primary" id="quick-quiz"><b>'+ (storedType()?'診断結果を見る':'美術館タイプ診断')+'</b><small>6問・16タイプ</small></button><button id="quick-record"><b>訪問を記録する</b><small>美術館を検索してスタンプを集める</small></button>'
-  view.querySelector('#spotlight').before(shortcuts)
-  shortcuts.querySelector('#quick-quiz').onclick=()=>{section.querySelector('#quiz-start')?.click();section.querySelector('#type-quiz').scrollIntoView({block:'start',behavior:'smooth'})}
+  shortcuts.innerHTML='<button id="quick-record" class="primary">訪問を記録する</button>'
+  view.querySelector('#spotlight').after(shortcuts)
   shortcuts.querySelector('#quick-record').onclick=startVisit
-  quiz(section.querySelector('#type-quiz'),{items:listed,prefs,ranks,initial:sharedType,onResult:()=>{shortcuts.querySelector('#quick-quiz b').textContent='診断結果を見る'}})
+  quiz(section.querySelector('#type-quiz'),{items:listed,prefs,ranks,initial:sharedType})
   weekend(section.querySelector('#weekend'),{items:listed,prefs,ranks,state})
  }
  else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
@@ -192,7 +192,7 @@ function addressBlock(m){
  return '<p class="address">'+(past?address:'<a class="address-link" href="'+href+'" target="_blank" rel="noopener noreferrer">'+address+' <span>地図で開く ↗</span></a>')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m,back){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'+rankPanel(ranks?.[m.qid])+'<div id="museum-share"></div>'
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'+rankPanel(ranks?.[m.qid])+(ranks?.[m.qid]?'<p class="rank-help"><a href="./ranking-guide.html">評価基準を見る</a></p>':'')+'<div id="museum-share"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  if(back)$('.back').onclick=()=>{if(!discardDraft())return;dialog.dataset.q='';dialog.oncancel=null;back()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
@@ -401,7 +401,7 @@ async function load(){
    const r=await fetch('./data/ranks.json',{cache:'no-cache'})
    if(r.ok)ranks=await r.json()
   }catch{}
-  $('#date').textContent='（'+items[0].asOf.replaceAll('-','.')+' 時点）'
+  $('#date').textContent=' データ基準日：'+items[0].asOf.replaceAll('-','.')
   await sync().catch(()=>{})
   openSharedRoute()
   await startVault()
@@ -423,8 +423,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault,privacy}=await import('./vault.mjs')
-  $('#privacy').innerHTML=privacy
+  const {createVault}=await import('./vault.mjs?v=20270101-ux1')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made

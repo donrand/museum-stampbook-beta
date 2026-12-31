@@ -116,7 +116,7 @@ export function createVault(config,{changed}){
  }
  const actions={
   async login(){location.assign(await passport.loginUrl(new URL('./',location.href).href))},
-  about(){const box=document.querySelector('footer details');box.open=true;box.scrollIntoView()},
+  about(){location.assign('./privacy.html#record')},
   keep:owner=>attempt(()=>sync.adopt(owner)),
   async skip(){await passport.logout()},
   out(){screen='out'},del(){screen='del'},back(){screen=''},
