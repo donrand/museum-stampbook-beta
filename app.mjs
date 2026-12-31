@@ -3,17 +3,16 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-ux2'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux2'
+import {gacha} from './gacha.mjs?v=20270101-ux3'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux3'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux2'
-import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-ux2'
-import {ranking} from './ranking.mjs?v=20270101-ux2'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux3'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux3'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux2'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux3'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-asc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -65,8 +64,8 @@ async function reload(){
  }
 }
 function render(){
- const labels=['ホーム','探す','ランキング','マイページ']
- const icons=['<path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/>','<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>','<path d="M4 20h16M5 17v-5h4v5M10 17V4h4v13M15 17V8h4v9"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>']
+ const labels=['ホーム','探す','マイページ']
+ const icons=['<path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/>','<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>']
  $('nav').innerHTML=labels.map((s,i)=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'"'+(page===s?' aria-current="page"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg><span>'+s+'</span></button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.dataset.page)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
@@ -86,7 +85,6 @@ function render(){
  }
  else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
  else if(page==='探す')search()
- else if(page==='ランキング')ranking(view,{items:listed,ranks,label:museumLabel})
  else if(!readable){
   view.innerHTML='<p>この端末の記録を読み取れません。ブラウザの保存設定を確認してください。</p><button id="retry">再読込</button>'
   $('#retry').onclick=()=>sync().catch(()=>{}).then(render)
@@ -151,7 +149,8 @@ function rankBadge(m){
 }
 function markers(qid){
  if(page!=='探す')return ''
- const ranked=rankBadge({qid})
+ const count=!nearbyCenter&&order.startsWith('count-')?measureText(ranks?.[qid],order.slice(6)):''
+ const ranked=rankBadge({qid})+(count?'<span class="count-marker">'+count+'</span>':'')
  if(!readable)return ranked
  const saved=savedIds.has(qid)?'<span class="saved-marker">行きたい</span>':''
  const visited=visitedIds.has(qid)?'<span class="visited-marker">訪問済み</span>':''
@@ -215,7 +214,7 @@ function detail(m,back){
 }
 function results(){
  const matches=filterRank(filterMuseums(listed,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city),ranks||{},grade,strength)
- const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):ranks&&order.startsWith('rank-')?sortByRank(matches,ranks,order==='rank-desc'):matches
+ const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):ranks&&order.startsWith('rank-')?sortByRank(matches,ranks,order==='rank-desc'):ranks&&order.startsWith('count-')?sortByMeasure(matches,ranks,order.slice(6)):matches
  const destinations=filtered.filter(eligibleDestination)
  $('#order').disabled=!!nearbyCenter
  const draw=$('#open-gacha')
@@ -320,7 +319,7 @@ function search(){
    <select id="strength" aria-label="いちばんの強み"><option value="">強みすべて</option>${axes.map(a=>`<option>${a.label}</option>`).join('')}</select>
   </div></details>
   <b id="count" role="status"></b>
-  <select id="order" aria-label="並び順"><option value="rank-asc">ランク昇順（C → SS）</option><option value="rank-desc">ランク降順（SS → C）</option><option value="name">館名順</option><option value="city">市区町村順</option></select>
+  <select id="order" aria-label="並び順"><option value="rank-asc">ランク昇順（C → SS）</option><option value="rank-desc">ランク降順（SS → C）</option>${measures.map(x=>`<option value="count-${x.key}">${x.label}が多い順</option>`).join('')}<option value="name">館名順</option><option value="city">市区町村順</option></select>
   <button id="open-gacha">美術館ガチャを回す</button>
  </div>
  <div id="results"></div>`
@@ -375,8 +374,8 @@ function search(){
  }
  showCities()
  citySelect.onchange=()=>{city=citySelect.value;limit=36;results()}
- for(const option of orderSelect.options)if(option.value.startsWith('rank-'))option.disabled=!ranks
- orderSelect.value=!ranks&&order.startsWith('rank-')?'name':order
+ for(const option of orderSelect.options)if(/^(rank|count)-/.test(option.value))option.disabled=!ranks
+ orderSelect.value=!ranks&&/^(rank|count)-/.test(order)?'name':order
  orderSelect.onchange=()=>{order=orderSelect.value;limit=36;results()}
  select.onchange=()=>{pref=select.value;city='';showCities();limit=36;results()}
  results()
@@ -423,7 +422,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux2')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux3')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made

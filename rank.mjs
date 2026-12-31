@@ -71,6 +71,30 @@ export function sortByRank(items,ranks,descending=false){
   return descending?y-x:x-y
  }).map(x=>x.m)
 }
+const treasures=rule=>entry=>{
+ const rows=entry.treasure.items.filter(x=>x.rule===rule)
+ return {value:rows.reduce((n,x)=>n+(x.count||1),0),estimated:rows.some(x=>!x.url)}
+}
+// 「探す」の並べ替えに使う数。所蔵点数は資料を含むおよその数、有名な作家は8点以上の人だけを数える。
+export const measures=[
+ {key:'size',label:'所蔵点数',head:'所蔵 約',unit:'点',read:entry=>({value:entry.size||0})},
+ {key:'national',label:'国宝',head:'国宝 ',unit:'件',read:treasures('national')},
+ {key:'important',label:'重要文化財',head:'重要文化財 ',unit:'件',read:treasures('important')},
+ {key:'artists',label:'有名な作家',head:'有名な作家 ',unit:'人',read:entry=>({value:entry.masterpiece.items.filter(x=>x.rule==='artist'&&x.points>=8).length})}
+]
+// 調査中の館は数えない。
+export function measure(entry,key){
+ const m=measures.find(m=>m.key===key)
+ return m&&entry&&rate(entry).done?{estimated:false,...m.read(entry)}:{value:0,estimated:false}
+}
+export function measureText(entry,key){
+ const {value,estimated}=measure(entry,key),m=measures.find(m=>m.key===key)
+ return value?m.head+value.toLocaleString('ja-JP')+m.unit+(estimated?'（推定）':''):''
+}
+// 多い順。数のない館は、元の順番のまま末尾に置く。
+export function sortByMeasure(items,ranks,key){
+ return items.map(m=>({m,n:measure(ranks?.[m.qid],key).value})).sort((a,b)=>b.n-a.n).map(x=>x.m)
+}
 // 点数とは別に、その館でしか見られない作品を1つ伝える。低いランクや調査中の館でも出す。
 const herePart=here=>here?'<p class="here">ここでしか見られない作品<b>'+esc(here.work)+'</b><small><span>'+(here.always?'常設':'展示替えあり')+'</span>'+'<span>'+esc(here.checked)+' 確認</span></small></p>':''
 // 調査中の館は、点数を出さずに調べた強みの根拠だけを見せる。
