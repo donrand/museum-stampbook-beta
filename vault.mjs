@@ -1,17 +1,19 @@
 import {createPassport,SignedOut} from './passport.mjs'
 import {createSync,textOf,recordOf} from './sync.mjs'
-import {snapshot,applyChanges} from './store.mjs'
+import {snapshot,snapshotWithGeneration,applyChanges} from './store.mjs'
 import {nickname,setNickname} from './member.mjs'
 import {esc} from './ui.mjs'
 
 const local={
  async read(){
-  const {visits,wanted}=await snapshot(),name=nickname()
-  return new Map([...visits.map(v=>['v:'+v.id,textOf('v',v)]),...wanted.map(m=>['w:'+m.qid,textOf('w',m)]),...(name?[['n:n',textOf('n',{name})]]:[])])
+  const {visits,wanted,generation}=await snapshotWithGeneration(),name=nickname()
+  const rows=new Map([...visits.map(v=>['v:'+v.id,textOf('v',v)]),...wanted.map(m=>['w:'+m.qid,textOf('w',m)]),...(name?[['n:n',textOf('n',{name})]]:[])])
+  return {rows,generation}
  },
- async apply(changes){
-  await applyChanges(changes.filter(c=>c.key[0]!=='n').map(({key,expect,text})=>({kind:key[0],id:key.slice(2),value:recordOf(key,text),
-   keep:now=>textOf(key[0],now)===expect})))
+ async apply(changes,assertCurrent){
+  await applyChanges(changes.filter(c=>c.key[0]!=='n').map(({key,expect,text,deletedVisit})=>({kind:key[0],id:key.slice(2),value:recordOf(key,text),
+   keep:now=>deletedVisit||textOf(key[0],now)===expect})),assertCurrent)
+  assertCurrent?.()
   const name=changes.find(c=>c.key[0]==='n')
   if(name&&(textOf('n',nickname()?{name:nickname()}:null))===name.expect)setNickname(recordOf('n:n',name.text)?.name||'')
  }
@@ -48,7 +50,7 @@ export const stateText=({pending,held,stop,busy})=>{
  return busy||pending?'保管しています…':over||'すべて保管済み'
 }
 export function createVault(config,{changed}){
- const passport=createPassport(config),sync=createSync({local,store,api:passport.api,lock})
+ const passport=createPassport(config),sync=createSync({local,store,api:passport.forUser,lock})
  let root=null,info={owner:null,pending:0,held:0},stop='',busy=false,message='',screen='',timer=0,failures=0,last=0
  const uid=()=>passport.user()?.id
  const button=(id,label,kind='')=>`<button id="${id}"${kind?` class="${kind}"`:''}>${label}</button>`
@@ -72,11 +74,13 @@ export function createVault(config,{changed}){
   draw()
  }
  async function work(){
-  if(!uid())return
-  if(info.owner===uid())return attempt(()=>sync.run(uid()))
-  if(!info.owner&&!(await local.read()).size)return attempt(()=>sync.adopt(uid()))
+  const owner=uid()
+  if(!owner)return
+  if(info.owner===owner)return attempt(()=>sync.run(owner))
+  if(!info.owner&&!(await local.read()).rows.size&&uid()===owner)return attempt(()=>sync.adopt(owner))
   draw()
  }
+ const settings=()=>'<details><summary>アカウントの設定</summary>'+button('del','保管した記録を削除','danger')+'</details>'
  const views={
   login:()=>`<h2>記録を保管する</h2><p>ログインすると、機種変更をしても記録が戻ります。</p>${info.owner&&info.pending?`<p>${info.pending} 件が未保管です。</p>`:''}
    <div class="actions">${button('login','Googleでログイン','primary')}</div><p><small>感想やメモも運営者のデータベースに保存されます。<button id="about" class="link">保存する内容</button></small></p>`,
@@ -84,7 +88,7 @@ export function createVault(config,{changed}){
    const {visits,wanted}=await snapshot()
    return `<h2>この端末の記録を保管しますか？</h2>${info.owner?'<p>別のアカウントで保管した記録です。このアカウントにも保管します。</p>':''}
    <p><b class="count">訪問 ${visits.length} 件</b><br>行きたい ${wanted.length} 館</p><p class="mail">${esc(passport.user().email)}</p>
-   <div class="actions">${button('keep','保管する','primary')}${button('skip','今はしない')}</div>`},
+   <div class="actions">${button('keep','保管する','primary')}${button('skip','今はしない')}</div>${settings()}`},
   home:()=>`<h2>記録の保管</h2><p class="state${stop||info.pending||info.held||busy?' wait':''}" role="status">${stateText({...info,stop,busy})}</p><p class="mail">${esc(passport.user().email)}</p>
    <details><summary>アカウントの設定</summary><div class="actions">${button('out','ログアウト')}${button('del','保管した記録を削除','danger')}</div></details>`,
   out:()=>{
@@ -98,50 +102,55 @@ export function createVault(config,{changed}){
  let turn=0
  async function draw(){
   if(!root?.isConnected)return
-  const me=++turn,name=!uid()?'login':info.owner!==uid()&&!busy?'first':screen||'home'
+  const me=++turn,owner=uid(),name=!owner?'login':screen||(info.owner!==owner&&!busy?'first':'home')
   const open=root.querySelector('details')?.open
   const html=await views[name]()
-  if(me!==turn||!root.isConnected)return
+  if(me!==turn||!root.isConnected||uid()!==owner)return
   // 確認画面を開いている間は、選んだ内容を消さない。
   if(root.dataset.screen===name&&(name==='out'||name==='del')&&!message)return
   root.dataset.screen=name
   root.innerHTML=`<section class="vault">${html}<p id="vault-message" role="status"></p></section>`
   root.querySelector('#vault-message').textContent=message
   if(open&&root.querySelector('details'))root.querySelector('details').open=true
-  for(const b of root.querySelectorAll('button'))b.onclick=()=>press(b)
+  for(const b of root.querySelectorAll('button'))b.onclick=()=>press(b,owner)
  }
  const actions={
   async login(){location.assign(await passport.loginUrl(new URL('./',location.href).href))},
   about(){const box=document.querySelector('footer details');box.open=true;box.scrollIntoView()},
-  keep:()=>attempt(()=>sync.adopt(uid())),
+  keep:owner=>attempt(()=>sync.adopt(owner)),
   async skip(){await passport.logout()},
   out(){screen='out'},del(){screen='del'},back(){screen=''},
-  async leave(){
+  async leave(owner){
    if(root.querySelector('[value=erase]').checked){
-    if(!await sync.erase()){message='未保管の記録があるため、消しませんでした。';return}
+    if(!await sync.erase(owner,passport.forUser(owner).assertCurrent)){message='未保管の記録があるため、消しませんでした。';return}
     await changed()
    }
    clearTimeout(timer)
-   await passport.logout()
+   if(uid()===owner)await passport.logout()
    screen='';stop=''
   },
-  async erase(){
+  async erase(owner){
    clearTimeout(timer)
-   await lock(()=>passport.deleteAccount())
-   await sync.forget()
+   const connection=passport.forUser(owner)
+   await lock(()=>connection.deleteAccount())
+   await sync.forget(owner)
    screen='';stop='';message='保管した記録とアカウントを削除しました。'
   }
  }
- async function press(b){
+ async function press(b,owner){
+  if(uid()!==owner){screen='';return draw()}
   message=''
   root.querySelector('#vault-message').textContent=''
   for(const x of root.querySelectorAll('button'))x.disabled=true
-  try{await actions[b.id]()}
+  try{await actions[b.id](owner)}
   catch(e){message=e instanceof SignedOut?'もう一度ログインしてください。':'完了できませんでした。通信を確認して、もう一度お試しください。'}
   info=await sync.status().catch(()=>info)
   root.dataset.screen=''
   if(b.id!=='login'||message)await draw()
  }
+ addEventListener('storage',e=>{
+  if(e.key==='museum-stampbook:session'||e.key===null){screen='';draw()}
+ })
  addEventListener('online',()=>{if(stop==='network')later(0)})
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000&&(!stop||stop==='network'))later(0)})
  return {

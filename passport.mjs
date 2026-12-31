@@ -7,36 +7,62 @@ export function createPassport({url,key,client,google='https://accounts.google.c
  function session(){
   try{return JSON.parse(storage.getItem(sessionKey))}catch{return null}
  }
- function keep(data){
+ function keep(data,loginId=secret()){
   const {access_token,refresh_token,expires_in,user}=data
   if(!access_token||!refresh_token||!user?.id)throw Error('ログインの応答が不正です')
-  storage.setItem(sessionKey,JSON.stringify({access_token,refresh_token,expires_at:now()+expires_in*1000,user:{id:user.id,email:user.email||''}}))
+  storage.setItem(sessionKey,JSON.stringify({loginId,access_token,refresh_token,expires_at:now()+expires_in*1000,user:{id:user.id,email:user.email||''}}))
  }
  const post=(path,body,token)=>request(url+path,{method:'POST',headers:{apikey:key,'content-type':'application/json',...(token&&{authorization:'Bearer '+token})},body:JSON.stringify(body)})
- async function token(force){
-  const s=session()
-  if(!s)throw new SignedOut()
-  if(!force&&s.expires_at-now()>60000)return s.access_token
-  const r=await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token})
-  if([400,401,403].includes(r.status)){
-   // 別のタブが先に更新していたら、そちらを使う。
-   const other=session()
-   if(other&&other.refresh_token!==s.refresh_token)return other.access_token
-   storage.removeItem(sessionKey)
-   throw new SignedOut()
+ function forUser(owner){
+  const loginId=session()?.loginId??null
+  function assertCurrent(){
+   const s=session()
+   if(!owner||s?.user.id!==owner||(s.loginId??null)!==loginId)throw new SignedOut()
+   return s
   }
-  if(!r.ok)throw Error('ログインを更新できません')
-  keep(await r.json())
-  return session().access_token
- }
- async function rpc(name,body){
-  let r=await post('/rest/v1/rpc/'+name,body,await token())
-  if(r.status===401)r=await post('/rest/v1/rpc/'+name,body,await token(true))
-  // 409はアカウントが削除済みのとき。
-  if([401,409].includes(r.status)){storage.removeItem(sessionKey);throw new SignedOut()}
-  if(!r.ok)throw Error('保管先が応答しません')
-  const text=await r.text()
-  return text?JSON.parse(text):null
+  async function token(force){
+   const s=assertCurrent()
+   if(!force&&s.expires_at-now()>60000)return s.access_token
+   const r=await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token})
+   const other=assertCurrent()
+   if(other.refresh_token!==s.refresh_token)return other.access_token
+   if([400,401,403].includes(r.status)){
+    storage.removeItem(sessionKey)
+    throw new SignedOut()
+   }
+   if(!r.ok)throw Error('ログインを更新できません')
+   const data=await r.json(), latest=assertCurrent()
+   if(latest.refresh_token!==s.refresh_token)return latest.access_token
+   if(data.user?.id!==owner)throw new SignedOut()
+   keep(data,loginId)
+   return session().access_token
+  }
+  async function rpc(name,body){
+   async function send(force){
+    const access=await token(force)
+    assertCurrent()
+    const response=await post('/rest/v1/rpc/'+name,body,access)
+    assertCurrent()
+    return response
+   }
+   let r=await send(false)
+   if(r.status===401)r=await send(true)
+   if([401,409].includes(r.status)){storage.removeItem(sessionKey);throw new SignedOut()}
+   if(!r.ok)throw Error('保管先が応答しません')
+   const text=await r.text()
+   assertCurrent()
+   return text?JSON.parse(text):null
+  }
+  return {
+   assertCurrent,
+   pull:since=>rpc('passport_pull',{since}),
+   push:(items,since)=>rpc('passport_push',{items,since}),
+   async deleteAccount(){
+    await rpc('passport_delete_account',{})
+    assertCurrent()
+    storage.removeItem(sessionKey)
+   }
+  }
  }
  return {
   user:()=>session()?.user||null,
@@ -71,10 +97,6 @@ export function createPassport({url,key,client,google='https://accounts.google.c
    storage.removeItem(sessionKey)
    if(s)try{await post('/auth/v1/logout?scope=local',{},s.access_token)}catch{}
   },
-  async deleteAccount(){
-   await rpc('passport_delete_account',{})
-   storage.removeItem(sessionKey)
-  },
-  api:{pull:since=>rpc('passport_pull',{since}),push:(items,since)=>rpc('passport_push',{items,since})}
+  forUser
  }
 }

@@ -23,12 +23,14 @@ export function fits(key,text){
  if(!/^Q[1-9]\d{0,11}$/.test(r.qid)||long(r.name,200))return false
  return key[0]==='w'?!long(r.memo,200):/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(r.id)&&validDay(r.day)&&!long(r.note,2000)&&!long(r.show,100)
 }
-const empty=owner=>({owner,rev:0,base:{}})
-export function track(state,current,now){
+export function track(state,{rows:current,generation},now){
+ const recreated=state.generation?state.generation!==generation.id:generation.fresh
+ if(recreated){
+  // The records database was recreated. Read from revision zero to restore its contents.
+  state={owner:state.owner,rev:0,base:{}}
+ }
+ state.generation=generation.id
  const {base}=state
- const live=Object.keys(base).filter(k=>k[0]!=='n'&&base[k].text!==null)
- // 記録が一度に全部なくなったのは、削除ではなく端末のデータが失われたとみなす。
- if(live.length>1&&![...current.keys()].some(k=>k[0]!=='n'))return {...empty(state.owner),lost:true}
  const mark=(key,text)=>{base[key]={text,at:Math.max(now,(base[key]?.at||0)+1),dirty:true,...(!fits(key,text)&&{held:true})}}
  for(const [key,text] of current)if(base[key]?.text!==text)mark(key,text)
  for(const key in base)if(base[key].text!==null&&!current.has(key))mark(key,null)
@@ -85,7 +87,7 @@ export function join(current,remote,now,newId=()=>crypto.randomUUID()){
  }
  return {base,changes}
 }
-// local: read()→Map, apply(changes)  store: load()/save(state)  api: pull(since)/push(items,since)
+// local.read() returns records and their database generation. api(owner) binds all requests to one account.
 export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
  const remoteText=x=>x.deleted?null:textOf(x.kind,x)
  async function fresh(){
@@ -95,23 +97,25 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
   await store.save(next)
   return next
  }
- async function receive(state){
+ async function receive(state,connection){
   let changed=false
   for(;;){
-   const page=await api.pull(state.rev)
+   const page=await connection.pull(state.rev)
    if(page.error)return {error:page.error,changed}
    const changes=[]
    for(const x of page.items){
     const key=x.kind+':'+x.id,b=state.base[key],text=remoteText(x)
-    if(b?.dirty&&b.at>x.at)continue
-    if((b?.text??null)!==text)changes.push({key,expect:b?.text??null,text})
+    const deletedVisit=x.kind==='v'&&x.deleted
+    if(!deletedVisit&&b?.dirty&&b.at>x.at)continue
+    if(deletedVisit||(b?.text??null)!==text)changes.push({key,expect:b?.text??null,text,deletedVisit})
     if(text===null)delete state.base[key]
     else state.base[key]={text,at:x.at}
    }
    // 先に端末へ書く。逆順で中断すると、届いていない記録を削除と誤解する。
-   if(changes.length){await local.apply(changes);changed=true}
+   connection.assertCurrent()
+   if(changes.length){await local.apply(changes,connection.assertCurrent);changed=true}
+   connection.assertCurrent()
    state.rev=page.rev
-   delete state.lost
    await store.save(state)
    if(!page.more)return {changed}
   }
@@ -128,32 +132,41 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
   }
   return out
  }
- async function send(state){
-  let clean=true
+ async function send(state,connection){
+  let clean=true,changed=false
   const queue=batches(state)
   while(queue.length){
-   const rows=queue.shift(),r=await api.push(rows.map(([key,b])=>itemOf(key,b)),state.rev)
+   const rows=queue.shift(),r=await connection.push(rows.map(([key,b])=>itemOf(key,b)),state.rev)
+   connection.assertCurrent()
    if(r.error==='invalid'){
     if(rows.length>1){const half=rows.length>>1;queue.unshift(rows.slice(0,half),rows.slice(half))}
     else{rows[0][1].held=true;await store.save(state)}
     continue
    }
-   if(r.error)return {error:r.error,clean}
+   if(r.error)return {error:r.error,clean,changed}
+   const rejected=(r.deleted_visits||[]).map(id=>({key:'v:'+id,text:null,deletedVisit:true}))
+   if(rejected.length){
+    await local.apply(rejected,connection.assertCurrent)
+    changed=true
+    for(const {key} of rejected)delete state.base[key]
+   }
+   connection.assertCurrent()
    for(const [key,b] of rows)if(b.text===null)delete state.base[key];else{delete b.dirty}
    if(r.clean&&clean)state.rev=r.rev
    else clean=false
    await store.save(state)
   }
-  return {clean}
+  return {clean,changed}
  }
- async function run(uid,state){
+ async function run(uid,state,connection){
   if(state?.owner!==uid)return {error:'owner'}
   let changed=false
   for(let i=0;i<3;i++){
-   const got=await receive(state)
+   const got=await receive(state,connection)
    changed||=got.changed
    if(got.error)return {error:got.error,changed}
-   const sent=await send(state)
+   const sent=await send(state,connection)
+   changed||=sent.changed
    if(sent.error)return {error:sent.error,changed}
    if(sent.clean)break
   }
@@ -162,35 +175,47 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
  return {
   status:()=>lock(async()=>{const s=await store.load();return {owner:s?.owner||null,...counts(s)}}),
   track:()=>lock(async()=>{const s=await fresh();return {owner:s?.owner||null,...counts(s)}}),
-  run:uid=>lock(async()=>run(uid,await fresh())),
+  run:uid=>lock(async()=>run(uid,await fresh(),api(uid))),
   adopt:uid=>lock(async()=>{
-   const remote=new Map()
+   const connection=api(uid)
+   const remote=new Map(),deletedVisits=new Set()
    let since=0
    for(;;){
-    const page=await api.pull(since)
+    const page=await connection.pull(since)
     if(page.error)return {error:page.error}
     for(const x of page.items){
      const key=x.kind+':'+x.id
-     if(x.deleted)remote.delete(key);else remote.set(key,{text:remoteText(x),at:x.at})
+     if(x.deleted){
+      remote.delete(key)
+      if(x.kind==='v')deletedVisits.add(key)
+     }else remote.set(key,{text:remoteText(x),at:x.at})
     }
     since=page.rev
     if(!page.more)break
    }
-   const {base,changes}=join(await local.read(),remote,now())
-   if(changes.length)await local.apply(changes)
-   const state={owner:uid,rev:since,base}
+   const {rows,generation}=await local.read()
+   for(const key of deletedVisits)rows.delete(key)
+   const {base,changes}=join(rows,remote,now())
+   for(const key of deletedVisits)changes.push({key,text:null,deletedVisit:true})
+   connection.assertCurrent()
+   if(changes.length)await local.apply(changes,connection.assertCurrent)
+   connection.assertCurrent()
+   const state={owner:uid,rev:since,base,generation:generation.id}
    await store.save(state)
-   return {...await run(uid,state),changed:true}
+   return {...await run(uid,state,connection),changed:true}
   }),
-  forget:()=>lock(()=>store.save(null)),
+  forget:uid=>lock(async()=>{
+   if((await store.load())?.owner===uid)await store.save(null)
+  }),
   // 未保管の記録があるときは消さずにfalseを返す。
-  erase:()=>lock(async()=>{
+  erase:(uid,assertCurrent)=>lock(async()=>{
    const state=await fresh()
    const {pending,held}=counts(state)
-   if(!state||pending||held)return false
-   const current=await local.read()
+   if(state?.owner!==uid||pending||held)return false
+   const {rows}=await local.read()
+   assertCurrent()
+   await local.apply([...rows].map(([key,text])=>({key,expect:text,text:null})),assertCurrent)
    await store.save(null)
-   await local.apply([...current].map(([key,text])=>({key,expect:text,text:null})))
    return true
   })
  }
