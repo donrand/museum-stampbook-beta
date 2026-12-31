@@ -152,7 +152,7 @@ summary{cursor:pointer;text-align:center;padding:12px}
 .source{padding-block:14px}
 @media(max-width:730px){
  .bar{flex-wrap:wrap}
- nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+ nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
  nav button{padding:6px 0;min-height:40px;font-size:14px}
  .mast{margin:22px 0 14px;flex-wrap:wrap;gap:10px}
  .mast h1{font-size:26px}
@@ -432,3 +432,20 @@ label.favorite>*{width:auto;margin:0}
 .search-actions #order{min-width:0;max-width:100%;font-size:14px;min-height:44px}
 
 .address-link{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}.address-link span{font-size:12px;white-space:nowrap}
+
+.ranking{max-width:720px;margin:24px auto}
+.ranking h1{margin:0 0 16px}
+.boards{display:flex;flex-wrap:wrap;gap:8px}
+.boards button{min-height:44px;padding:8px 14px;font-size:14px;font-weight:600}
+.boards [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.board-note{margin:12px 0 0;font-size:14px}
+.ranking ol{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
+.ranking .card{min-height:76px;padding:10px 14px;gap:12px}
+.ranking .stamp{width:48px}
+.ranking .place{flex:none;width:2.1em;text-align:center;font:600 20px Georgia,serif;font-variant-numeric:lining-nums;color:var(--red)}
+.ranking .who{flex:1;min-width:0}
+.ranking .who b{margin-top:2px}
+.ranking .value{flex:none;text-align:right;font-size:13px;white-space:nowrap}
+.ranking .value b{display:inline;font-size:18px}
+.more-ranking{display:block;width:100%;min-height:44px}
+@media(max-width:660px){.ranking{margin:16px auto}.ranking .stamp{display:none}.ranking .card{padding:10px;gap:8px}.ranking .place{font-size:17px}.ranking .value b{font-size:16px}}

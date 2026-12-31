@@ -3,16 +3,17 @@ import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
 import {memberHeader,nickname,setNickname} from './member.mjs'
 import {transferPanel} from './transfer.mjs'
-import {gacha} from './gacha.mjs?v=20270101-7'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-7'
+import {gacha} from './gacha.mjs?v=20270101-8'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-8'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-7'
-import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-7'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination,isListedMuseum,mapLink} from './search.mjs?v=20270101-8'
+import {axes,rate,filterRank,rankPanel,sortByRank} from './rank.mjs?v=20270101-8'
+import {ranking} from './ranking.mjs'
 import {today} from './visits.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-7'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-8'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-asc',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
@@ -64,7 +65,7 @@ async function reload(){
  }
 }
 function render(){
- const labels=['ホーム','探す','マイページ']
+ const labels=['ホーム','探す','ランキング','マイページ']
  $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'"'+(page===s?' aria-current="page"':'')+'>'+s+'</button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.textContent)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
@@ -85,6 +86,7 @@ function render(){
  }
  else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
  else if(page==='探す')search()
+ else if(page==='ランキング')ranking(view,{items:listed,ranks,label:museumLabel})
  else if(!readable){
   view.innerHTML='<p>この端末の記録を読み取れません。ブラウザの保存設定を確認してください。</p><button id="retry">再読込</button>'
   $('#retry').onclick=()=>sync().catch(()=>{}).then(render)
