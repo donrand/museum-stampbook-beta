@@ -1,0 +1,3935 @@
+{
+ "Q3077236": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "note": "館の案内に国宝9件とある",
+     "url": "https://www.tokugawa-art-museum.jp/about-us",
+     "checked": "2026-12-31",
+     "count": 9
+    },
+    {
+     "rule": "important",
+     "note": "館の案内に重要文化財60件とある",
+     "url": "https://www.tokugawa-art-museum.jp/about-us",
+     "checked": "2026-12-31",
+     "count": 60
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "尾張徳川家に伝わった品々を受け継ぐ",
+     "url": "https://www.tokugawa-art-museum.jp/about-us",
+     "checked": "2026-12-31",
+     "subject": "尾張徳川家伝来品"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "note": "所蔵品は1万件を超える",
+     "url": "https://www.tokugawa-art-museum.jp/about-us",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "大名家に伝わった品を柱とする",
+     "url": "https://www.tokugawa-art-museum.jp/about-us",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "note": "本館が名古屋市の国登録有形文化財一覧に載る",
+     "url": "https://www.city.nagoya.jp/kankou/rekishi/1017268/1034462/1017208.html",
+     "checked": "2026-12-31",
+     "subject": "徳川美術館の敷地"
+    },
+    {
+     "rule": "registered",
+     "note": "南収蔵庫が名古屋市の国登録有形文化財一覧に載る",
+     "url": "https://www.city.nagoya.jp/kankou/rekishi/1017268/1034462/1017208.html",
+     "checked": "2026-12-31",
+     "subject": "徳川美術館の敷地"
+    },
+    {
+     "rule": "registered",
+     "note": "山の茶屋が名古屋市の国登録有形文化財一覧に載る",
+     "url": "https://www.city.nagoya.jp/kankou/rekishi/1017268/1034462/1017208.html",
+     "checked": "2026-12-31",
+     "subject": "徳川美術館の敷地"
+    },
+    {
+     "rule": "registered",
+     "note": "心空庵及び餘芳軒が名古屋市の国登録有形文化財一覧に載る",
+     "url": "https://www.city.nagoya.jp/kankou/rekishi/1017268/1034462/1017208.html",
+     "checked": "2026-12-31",
+     "subject": "徳川美術館の敷地"
+    },
+    {
+     "rule": "registered",
+     "note": "餘芳軒東屋が名古屋市の国登録有形文化財一覧に載る",
+     "url": "https://www.city.nagoya.jp/kankou/rekishi/1017268/1034462/1017208.html",
+     "checked": "2026-12-31",
+     "subject": "徳川美術館の敷地"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prewar",
+     "note": "1935年に開館",
+     "url": "https://www.tokugawa-art-museum.jp/about-us",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "world",
+     "subject": "源氏物語絵巻",
+     "note": "日本の国立国会図書館が代表的な絵巻に、アメリカの美術史サイトが大和絵で最も名高い例に挙げる",
+     "url": "https://www.ndl.go.jp/en/d_exhibitions/emaki/11",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.theartstory.org/movement/nihonga/"
+     ]
+    }
+   ]
+  },
+  "here": {
+   "work": "「源氏物語絵巻」のうち徳川美術館が持つ場面",
+   "always": false,
+   "url": "https://www.ndl.go.jp/en/d_exhibitions/emaki/11",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3329563": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "note": "2019年の文化庁の広報誌に国宝9件とある",
+     "url": "https://www.bunka.go.jp/prmagazine/rensai/bunkazai/bunkazai_059.html",
+     "checked": "2026-12-31",
+     "count": 9
+    },
+    {
+     "rule": "important",
+     "note": "2019年の文化庁の広報誌に重要文化財53件とある",
+     "url": "https://www.bunka.go.jp/prmagazine/rensai/bunkazai/bunkazai_059.html",
+     "checked": "2026-12-31",
+     "count": 53
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "茶道具のまとまった収集がある",
+     "url": "https://www.nact.jp/artcommons/user/detail/47172",
+     "checked": "2026-12-31",
+     "subject": "茶道具"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "note": "2015年の時点で2,111件",
+     "url": "https://www.nact.jp/artcommons/user/detail/47172",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "仏教美術と茶道具を中心に集めた",
+     "url": "https://www.nact.jp/artcommons/user/detail/47172",
+     "checked": "2026-12-31",
+     "count": 2
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "曜変天目茶碗",
+     "note": "文化庁の広報誌で、奈良国立博物館の職員が一押しの名品と紹介",
+     "url": "https://www.bunka.go.jp/prmagazine/rensai/bunkazai/bunkazai_059.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "藤田美術館の敷地",
+     "note": "2026年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2026&ci=1069",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "藤田美術館の「曜変天目茶碗」",
+   "always": false,
+   "url": "https://www.bunka.go.jp/prmagazine/rensai/bunkazai/bunkazai_059.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q1362629": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "フランス政府から戻った松方コレクションを基礎とする",
+     "url": "https://www.nmwa.go.jp/jp/about/index.html",
+     "checked": "2026-12-31",
+     "subject": "松方コレクション"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "treasure",
+     "note": "本館は2007年に国の重要文化財に指定",
+     "url": "https://www.nmwa.go.jp/jp/about/building.html",
+     "checked": "2026-12-31",
+     "subject": "本館"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "モネ「睡蓮」",
+     "note": "日本政府観光局が、館の収蔵品でいちばんの宝と紹介",
+     "url": "https://www.japan.travel/en/spot/388/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "ロダン「考える人」",
+     "note": "日本政府観光局が、ロダンの最も名高いブロンズ像の1つと紹介",
+     "url": "https://www.japan.travel/en/spot/388/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "ロダン「地獄の門」",
+     "note": "日本政府観光局が、ロダンの最も名高いブロンズ像の1つと紹介",
+     "url": "https://www.japan.travel/en/spot/388/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "note": "彫刻と絵画を6,000点以上収蔵",
+     "url": "https://www.gotokyo.org/jp/spot/120/index.html",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "ルネサンスから20世紀半ばまでの西洋美術を柱とする",
+     "url": "https://www.gotokyo.org/jp/spot/120/index.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "モネ「睡蓮」",
+   "always": false,
+   "url": "https://www.japan.travel/en/spot/388/",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q63828": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "印象派を中心とするフランス近代絵画の収集",
+     "url": "https://www.hiroshima-museum.jp/collection/index.html",
+     "checked": "2026-12-31",
+     "subject": "フランス近代絵画"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size100",
+     "note": "西洋近代絵画を中心に約300点",
+     "url": "https://www.museum.or.jp/museum/6330",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "フランス近代絵画と日本近代絵画の2つを所蔵の柱とする",
+     "url": "https://www.hiroshima-museum.jp/collection/index.html",
+     "checked": "2026-12-31",
+     "count": 2
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "ゴッホ「ドービニーの庭」",
+     "note": "広島県の公式観光サイトが、館の代表作と紹介",
+     "url": "https://dive-hiroshima.com/special/museum-nighttour/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1979年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1979&ci=263",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "ゴッホ「ドービニーの庭」",
+   "always": false,
+   "url": "https://dive-hiroshima.com/special/museum-nighttour/",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q9047014": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "note": "写真家・植田正治の専門館",
+     "url": "https://www.houki-town.jp/ueda/",
+     "checked": "2026-12-31",
+     "subject": "植田正治"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "note": "作家から寄贈された約1万2,000点を収蔵",
+     "url": "https://www.walkerplus.com/article/1002805/",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "植田正治の写真を柱とする",
+     "url": "https://www.houki-town.jp/ueda/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "高松伸の設計",
+     "url": "https://www.houki-town.jp/ueda/museum/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "高松伸は日本建築学会賞を受賞",
+     "url": "https://ja.wikipedia.org/wiki/高松伸",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "estimated": true,
+   "items": [
+    {
+     "rule": "single",
+     "note": "代表的な写真「パパとママとコドモたち」のプリントを持つと考え、控えめに1点と推定",
+     "checked": "2026-12-31",
+     "subject": "植田正治「パパとママとコドモたち」"
+    }
+   ]
+  }
+ },
+ "Q11483668": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "1930年代の藤田嗣治の作品群を核とする",
+     "url": "https://www.akita-museum-of-art.jp/contents/contents_show.php?contents_id=61",
+     "checked": "2026-12-31",
+     "subject": "藤田嗣治"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "安藤忠雄の設計",
+     "url": "https://www.artagenda.jp/museum/detail/117",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "安藤忠雄はプリツカー賞を受賞",
+     "url": "https://www.pritzkerprize.com/laureates/1995",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "藤田嗣治の大壁画「秋田の行事」",
+   "always": true,
+   "url": "https://www.gltjp.com/ja/directory/item/12424/",
+   "checked": "2026-12-31"
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "estimated": true,
+   "items": [
+    {
+     "rule": "size100",
+     "note": "点数は確かめられず、藤田嗣治の作品と平野政吉の収集品から100点以上と控えめに推定",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "藤田嗣治の作品を柱とする",
+     "checked": "2026-12-31"
+    }
+   ]
+  }
+ },
+ "Q1359908": {
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "note": "所蔵品は1万3,000点を超える",
+     "url": "https://bijutsutecho.com/museums-galleries/40",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "明治から現代までの日本美術を柱とする",
+     "url": "https://bijutsutecho.com/museums-galleries/40",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "note": "日本で最初の国立美術館",
+     "url": "https://bijutsutecho.com/museums-galleries/40",
+     "checked": "2026-12-31",
+     "subject": "first"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "world",
+     "subject": "横山大観「生々流転」",
+     "note": "文化庁のサイトが近代美術の代表的な遺産に、アメリカの美術史サイトが大観を象徴する絵巻に挙げる",
+     "url": "https://online.bunka.go.jp/heritages/detail/179952",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.theartstory.org/movement/nihonga/"
+     ]
+    }
+   ]
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 14,
+     "note": "文化庁のデータベースで重要文化財14件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1971年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1971&ci=134",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "近代日本美術",
+     "note": "明治から現代までの日本美術の、国内でも最大級の収集",
+     "url": "https://bijutsutecho.com/museums-galleries/40",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "横山大観「生々流転」",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/179952",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q1055628": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "館が特色あるコレクションとして挙げる",
+     "url": "https://www.momak.go.jp/Japanese/collection/",
+     "checked": "2026-12-31",
+     "subject": "明治の工芸"
+    },
+    {
+     "rule": "group",
+     "note": "館が特色あるコレクションとして挙げる",
+     "url": "https://www.momak.go.jp/Japanese/collection/",
+     "checked": "2026-12-31",
+     "subject": "上野伊三郎・リチ"
+    },
+    {
+     "rule": "group",
+     "note": "館が特色あるコレクションとして挙げる",
+     "url": "https://www.momak.go.jp/Japanese/collection/",
+     "checked": "2026-12-31",
+     "subject": "世紀末ウィーンのグラフィック"
+    },
+    {
+     "rule": "group",
+     "note": "館が特色あるコレクションとして挙げる",
+     "url": "https://www.momak.go.jp/Japanese/collection/",
+     "checked": "2026-12-31",
+     "subject": "アーノルド・ギルバートの写真"
+    },
+    {
+     "rule": "group",
+     "note": "館が特色あるコレクションとして挙げる",
+     "url": "https://www.momak.go.jp/Japanese/collection/",
+     "checked": "2026-12-31",
+     "subject": "八木一夫"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "note": "所蔵作品は約1万3千点",
+     "url": "https://www.museum.or.jp/museum/5153",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "京都と西日本の作品を収集の柱とする",
+     "url": "https://www.momak.go.jp/Japanese/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "note": "プリツカー賞を受けた槇文彦の設計",
+     "url": "https://www.momak.go.jp/Japanese/about/architecture.html",
+     "checked": "2026-12-31",
+     "subject": "本館"
+    },
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1988年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1988&ci=408",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "土田麦僊「大原女」",
+     "note": "文化庁の解説が、麦僊の代表作の1つに挙げる",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/10350",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "土田麦僊「大原女」",
+   "always": false,
+   "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/10350",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q743773": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "アール・デコに関わる作品と資料の収集",
+     "url": "https://www.teien-art-museum.ne.jp/museum/collection/",
+     "checked": "2026-12-31",
+     "subject": "アール・デコ"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "treasure",
+     "note": "本館などの旧朝香宮邸が2015年に国の重要文化財に指定",
+     "url": "https://www.teien-art-museum.ne.jp/museum/history/",
+     "checked": "2026-12-31",
+     "subject": "旧朝香宮邸"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size100",
+     "subject": "size",
+     "note": "所蔵品の検索で258件",
+     "url": "https://www.teien-art-museum.ne.jp/museum/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "朝香宮邸とアール・デコに関わる作品を収集の柱とする",
+     "url": "https://www.teien-art-museum.ne.jp/museum/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "ルネ・ラリックが手がけた正面玄関のガラスレリーフ",
+   "always": true,
+   "url": "https://bijutsutecho.com/magazine/news/headline/24235",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3242206": {
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "note": "2024年の時点で約4,200点",
+     "url": "https://bijutsutecho.com/exhibitions/15274",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "3つの収集方針を公表している",
+     "url": "https://bijutsutecho.com/exhibitions/15274",
+     "checked": "2026-12-31",
+     "count": 3
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "note": "建物の設計が2004年のベネチア・ビエンナーレ建築展で金獅子賞を受賞",
+     "url": "https://www.japan.travel/en/spot/1407/",
+     "checked": "2026-12-31",
+     "subject": "金沢21世紀美術館の敷地"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "タレル「ブルー・プラネット・スカイ」",
+     "note": "日本政府観光局が、光を扱う作家タレルの力強い作例と紹介",
+     "url": "https://www.japan.travel/en/spot/1407/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "粟津潔",
+     "note": "粟津潔の作品2,800件以上のまとまった収集",
+     "url": "https://www.kanazawa21.jp/data_list.php?g=159&d=1",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "onsite",
+     "subject": "恒久展示作品",
+     "note": "「スイミング・プール」など、館の庭や部屋に組み込まれた作品をいつも展示している",
+     "url": "https://www.kanazawa21.jp/data_list.php?g=30",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "レアンドロ・エルリッヒ「スイミング・プール」",
+   "always": true,
+   "url": "https://www.kanazawa21.jp/data_list.php?g=30&d=7",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q2977589": {
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "児島虎次郎の絵画を記念館で展示",
+     "url": "https://project.ohara.or.jp/tatemonoguide",
+     "checked": "2026-12-31",
+     "subject": "児島虎次郎"
+    },
+    {
+     "rule": "group",
+     "note": "民芸運動に関わった陶芸家の作品を展示",
+     "url": "https://project.ohara.or.jp/tatemonoguide",
+     "checked": "2026-12-31",
+     "subject": "民芸運動の作家"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "note": "西洋美術を中心とする日本初の私立美術館",
+     "url": "https://www.ohara.or.jp/history",
+     "checked": "2026-12-31",
+     "subject": "first"
+    },
+    {
+     "rule": "prewar",
+     "note": "1930年に開館",
+     "url": "https://www.ohara.or.jp/history",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "widely",
+     "subject": "エル・グレコ「受胎告知」",
+     "note": "文化庁の広報誌が館を代表する名作の筆頭に、岡山県の公式観光サイトが必ず見たい名画に挙げる",
+     "url": "https://www.bunka.go.jp/prmagazine/rensai/diary/diary_018.html",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.okayama-kanko.jp/feature/art/01"
+     ]
+    },
+    {
+     "rule": "single",
+     "subject": "モネ「睡蓮」",
+     "note": "岡山県の公式観光サイトが、モネの代表作の連作の1点と紹介",
+     "url": "https://www.okayama-kanko.jp/feature/art/01",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "小出楢重「Nの家族」",
+     "note": "文化庁のサイトが、作家の前期の代表作で大正時代の洋画を代表する作品と紹介",
+     "url": "https://online.bunka.go.jp/heritages/detail/135664",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 3,
+     "note": "文化庁のデータベースで重要文化財3件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "subject": "分館",
+     "note": "浦辺鎮太郎の設計",
+     "url": "https://project.ohara.or.jp/tatemonoguide",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "architect",
+     "subject": "分館",
+     "note": "浦辺鎮太郎は日本建築学会賞を受賞",
+     "url": "https://ja.wikipedia.org/wiki/浦辺鎮太郎",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "エル・グレコ「受胎告知」",
+   "always": false,
+   "url": "https://www.bunka.go.jp/prmagazine/rensai/diary/diary_018.html",
+   "checked": "2026-12-31"
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "note": "約3,000点を収蔵と紹介されている",
+     "checked": "2026-12-31",
+     "subject": "size",
+     "url": "https://www.gltjp.com/ja/directory/item/11411/"
+    },
+    {
+     "rule": "field",
+     "note": "西洋美術、日本の近現代美術、民芸、東西アジアとエジプトの古美術を柱とする",
+     "checked": "2026-12-31",
+     "count": 4,
+     "url": "https://www.gltjp.com/ja/directory/item/11411/"
+    }
+   ]
+  }
+ },
+ "Q3329598": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "note": "館の概要に国宝3件とある",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "count": 3
+    },
+    {
+     "rule": "important",
+     "note": "館の概要に重要文化財13件とある",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "count": 13
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "note": "美術品約2,500件を収蔵",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "日本・東洋の古美術と日本の近代絵画を柱とする",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "count": 2
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "note": "展示館は国の登録有形文化財",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "subject": "展示館"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "note": "日本で最初の財団法人の私立美術館",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "subject": "first"
+    },
+    {
+     "rule": "prewar",
+     "note": "1917年に設立",
+     "url": "https://www.shukokan.org/outline/",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "横山大観「夜桜」",
+     "note": "京都国立近代美術館が、大観の代表作の1つに挙げる",
+     "url": "https://www.momak.go.jp/Japanese/exhibitionArchive/2018/425.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "note": "インドの神像と細密画の収集がある",
+     "url": "https://www.shukokan.org/collection/",
+     "checked": "2026-12-31",
+     "subject": "インドの神像・細密画"
+    }
+   ]
+  },
+  "here": {
+   "work": "横山大観「夜桜」",
+   "always": false,
+   "url": "https://www.momak.go.jp/Japanese/exhibitionArchive/2018/425.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11402955": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "三岸好太郎",
+     "note": "画家・三岸好太郎の専門館",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/outline/mkb/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size100",
+     "subject": "size",
+     "note": "2021年7月の時点で258点",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/mkb/collection",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "三岸好太郎の作品を柱とする",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/outline/mkb/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1985年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1985&ci=366",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "firstPref",
+     "subject": "first",
+     "note": "北海道で初めての美術館",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/mkb/about",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "三岸好太郎「オーケストラ」",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/231958",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11402992": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "ガラス工芸",
+     "note": "ガラス工芸のまとまった収集",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/knb/collection/about",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "エコール・ド・パリ",
+     "note": "エコール・ド・パリのまとまった収集",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/knb/collection/about",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "2026年3月末の時点で6,083点",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/knb/collection/about",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 5,
+     "note": "5つの収集方針を公表している",
+     "url": "https://artmuseum.pref.hokkaido.lg.jp/knb/collection/about",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1978年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1978&ci=246",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  }
+ },
+ "Q11662266": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "シャガール「アレコ」",
+     "note": "シャガールのバレエ「アレコ」背景画のうち3点を所蔵",
+     "url": "https://www.aomori-museum.jp/collection/?target=about",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "青森県ゆかりの作家",
+     "note": "棟方志功、奈良美智、成田亨らのまとまった収集",
+     "url": "https://www.aomori-museum.jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "onsite",
+     "subject": "奈良美智「あおもり犬」",
+     "note": "館の敷地に、建物の空間を意識して作られた「あおもり犬」と「森の子」がある",
+     "url": "https://www.aomori-museum.jp/collection/nara/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "青木淳の設計",
+     "url": "https://www.aomori-museum.jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "青木淳は日本建築学会賞を受賞",
+     "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000250829.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "奈良美智「あおもり犬」",
+   "always": true,
+   "url": "https://www.aomori-museum.jp/collection/nara/",
+   "checked": "2026-12-31"
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "estimated": true,
+   "items": [
+    {
+     "rule": "size1000",
+     "note": "点数は公表資料で確かめられず、同じ規模の県立美術館に合わせて1,000点以上と推定",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "青森県ゆかりの作家を柱とする",
+     "checked": "2026-12-31"
+    }
+   ]
+  }
+ },
+ "Q11404944": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "onsite",
+     "subject": "常設作品",
+     "note": "常設作品の中心は、草間彌生や奈良美智らに館が制作を頼んだもの",
+     "url": "https://bijutsutecho.com/museums-galleries/4",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "西沢立衛の設計",
+     "url": "https://towadaartcenter.com/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "西沢立衛はプリツカー賞を受賞",
+     "url": "https://www.pritzkerprize.com/laureates/2010",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "レアンドロ・エルリッヒ「建物―ブエノスアイレス」",
+   "always": true,
+   "url": "https://www.city.towada.lg.jp/kanko/spot/2021-1201-1556-130.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q1047097": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 7,
+     "note": "館の案内で国宝7件を確認",
+     "url": "https://www.nezu-muse.or.jp/jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 93,
+     "note": "館の案内で重要文化財93件を確認",
+     "url": "https://www.nezu-muse.or.jp/jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "widely",
+     "subject": "尾形光琳「燕子花図屏風」",
+     "note": "日本の美術情報サイトが傑作、日本の文化を伝えるサイトが光琳の最も名高い作品と紹介",
+     "url": "https://artscape.jp/artscape/eng/ht/1006.html",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.nippon.com/en/japan-topics/b11605/ogata-korin-the-artistic-innovator-famed-for-his-folding-screens.html"
+     ]
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "根津嘉一郎の収集",
+     "note": "根津嘉一郎が集めた日本・東洋の古美術",
+     "url": "https://www.nezu-muse.or.jp/jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "2025年3月末の時点で7,630件",
+     "url": "https://www.nezu-muse.or.jp/jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本・東洋の古美術を柱とする",
+     "url": "https://www.nezu-muse.or.jp/jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "2011年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2011&ci=827",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prewar",
+     "note": "1941年に開館",
+     "url": "https://www.nezu-muse.or.jp/jp/about/",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "here": {
+   "work": "尾形光琳「燕子花図」",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/197060",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q120767881": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 7,
+     "note": "文化庁のデータベースで国宝7件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 84,
+     "note": "文化庁のデータベースで重要文化財84件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "曜変天目（稲葉天目）",
+     "note": "文化庁の解説が、稲葉天目の名で知られる名碗と紹介",
+     "url": "https://online.bunka.go.jp/heritages/detail/203619",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "岩崎家の収集",
+     "note": "岩崎彌之助・小彌太の父子が集めた東洋の古美術と古典籍",
+     "url": "https://visit-chiyoda.tokyo/app/spot/detail/840",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "東洋の古美術品がおよそ6,500件",
+     "url": "https://visit-chiyoda.tokyo/app/spot/detail/840",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 2,
+     "note": "東洋の古美術と、和漢の古典籍を柱とする",
+     "url": "https://www.seikado.or.jp/pdf/20220614_release.pdf",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "treasure",
+     "subject": "明治生命館",
+     "note": "重要文化財の明治生命館の中にある",
+     "url": "https://visit-chiyoda.tokyo/app/spot/detail/840",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "曜変天目（稲葉天目）",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/203619",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q2374140": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 5,
+     "note": "館の案内で国宝5件を確認",
+     "url": "https://www.gotoh-museum.or.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 50,
+     "note": "館の案内で重要文化財50件を確認",
+     "url": "https://www.gotoh-museum.or.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "world",
+     "subject": "源氏物語絵巻",
+     "note": "日本の国立国会図書館が代表的な絵巻に、アメリカの美術史サイトが大和絵で最も名高い例に挙げる",
+     "url": "https://www.ndl.go.jp/en/d_exhibitions/emaki/11",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.theartstory.org/movement/nihonga/"
+     ]
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "五島慶太の収集",
+     "note": "五島慶太が集めた古写経などの古美術",
+     "url": "https://www.gotoh-museum.or.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "所蔵品は約5,000件",
+     "url": "https://www.gotoh-museum.or.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本・東洋の古美術を柱とする",
+     "url": "https://www.gotoh-museum.or.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "subject": "本館",
+     "note": "本館は国の登録有形文化財",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/101/00011889",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1961年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1961&ci=15",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "「源氏物語絵巻」のうち五島美術館が持つ場面",
+   "always": false,
+   "url": "https://www.ndl.go.jp/en/d_exhibitions/emaki/11",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q728781": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 8,
+     "note": "館の案内で国宝8件を確認",
+     "url": "https://www.eiseibunko.com/collection.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 35,
+     "note": "館の案内で重要文化財35件を確認",
+     "url": "https://www.eiseibunko.com/collection.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "widely",
+     "subject": "菱田春草「落葉」",
+     "more": [
+      "https://fukui-kenbi.pref.fukui.lg.jp/exhibition/exhibition/archives/26"
+     ],
+     "note": "飯田市が春草の代表作、福井県立美術館が不朽の名作と紹介",
+     "url": "https://www.city.iida.lg.jp/site/bunkazai/utyuubijin.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "菱田春草「黒き猫」",
+     "note": "飯田市が春草の代表作と紹介",
+     "url": "https://www.city.iida.lg.jp/site/bunkazai/utyuubijin.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "細川家伝来品",
+     "note": "大名の細川家に伝わった品々",
+     "url": "https://www.eiseibunko.com/history.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "美術工芸品およそ6,000点と歴史資料88,000点",
+     "url": "https://www.eiseibunko.com/collection.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 2,
+     "note": "美術工芸品と歴史資料を柱とする",
+     "url": "https://www.eiseibunko.com/collection.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "菱田春草「落葉」",
+   "always": false,
+   "url": "https://www.city.iida.lg.jp/site/bunkazai/utyuubijin.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q913808": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 1,
+     "note": "文化庁のデータベースで国宝1件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 8,
+     "note": "文化庁のデータベースで重要文化財8件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "青木繁「海の幸」",
+     "note": "文化庁の解説が、当時のロマンの気風を純粋に力強く表した作と高く評価",
+     "url": "https://online.bunka.go.jp/heritages/detail/199370",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "石橋財団の収集",
+     "note": "石橋正二郎に始まる西洋近代と日本近代の美術",
+     "url": "https://www.artizon.museum/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約3,000点を所蔵",
+     "url": "https://www.artizon.museum/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "西洋と日本の近現代美術を柱とする",
+     "url": "https://www.artizon.museum/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "ミュージアムタワー京橋",
+     "note": "館の入る建物が2021年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2021&ci=995",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "青木繁「海の幸」",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/199370",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3329572": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 6,
+     "note": "館の案内で重要文化財6件を確認",
+     "url": "https://www.yamatane-museum.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "world",
+     "subject": "速水御舟「炎舞」",
+     "note": "国立アートリサーチセンターの作家事典が代表作に、アメリカの美術史サイトが最も名高い絵に挙げる",
+     "url": "https://artplatform.go.jp/ja/artists/A1790",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.theartstory.org/movement/nihonga/"
+     ]
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "日本画",
+     "note": "日本画の専門館",
+     "url": "https://www.yamatane-museum.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約1,800点を所蔵",
+     "url": "https://www.yamatane-museum.jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "近代・現代の日本画を柱とする",
+     "url": "https://www.yamatane-museum.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "subject": "first",
+     "note": "日本で最初の日本画専門の美術館",
+     "url": "https://www.yamatane-museum.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "速水御舟「炎舞」",
+   "always": false,
+   "url": "https://artplatform.go.jp/ja/artists/A1790",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3815442": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "浮世絵",
+     "note": "浮世絵の専門館",
+     "url": "https://www.ukiyoe-ota-muse.jp/about",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "約15,000点を所蔵",
+     "url": "https://www.ukiyoe-ota-muse.jp/collection",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "浮世絵を柱とする",
+     "url": "https://www.ukiyoe-ota-muse.jp/collection",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "葛飾応為「吉原格子先之図」",
+   "always": false,
+   "url": "https://www.museum.or.jp/news/114123",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3789149": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 1,
+     "note": "文化庁のデータベースで重要文化財1件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "民藝",
+     "note": "柳宗悦が選んだ工芸品を集める、民藝の専門館",
+     "url": "https://mingeikan.or.jp/about/?lang=ja",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "約17,000点を所蔵",
+     "url": "https://mingeikan.or.jp/about/?lang=ja",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本と諸外国の工芸品を柱とする",
+     "url": "https://mingeikan.or.jp/about/?lang=ja",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prewar",
+     "note": "1936年に開館",
+     "url": "https://mingeikan.or.jp/about/?lang=ja",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "here": {
+   "work": "絵唐津芦文壺",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/158568",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q862884": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "写真・映像",
+     "note": "写真と映像の専門館",
+     "url": "https://topmuseum.jp/about/history/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "2026年3月の時点で39,135点",
+     "url": "https://topmuseum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "国内外の写真を柱とする",
+     "url": "https://topmuseum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "恵比寿ガーデンプレイス",
+     "note": "館のある恵比寿ガーデンプレイスが1996年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1996&ci=564",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "subject": "first",
+     "note": "日本で初めての写真と映像の総合的な美術館",
+     "url": "https://topmuseum.jp/about/history/",
+     "checked": "2026-12-31"
+    }
+   ]
+  }
+ },
+ "Q1649688": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "戦後美術",
+     "note": "戦後の美術を歴史の流れに沿って集めた収集",
+     "url": "https://www.mot-art-museum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約6,100点を収蔵",
+     "url": "https://www.mot-art-museum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 2,
+     "note": "戦後美術と、若手作家の現代美術を柱とする",
+     "url": "https://www.mot-art-museum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1996年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1996&ci=560",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "リキテンスタイン「ヘア・リボンの少女」",
+   "always": false,
+   "url": "https://artscape.jp/report/review/10153634_1735.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q864957": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "onsite",
+     "subject": "井上武吉「my sky hole 85-2 光と影」",
+     "note": "館が制作を頼んで正門の先に置いた彫刻で、いつも展示している",
+     "url": "https://tobikan.jp/information/20190821_1.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "field",
+     "count": 2,
+     "note": "彫刻などの立体作品と書を収蔵する",
+     "url": "https://www.tobikan.jp/archives/collection.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1976年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1976&ci=211",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "subject": "first",
+     "note": "日本で最初の公立美術館",
+     "url": "https://www.tobikan.jp/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "prewar",
+     "note": "1926年に開館",
+     "url": "https://www.tobikan.jp/",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "here": {
+   "work": "井上武吉「my sky hole 85-2 光と影」",
+   "always": true,
+   "url": "https://tobikan.jp/information/20190821_1.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q1574475": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "鈴木常司の収集",
+     "note": "印象派を中心に、鈴木常司が40数年かけて集めた収集",
+     "url": "https://bijutsutecho.com/exhibitions/910",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "約1万点を所蔵",
+     "url": "https://bijutsutecho.com/exhibitions/910",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "西洋と日本の近代絵画を柱とする",
+     "url": "https://www.polamuseum.or.jp/about/history/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "2004年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2004&ci=709",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "ルノワール「レースの帽子の少女」",
+   "always": false,
+   "url": "https://artplatform.go.jp/collections/W34196",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11589187": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "2023年3月の時点で約16,000件",
+     "url": "https://www.moma.pref.kanagawa.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "鎌倉別館",
+     "note": "鎌倉別館が1985年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1985&ci=357",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "first",
+     "subject": "first",
+     "note": "日本で最初の公立の近代美術館",
+     "url": "https://www.moma.pref.kanagawa.jp/about-us/history/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "here": {
+   "work": "松本竣介「立てる像」",
+   "always": false,
+   "url": "https://www.museum.or.jp/report/870",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q843638": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 3,
+     "note": "館の紹介ページで国宝3件を確認",
+     "url": "https://www.artagenda.jp/museum/detail/142",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 67,
+     "note": "館の紹介ページで重要文化財67件を確認",
+     "url": "https://www.artagenda.jp/museum/detail/142",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "world",
+     "subject": "尾形光琳「紅白梅図屏風」",
+     "more": [
+      "https://apcentral.collegeboard.org/media/pdf/ap-art-history-course-and-exam-description.pdf"
+     ],
+     "note": "東京文化財研究所が光琳の代表作と紹介し、アメリカの大学レベルの美術史教材が必修の250作品に選ぶ",
+     "url": "https://www.tobunken.go.jp/joho/japanese/project/panel/kohakubaizu.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "野々村仁清「色絵藤花文茶壺」",
+     "note": "文化庁の解説が、仁清の茶壺の代表作として定評があると紹介",
+     "url": "https://online.bunka.go.jp/heritages/detail/177932",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "岡田茂吉の収集",
+     "note": "岡田茂吉が集めた日本・東洋の美術",
+     "url": "https://www.artagenda.jp/museum/detail/142",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約3,500件を所蔵",
+     "url": "https://www.artagenda.jp/museum/detail/142",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本・東洋の美術を柱とする",
+     "url": "https://www.artagenda.jp/museum/detail/142",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1983年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1983&ci=319",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "尾形光琳「紅白梅図屏風」",
+   "always": false,
+   "url": "https://www.tobunken.go.jp/joho/japanese/project/panel/kohakubaizu.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11256823": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 3,
+     "note": "文化庁のデータベースで重要文化財3件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "木村定三コレクション",
+     "note": "木村定三と遺族が贈った3,307件",
+     "url": "https://www-art.aac.pref.aichi.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "藤井達吉コレクション",
+     "note": "工芸家・藤井達吉の1,477件",
+     "url": "https://www-art.aac.pref.aichi.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約9,000件を所蔵",
+     "url": "https://www-art.aac.pref.aichi.jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "20世紀の美術を中心とする",
+     "url": "https://www-art.aac.pref.aichi.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "クリムト「人生は戦いなり（黄金の騎士）」",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/42571",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11587726": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 1,
+     "note": "文化庁のデータベースで重要文化財1件を確認",
+     "url": "https://online.bunka.go.jp/heritages/detail/130084",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "荻原守衛",
+     "note": "彫刻家・荻原守衛（碌山）の専門館",
+     "url": "https://www.artagenda.jp/museum/detail/133",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "subject": "碌山館",
+     "note": "碌山館は国の登録有形文化財",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/101/00007991",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "荻原守衛「北条虎吉像」の石膏原型",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/130084",
+   "checked": "2026-12-31"
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "estimated": true,
+   "items": [
+    {
+     "rule": "size100",
+     "note": "点数は確かめられず、荻原守衛の彫刻・絵画と友人の作家の作品から100点以上と控えめに推定",
+     "checked": "2026-12-31",
+     "subject": "size"
+    },
+    {
+     "rule": "field",
+     "note": "日本の近代彫刻を柱とする",
+     "checked": "2026-12-31"
+    }
+   ]
+  }
+ },
+ "Q3297759": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 1,
+     "note": "文化庁のデータベースで国宝1件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 6,
+     "note": "文化庁のデータベースで重要文化財6件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "widely",
+     "subject": "野々村仁清「色絵雉香炉」",
+     "more": [
+      "https://kunishitei.bunka.go.jp/heritage/detail/201/307"
+     ],
+     "note": "石川県が仁清の代表的な傑作、文化庁の解説が双璧をなす名作と紹介",
+     "url": "https://www.pref.ishikawa.lg.jp/kyoiku/bunkazai/kougeihin/1.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "石川県ゆかりの美術工芸",
+     "note": "古美術から現代まで、石川県ゆかりの美術工芸品の収集",
+     "url": "https://www.ishibi.pref.ishikawa.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約4,000件を所蔵",
+     "url": "https://www.ishibi.pref.ishikawa.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "石川県ゆかりの作品を柱とする",
+     "url": "https://www.ishibi.pref.ishikawa.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "野々村仁清「色絵雉香炉」",
+   "always": true,
+   "url": "https://www.gltjp.com/ja/directory/item/13533/",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q1268542": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 3,
+     "note": "文化庁のデータベースで重要文化財3件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "世界の古代美術",
+     "note": "日本から古代オリエントにわたる古美術の収集",
+     "url": "https://www.miho.jp/collectionindex",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約3,000件を所蔵",
+     "url": "https://www.miho.jp/collectionindex",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本から古代オリエントまでの美術を柱とする",
+     "url": "https://www.miho.jp/collectionindex",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1999年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1999&ci=618",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "古代エジプトの銀の隼頭神像",
+   "always": false,
+   "url": "https://egypt-museum.com/silver-seated-falcon/",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3329639": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 4,
+     "note": "館の案内で国宝4件を確認",
+     "url": "https://www.kintetsu-g-hd.co.jp/culture/yamato/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 31,
+     "note": "館の案内で重要文化財31件を確認",
+     "url": "https://www.kintetsu-g-hd.co.jp/culture/yamato/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "寝覚物語絵巻",
+     "note": "国立国会図書館が、王朝物語を描いた代表的な絵巻に挙げる",
+     "url": "https://www.ndl.go.jp/en/d_exhibitions/emaki/11",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "東洋の古美術",
+     "note": "日本、中国、朝鮮の古美術の収集",
+     "url": "https://www.kintetsu-g-hd.co.jp/culture/yamato/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "およそ2,000件を所蔵",
+     "url": "https://www.kintetsu-g-hd.co.jp/culture/yamato/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本、中国、朝鮮の美術を柱とする",
+     "url": "https://www.kintetsu-g-hd.co.jp/culture/yamato/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1962年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1962&ci=30",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "寝覚物語絵巻",
+   "always": false,
+   "url": "https://www.ndl.go.jp/en/d_exhibitions/emaki/11",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3330666": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 1,
+     "note": "館の案内で国宝1件を確認",
+     "url": "https://www.kobecitymuseum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 8,
+     "note": "館の案内で重要文化財8件を確認",
+     "url": "https://www.kobecitymuseum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "狩野内膳「南蛮屏風」",
+     "note": "文化庁の解説が、南蛮美術の代表作品として高く評価",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/2667",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "largest",
+     "subject": "古地図",
+     "note": "館が全国一の質と量と紹介する古地図の収集",
+     "url": "https://www.kobecitymuseum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "南蛮紅毛美術",
+     "note": "池長孟が集めた南蛮紅毛美術",
+     "url": "https://www.kobecitymuseum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "約8万点を所蔵",
+     "url": "https://www.kobecitymuseum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 3,
+     "note": "考古・歴史、美術、古地図の3分野を柱とする",
+     "url": "https://www.kobecitymuseum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "subject": "本館",
+     "note": "1935年に建てられた旧横浜正金銀行神戸支店で、国の登録有形文化財",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/101/00000706",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "狩野内膳「南蛮屏風」",
+   "always": false,
+   "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/2667",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11440555": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 2,
+     "note": "館の案内で国宝2件を確認",
+     "url": "https://www.moco.or.jp/products/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 14,
+     "note": "館の案内で重要文化財14件を確認",
+     "url": "https://www.moco.or.jp/products/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "飛青磁花生",
+     "note": "文化庁の解説が、飛青磁を代表する傑作と紹介",
+     "url": "https://online.bunka.go.jp/db/heritages/detail/159265",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "青花辰砂蓮花文壺",
+     "note": "栃木県立美術館が、朝鮮時代の陶磁の最高傑作の1つと紹介",
+     "url": "https://www.art.pref.tochigi.lg.jp/exhibition/t020615/index.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "東洋陶磁",
+     "note": "東洋陶磁の専門館",
+     "url": "https://www.moco.or.jp/about/outline/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "安宅コレクション",
+     "note": "中国と韓国の陶磁を中心とする965件",
+     "url": "https://www.moco.or.jp/products/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "李秉昌コレクション",
+     "note": "韓国陶磁301件、中国陶磁50件を中心とする収集",
+     "url": "https://www.moco.or.jp/products/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "2026年3月末の時点で5,804件",
+     "url": "https://www.moco.or.jp/products/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "東洋の陶磁を柱とする",
+     "url": "https://www.moco.or.jp/products/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1984年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1984&ci=339",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "飛青磁花生",
+   "always": false,
+   "url": "https://online.bunka.go.jp/db/heritages/detail/159265",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3330657": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 1,
+     "note": "文化庁のデータベースで重要文化財1件を確認",
+     "url": "https://online.bunka.go.jp/heritages/detail/401801",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "竹内栖鳳「絵になる最初」",
+     "note": "文化庁の解説が、新しい画題と表現を両立させた画期的な作品と評価",
+     "url": "https://online.bunka.go.jp/heritages/detail/401801",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "京都画壇",
+     "note": "近代の京都画壇の作品群",
+     "url": "https://kyotocity-kyocera.museum/collection",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約4,600点を所蔵",
+     "url": "https://kyotocity-kyocera.museum/collection",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "近代以降の京都の美術を柱とする",
+     "url": "https://kyotocity-kyocera.museum/collection",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "subject": "本館",
+     "note": "本館は国の登録有形文化財",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/101/00013411",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "2023年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2023&ci=1016",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prewar",
+     "note": "1933年に開館",
+     "url": "https://kyoto-museums.city.kyoto.lg.jp/museum/140/",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "here": {
+   "work": "竹内栖鳳「絵になる最初」",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/401801",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q9004920": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 1,
+     "note": "文化庁のデータベースで国宝1件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 13,
+     "note": "文化庁のデータベースで重要文化財13件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "阿部コレクション",
+     "note": "中国書画160点",
+     "url": "https://www.osaka-art-museum.jp/collection",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "山口コレクション",
+     "note": "中国の石造彫刻などの224点",
+     "url": "https://www.osaka-art-museum.jp/collection",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "所蔵品は8,900件",
+     "url": "https://www.osaka-art-museum.jp/about",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "日本・東洋の美術を柱とする",
+     "url": "https://www.osaka-art-museum.jp/about",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "subject": "本館",
+     "note": "本館は国の登録有形文化財",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/101/00010658",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prewar",
+     "note": "1936年に開館",
+     "url": "https://www.osaka-art-museum.jp/about",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "here": {
+   "work": "伝王維「伏生授経図」",
+   "always": false,
+   "url": "https://www.osaka-art-museum.jp/wordpress/wp-content/uploads/2018/08/d0ef54ac5371a968075db96491848f17.pdf",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q612608": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "national",
+     "count": 2,
+     "note": "館の案内で国宝2件を確認",
+     "url": "https://www.hakutsuru-museum.org/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "important",
+     "count": 22,
+     "note": "館の案内で重要文化財22件を確認",
+     "url": "https://www.hakutsuru-museum.org/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "金竜池文銀洗",
+     "note": "文化庁の解説が、唐の時代の銀器の中で最もすぐれたものと評価",
+     "url": "https://online.bunka.go.jp/heritages/detail/135257",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "嘉納治兵衛の収集",
+     "note": "嘉納治兵衛が集めた東洋の古美術",
+     "url": "https://www.hakutsuru-museum.org/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約1,450点以上を所蔵",
+     "url": "https://www.hakutsuru-museum.org/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "東洋の古美術を柱とする",
+     "url": "https://www.hakutsuru-museum.org/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "registered",
+     "subject": "本館",
+     "note": "本館は国の登録有形文化財",
+     "url": "https://kunishitei.bunka.go.jp/heritage/detail/101/00001442",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prewar",
+     "note": "1934年に開館",
+     "url": "https://www.hakutsuru-museum.org/about/",
+     "checked": "2026-12-31",
+     "subject": "opened"
+    }
+   ]
+  },
+  "here": {
+   "work": "金竜池文銀洗",
+   "always": false,
+   "url": "https://online.bunka.go.jp/heritages/detail/135257",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3329607": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 4,
+     "note": "文化庁のデータベースで重要文化財4件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "兵庫ゆかりの作家",
+     "note": "小磯良平や金山平三など兵庫ゆかりの作家の収集",
+     "url": "https://www.museum.or.jp/museum/5682",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "world",
+     "subject": "金山平三",
+     "note": "金山平三の作品を世界で最も多く持つと紹介されている",
+     "url": "https://www.museum.or.jp/report/112220",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "13,000点以上を所蔵",
+     "url": "https://www.museum.or.jp/museum/5682",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "兵庫ゆかりの作家を柱とする",
+     "url": "https://www.museum.or.jp/museum/5682",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "2005年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2005&ci=735",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "金山平三の絵が並ぶ記念室",
+   "always": true,
+   "url": "https://www.museum.or.jp/report/112220",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3329561": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "横山大観「紅葉」",
+     "note": "島根県の公式観光サイトが、館の大観コレクションを代表する作品と紹介",
+     "url": "https://www.kankou-shimane.com/pickup/2901.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "single",
+     "subject": "横山大観「白沙青松」",
+     "note": "島根県の公式観光サイトが、大観の名作と紹介",
+     "url": "https://www.kankou-shimane.com/pickup/2901.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "largest",
+     "subject": "横山大観",
+     "note": "島根県の公式観光サイトが、約120点の質と量を日本随一と紹介",
+     "url": "https://www.kankou-shimane.com/destination/20251",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約2,000点を所蔵",
+     "url": "https://www.adachi-museum.or.jp/company",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "近代日本画を柱とする",
+     "url": "https://www.adachi-museum.or.jp/company",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "横山大観「紅葉」",
+   "always": false,
+   "url": "https://www.kankou-shimane.com/pickup/2901.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q2655425": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "single",
+     "subject": "葛飾北斎「凱風快晴」（新庄コレクション）",
+     "note": "島根県の広報誌が、今も残る中で屈指の名品と紹介",
+     "url": "https://www.pref.shimane.lg.jp/admin/seisaku/koho/esque/2022/shimanesque123/2.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "largest",
+     "subject": "奈良原一高",
+     "note": "館が世界最大規模と紹介する、写真家・奈良原一高の収集",
+     "url": "https://www.shimane-art-museum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "葛飾北斎",
+     "note": "永田コレクションを含む北斎の作品約1,600点",
+     "url": "https://www.shimane-art-museum.jp/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "2025年3月末の時点で7,705点",
+     "url": "https://www.shimane-art-museum.jp/collection/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 5,
+     "note": "重点的に集める5つの領域を公表している",
+     "url": "https://www.shimane-art-museum.jp/collection/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "菊竹清訓の設計",
+     "url": "https://www.pref.shimane.lg.jp/press_release/2023/pvxvhebpn37v.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "architect",
+     "subject": "本館",
+     "note": "菊竹清訓は日本建築学会賞を受賞",
+     "url": "https://ja.wikipedia.org/wiki/菊竹清訓",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  }
+ },
+ "Q4556499": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "onsite",
+     "subject": "モネ・タレル・デ・マリアの展示室",
+     "note": "モネ、タレル、デ・マリアの作品に合わせた部屋を建物に作り、いつも展示している",
+     "url": "https://bijutsutecho.com/artwiki/24",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "2007年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2007&ci=756",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "モネ「睡蓮」5点を自然の光だけで見る部屋",
+   "always": true,
+   "url": "https://bijutsutecho.com/artwiki/24",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q11367991": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "猪熊弦一郎",
+     "note": "画家・猪熊弦一郎の作品を本人から受け継いだ専門館",
+     "url": "https://www.mimoca.jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "onsite",
+     "subject": "猪熊弦一郎「創造の広場」",
+     "note": "建物の正面に、猪熊弦一郎の大きな壁画がある",
+     "url": "https://www.mimoca.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "猪熊弦一郎の作品約2万点を所蔵",
+     "url": "https://www.mimoca.jp/about/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "猪熊弦一郎の作品を柱とする",
+     "url": "https://www.mimoca.jp/about/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1993年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1993&ci=512",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "猪熊弦一郎の壁画「創造の広場」",
+   "always": true,
+   "url": "https://www.mimoca.jp/about/",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q2496483": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "シャガール",
+     "note": "シャガールの油彩5点と版画約1,200点",
+     "url": "https://www.museum.or.jp/museum/6882",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "group",
+     "subject": "石元泰博",
+     "note": "写真家・石元泰博のプリントなど約35,000点",
+     "url": "https://www.museum.or.jp/museum/6882",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "41,000点以上を収蔵",
+     "url": "https://moak.jp/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 3,
+     "note": "シャガールなど、表現主義、高知ゆかりの作家を続けて集めている",
+     "url": "https://jump-ncar.artmuseums.go.jp/members/moak/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "シャガール「空を駆けるロバ」",
+   "always": false,
+   "url": "https://moak.jp/event/tmp/4d368ce4aaea8e2964d88e3f837c8443153e53f2.pdf",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3073273": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 23,
+     "note": "文化庁のデータベースで重要文化財23件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "world",
+     "subject": "ダリ「ポルト・リガトの聖母」",
+     "note": "スペインのガラ＝サルバドール・ダリ財団がダリの傑作と紹介し、海外の美術誌も名作として取り上げる",
+     "url": "https://madona.salvador-dali.org/en/",
+     "checked": "2026-12-31",
+     "more": [
+      "https://www.dailyartmagazine.com/?p=130431"
+     ]
+    }
+   ]
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "松永コレクション",
+     "note": "松永安左エ門が集めた茶道具",
+     "url": "https://www.museum.or.jp/museum/7051",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "1万6千点を超える",
+     "url": "https://www.museum.or.jp/museum/7051",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 2,
+     "note": "近現代美術と古美術の2つを柱とする",
+     "url": "https://bijutsutecho.com/magazine/news/headline/18922",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1981年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1981&ci=295",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "ダリ「ポルト・リガトの聖母」（1950年）",
+   "always": false,
+   "url": "https://salvador-dali.org/en/artwork/catalogue-raisonne-paintings/colleccions/fukuoka-art-museum-fukuoka",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q3330163": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "special",
+     "subject": "アジアの近現代美術",
+     "note": "アジアの近現代美術の専門館",
+     "url": "https://faam.city.fukuoka.lg.jp/exhibition/23522/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "約5,700点を所蔵",
+     "url": "https://faam.city.fukuoka.lg.jp/exhibition/23522/",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "note": "アジアの近現代美術を柱とする",
+     "url": "https://faam.city.fukuoka.lg.jp/exhibition/23522/",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "方力鈞「シリーズ2 No.3」",
+   "always": false,
+   "url": "https://artsandculture.google.com/asset/series-2-no-3-fang-lijun/cgHTIQmvpHyGdQ",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q4556482": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 3,
+     "note": "文化庁のデータベースで重要文化財3件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "今西コレクション",
+     "note": "今西菊松が集めた浮世絵や茶道具",
+     "url": "https://www.mlit.go.jp/tagengo-db/R2-02032.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size1000",
+     "subject": "size",
+     "note": "2000年の時点で約4,600点",
+     "url": "https://www.nact.jp/exhibitions1945-2005/exhibitions.php?museum=%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 3,
+     "note": "熊本ゆかりの古美術、熊本ゆかりの近代美術、西洋美術の3つに分かれる",
+     "url": "https://www.mlit.go.jp/tagengo-db/R2-02032.html",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "1978年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=1978&ci=236",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "ルノワール「胸に花を飾る少女」",
+   "always": false,
+   "url": "https://www.pref.kumamoto.jp/site/museum/263544.html",
+   "checked": "2026-12-31"
+  }
+ },
+ "Q4617100": {
+  "treasure": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "important",
+     "count": 12,
+     "note": "文化庁のデータベースで重要文化財12件を確認",
+     "url": "https://kunishitei.bunka.go.jp/bsys/index",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "masterpiece": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "only": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "group",
+     "subject": "沖縄の美術と文化",
+     "note": "沖縄の歴史資料と、沖縄ゆかりの作家の作品の収集",
+     "url": "https://www.okinawastory.jp/spot/1352",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "collection": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "size10000",
+     "subject": "size",
+     "note": "2023年度に新しく加わった資料だけで19,203点",
+     "url": "https://ryukyushimpo.jp/prtimes/entry-4344856.html",
+     "checked": "2026-12-31"
+    },
+    {
+     "rule": "field",
+     "count": 2,
+     "note": "沖縄の自然・歴史・文化と、沖縄ゆかりの美術を柱とする",
+     "url": "https://www.okinawastory.jp/spot/1352",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "building": {
+   "checked": "2026-12-31",
+   "items": [
+    {
+     "rule": "prize",
+     "subject": "本館",
+     "note": "2009年のBCS賞（すぐれた建築物に贈られる賞）を受賞",
+     "url": "https://www.nikkenren.com/kenchiku/bcs/detail.html?r=2009&ci=784",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  "history": {
+   "checked": "2026-12-31",
+   "items": []
+  },
+  "here": {
+   "work": "旧首里城正殿鐘（万国津梁の鐘）",
+   "always": true,
+   "url": "https://okimu.jp/userfiles/files/autoupload/2025/10/PWcard01.pdf",
+   "checked": "2026-12-31"
+  }
+ }
+}

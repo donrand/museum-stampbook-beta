@@ -9,6 +9,7 @@ import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
 import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,eligibleDestination} from './search.mjs'
+import {axes,rate,filterRank,rankPanel} from './rank.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 import {passport} from './config.mjs'
@@ -17,6 +18,7 @@ let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=
 import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳'
+let ranks=null,grade='',strength=''
 function go(next){
  page=next
  render()
@@ -99,10 +101,13 @@ function museumLabel(m){
  return esc(labels.join(' · '))
 }
 function markers(qid){
- if(!readable||page!=='探す')return ''
+ if(page!=='探す')return ''
+ const rank=ranks?.[qid]&&rate(ranks[qid])
+ const ranked=rank?.done&&rank.total>0?'<span class="rank-marker">ランク '+rank.grade+'</span>':''
+ if(!readable)return ranked
  const saved=savedIds.has(qid)?'<span class="saved-marker">行きたい</span>':''
  const visited=visitedIds.has(qid)?'<span class="visited-marker">訪問済み</span>':''
- return saved+visited
+ return ranked+saved+visited
 }
 function card(m){
  return `<button class="card" data-q="${m.qid}">${stamp(m)}
@@ -137,7 +142,7 @@ function addressBlock(m){
  return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div><div id="record"></div><div id="guide"></div>'
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button><div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div>'+rankPanel(ranks?.[m.qid])+'<div id="record"></div><div id="guide"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
  if(modeInfo.canWrite)record(m,state,async()=>{
@@ -157,12 +162,12 @@ function detail(m){
  dialog.scrollTop=0
 }
 function results(){
- const matches=filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city)
+ const matches=filterRank(filterMuseums(items,query,pref,statusFilter,state.visits,savedOnly?savedIds:null,city),ranks||{},grade,strength)
  const filtered=nearbyCenter?nearbyMuseums(matches,nearbyCenter,nearbyRadius):order==='city'?sortByCity(matches):matches
  const destinations=filtered.filter(eligibleDestination)
  $('#order').disabled=!!nearbyCenter
  const draw=$('#open-gacha')
- const narrowed=query||pref||city||statusFilter||nearbyCenter||savedOnly
+ const narrowed=query||pref||city||statusFilter||nearbyCenter||savedOnly||grade||strength
  draw.disabled=!destinations.length
  draw.onclick=()=>openGacha(destinations,(narrowed?'今の検索条件に合う ':'全国の ')+destinations.length.toLocaleString()+' 館から、1館が出ます。')
  $('#reset-search').hidden=!narrowed
@@ -188,7 +193,7 @@ function results(){
  }else{
   const other=unmapped.length?'<details><summary>位置が不明な '+unmapped.length+' 館</summary>'+unmapped.map(card).join('')+'</details>':''
   out.innerHTML='<div class="maps"><div id="map"></div><div><div id="near"></div>'+other+'</div></div>'
-  const fit=focusPosition?'position':pref||query||city||savedOnly||nearbyCenter?'items':'japan'
+  const fit=focusPosition?'position':pref||query||city||savedOnly||nearbyCenter||grade||strength?'items':'japan'
   if(outline)focusPosition=false
   drawMap($('#map'),filtered,near=>{
    if(near.length===1)detail(near[0])
@@ -263,7 +268,7 @@ function requestLocation(filter=true){
  },{timeout:10000,maximumAge:0})
 }
 function resetSearch(){
- query=pref=city=statusFilter=''
+ query=pref=city=statusFilter=grade=strength=''
  savedOnly=false
  clearLocation()
  search()
@@ -286,6 +291,8 @@ function search(){
    <select id="visitFilter" aria-label="訪問状況">
     <option value="">すべて</option><option value="visited">訪問済み</option><option value="new">未訪問</option>
    </select>
+   <select id="rank" aria-label="ランク"><option value="">ランクすべて</option>${['SS','S','A','B','C'].map(g=>`<option value="${g}">ランク ${g}</option>`).join('')}</select>
+   <select id="strength" aria-label="いちばんの強み"><option value="">強みすべて</option>${axes.map(a=>`<option>${a.label}</option>`).join('')}</select>
    <select id="order" aria-label="並び順"><option value="name">館名順</option><option value="city">市区町村順</option></select>
   </div>
   <button id="open-gacha">美術館ガチャを回す</button>
@@ -327,6 +334,12 @@ function search(){
  if(!readable)statusFilter=''
  filter.value=statusFilter
  filter.onchange=()=>{statusFilter=filter.value;limit=36;results()}
+ const rankSelect=$('#rank'),strengthSelect=$('#strength')
+ rankSelect.hidden=strengthSelect.hidden=!ranks
+ rankSelect.value=grade
+ strengthSelect.value=strength
+ rankSelect.onchange=()=>{grade=rankSelect.value;limit=36;results()}
+ strengthSelect.onchange=()=>{strength=strengthSelect.value;limit=36;results()}
  input.value=query;select.value=pref
  input.oninput=()=>{query=input.value;limit=36;results()}
  const citySelect=$('#city'),orderSelect=$('#order')
@@ -361,6 +374,10 @@ async function load(){
   try{
    const r=await fetch('./data/places.json',{cache:'no-cache'})
    if(r.ok)items=withPlaces(items,await r.json())
+  }catch{}
+  try{
+   const r=await fetch('./data/ranks.json',{cache:'no-cache'})
+   if(r.ok)ranks=await r.json()
   }catch{}
   $('#date').textContent='（'+items[0].asOf.replaceAll('-','.')+' 時点）'
   await sync().catch(()=>{})

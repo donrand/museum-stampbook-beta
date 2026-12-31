@@ -262,7 +262,7 @@ summary{cursor:pointer;text-align:center;padding:12px}
 @keyframes base{to{transform:translateY(18px);opacity:0}}
 @keyframes press{from{transform:scale(2.2) rotate(-24deg);opacity:0}}
 @keyframes rise{from{transform:translateY(12px);opacity:0}}
-#order{font-size:14px;padding:8px;min-height:44px}
+#order,#rank,#strength{font-size:14px;padding:8px;min-height:44px}
 @media(max-width:660px){.fields{flex-wrap:wrap}.fields input{flex:1 0 100%}.fields select{flex:1 1 0;width:0}.stats{width:100%}.stats select{flex:1}}
 
 .passport-map,.badges,.yearly{margin:0 0 34px}
@@ -329,3 +329,22 @@ label.favorite>*{width:auto;margin:0}
 .vault .choice small{display:block}
 .vault .count{font:600 26px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--red)}
 #vault-message:empty{display:none}
+.rank{border-top:1px solid var(--line);padding:14px 0 18px}
+.rank>p{margin:0}
+.rank .grade,.rank .axis{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rank .grade{font-weight:600}
+.rank .grade b{color:var(--red);font:700 32px/1.2 Georgia,serif;margin-left:4px}
+.rank .axis{min-height:44px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+.rank summary.axis span:first-child::before{content:"＋";color:var(--red);margin-right:6px}
+.rank details[open] summary.axis span:first-child::before{content:"－"}
+.rank p.axis span:first-child{padding-left:22px}
+.rank summary::-webkit-details-marker{display:none}
+.rank .here{margin:10px 0 4px;padding:10px 12px;background:#f6ebcb;font-size:14px}
+.rank .here b{display:block;font-size:16px;overflow-wrap:anywhere}
+.rank ul{margin:8px 0 12px;padding-left:20px;font-size:14px}
+.rank li{margin:6px 0;overflow-wrap:anywhere}
+.rank small{display:flex;flex-wrap:wrap;gap:0 12px;letter-spacing:0}
+.rank small span{padding:8px 0}
+.rank-marker{color:#6b4e12;background:#f6ebcb}
+@media(max-width:660px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats #count{grid-column:1/-1}}
+.search-actions select[hidden]{display:none}
