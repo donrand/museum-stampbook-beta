@@ -13,13 +13,20 @@ import {axes,rate,filterRank,rankPanel} from './rank.mjs'
 import {today} from './visits.mjs'
 import {drawMap} from './map.mjs'
 import {passport} from './config.mjs'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,types} from './growth.mjs'
 const view=$('#view'),dialog=$('dialog')
 let items=[],prefs={},query='',pref='',city='',order='name',mode='一覧',limit=36
 import {record,book,calendar,discardDraft} from './book.mjs'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳'
 let ranks=null,grade='',strength=''
+let sharedProfile=null,sharedType=null,ignoreEmptyHash=false
 function go(next){
+ if(location.hash.startsWith('#profile=')||location.hash.startsWith('#museum=')||location.hash.startsWith('#type=')){
+  const url=new URL(location.href);url.hash=''
+  try{history.replaceState(null,'',url.href)}catch{ignoreEmptyHash=true;location.hash=''}
+ }
+ sharedType=null
  page=next
  render()
  window.scrollTo(0,0)
@@ -62,7 +69,16 @@ function render(){
  $('nav').innerHTML=labels.map(s=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'">'+s+'</button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>go(b.textContent)
  if(page==='探す'&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
- else if(page==='ホーム')home(view,items,prefs,state,readable,saveFeatured)
+ else if(page==='ホーム'){
+  home(view,items,prefs,state,readable,saveFeatured)
+  const section=document.createElement('div')
+  section.className='growth-home'
+  section.innerHTML='<section id="type-quiz" class="growth-panel"></section><section id="weekend" class="growth-panel"></section>'
+  view.querySelector('.news-title').before(section)
+  quiz(section.querySelector('#type-quiz'),{items,prefs,ranks,initial:sharedType})
+  weekend(section.querySelector('#weekend'),{items,prefs,ranks,state})
+ }
+ else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
  else if(page==='探す')search()
  else if(!readable){
   view.innerHTML='<p>この端末の記録を読み取れません。ブラウザの保存設定を確認してください。</p><button id="retry">再読込</button>'
@@ -86,6 +102,13 @@ function mypage(){
  }
  if(tab==='実績')achievements(view.querySelector('.book'),{visits:state.visits,items,ranks})
  memberHeader(view,{state,items,tab,select:t=>{tab=t;render()},renamed:()=>{redrawYear();vault?.touch()}})
+ const member=view.querySelector('.member')
+ member.insertAdjacentHTML('afterend',levelPanel(visitedIds.size))
+ if(tab==='スタンプ帳'){
+  const profile=document.createElement('div')
+  view.querySelector('.book').after(profile)
+  profilePanel(profile,{visits:state.visits,items,nickname})
+ }
  vault?.panel($('#vault'))
  transferPanel($('#transfer'),{getNickname:nickname,restoreNickname:setNickname,canWrite:modeInfo.canWrite,refresh:async message=>{
   await sync().catch(()=>{})
@@ -130,6 +153,7 @@ function openGacha(pool,scope){
  dialog.oncancel=null
  gacha($('#sheet'),{pool,scope,label:museumLabel,badge:rankBadge,feature:m=>ranks?.[m.qid]?.feature,detail,
   isVisited:q=>visitedIds.has(q),isWanted:q=>savedIds.has(q),close:()=>dialog.close(),
+  share:(root,m)=>museumShare(root,m,prefs,false,true),
   want:async m=>{
    if(!modeInfo.canWrite)throw Error(modeInfo.reason)
    if(!savedIds.has(m.qid))await toggleWanted(m)
@@ -146,7 +170,7 @@ function addressBlock(m){
  return '<p class="address">'+esc(m.address)+(m.addressLevel==='town'&&!past?' 付近':'')+(note?'<small>'+note+'</small>':'')+'</p>'
 }
 function detail(m,back){
- $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div>'+rankPanel(ranks?.[m.qid])+'<div id="record"></div><div id="guide"></div>'
+ $('#sheet').innerHTML='<button class="close" aria-label="閉じる">×</button>'+(back?'<button class="back">‹ ガチャの結果へ</button>':'')+'<div class="identity">'+stamp(m)+'<small>'+museumLabel(m)+'</small><h2>'+esc(m.name)+'</h2>'+addressBlock(m)+'</div>'+rankPanel(ranks?.[m.qid])+'<div id="record"></div><div id="guide"></div><div id="museum-share"></div>'
  $('.close').onclick=()=>{if(discardDraft())dialog.close()}
  if(back)$('.back').onclick=()=>{if(!discardDraft())return;dialog.dataset.q='';dialog.oncancel=null;back()}
  dialog.oncancel=e=>{if(!discardDraft())e.preventDefault()}
@@ -160,6 +184,7 @@ function detail(m,back){
   if(fresh.length)$('#record').insertAdjacentHTML('beforebegin','<div class="new-badges" role="status"><p>実績を達成しました</p><div>'+fresh.map(badge).join('')+'</div></div>')
  })
  else $('#record').textContent=modeInfo.reason
+ museumShare($('#museum-share'),m,prefs,visitedIds.has(m.qid))
  dialog.dataset.q=m.qid
  const box=$('#guide')
  loadGuide().then(data=>{if(box.isConnected)box.innerHTML=guide(data?.[m.qid])})
@@ -367,7 +392,7 @@ function search(){
 }
 view.onclick=e=>{
  const q=e.target.closest('[data-q]')?.dataset.q
- if(q)detail(lookup(q))
+ if(q){const m=lookup(q);if(m)detail(m)}
 }
 async function load(){
  try{
@@ -386,7 +411,7 @@ async function load(){
   }catch{}
   $('#date').textContent='（'+items[0].asOf.replaceAll('-','.')+' 時点）'
   await sync().catch(()=>{})
-  render()
+  openSharedRoute()
   await startVault()
  }catch(e){
   console.error(e)
@@ -399,7 +424,7 @@ async function load(){
 // 保管先から届いた記録を表示へ反映する。入力や確認の途中では、画面を描き直さない。
 async function received(){
  await reload()
- const typing=view.querySelector('form:not([hidden]),input:focus,textarea:focus,select:focus,details.transfer[open]')
+ const typing=view.querySelector('form:not([hidden]),input:focus,textarea:focus,select:focus,details.transfer[open],.quiz-step,.share-card[open]')
  if(page==='探す')refreshCards()
  else if(!dialog.open&&!typing)render()
 }
@@ -415,6 +440,29 @@ async function startVault(){
   else if(page==='マイページ')vault.panel($('#vault'))
  }catch(e){console.error(e)}
 }
+function openSharedRoute(){
+ const hash=location.hash
+ if(hash.startsWith('#profile=')){
+  sharedProfile=decodeProfile(hash.slice(9));page='公開プロフィール';render();return
+ }
+ if(hash.startsWith('#type=')){
+  const key=hash.slice(6);sharedType=Object.hasOwn(types,key)?key:null
+  page='ホーム';render();$('#type-quiz')?.scrollIntoView({block:'start'});return
+ }
+ if(hash.startsWith('#museum=')){
+  const q=hash.slice(8),m=items.find(x=>x.qid===q)
+  page='探す';render();if(m)detail(m);else notice('共有された美術館が見つかりません。');return
+ }
+ render()
+}
+window.addEventListener('hashchange',event=>{
+ // file://など履歴置換が制限される環境では、go()が既に表示を更新している。
+ if(ignoreEmptyHash&&!new URL(event.newURL).hash){ignoreEmptyHash=false;return}
+ if(!items.length)return
+ if(dialog.open){if(!discardDraft())return;dialog.close()}
+ if(!location.hash){sharedType=null;page='ホーム'}
+ openSharedRoute()
+})
 load()
 let homeDay=today()
 function refreshDay(){

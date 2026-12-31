@@ -29,7 +29,7 @@ const machine=`<svg class="machine" viewBox="0 0 250 330" aria-hidden="true">
  <g class="knob"><circle cx="125" cy="224" r="25" fill="#faf8f1" stroke="#203832" stroke-width="3"/><rect x="104" y="218" width="42" height="12" rx="6" fill="#c08a3e" stroke="#203832" stroke-width="2"/></g>
  <path d="M96 302v-20a29 24 0 0 1 58 0v20z" fill="#203832"/></svg>`
 
-export function gacha(root,{pool,scope,label,badge,feature,isVisited,isWanted,want,detail,close}){
+export function gacha(root,{pool,scope,label,badge,feature,isVisited,isWanted,want,detail,close,share}){
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
  const wait=ms=>calm?Promise.resolve():new Promise(done=>setTimeout(done,ms))
  const many=Math.min(10,pool.length)
@@ -55,6 +55,7 @@ export function gacha(root,{pool,scope,label,badge,feature,isVisited,isWanted,wa
    catch(e){save.disabled=false;prize.querySelector('[role=status]').textContent=e.message||'保存できませんでした。'}
   }
   prize.querySelector('#prize-detail').onclick=()=>detail(m)
+  if(share){const panel=document.createElement('div');prize.append(panel);share(panel,m)}
  }
  function showMany(list){
   prize.innerHTML='<ol class="haul">'+list.map(m=>`<li><button data-q="${m.qid}">${stamp(m)}<span><small>${label(m)}</small><b>${esc(m.name)}</b>${trait(m)}<span class="markers">${badge(m)}</span></span></button></li>`).join('')+'</ol>'
