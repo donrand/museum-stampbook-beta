@@ -589,7 +589,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .confidence-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;height:8px;margin:10px 0}
 .confidence-track span{border-radius:3px;background:#e2e3df}
 .confidence-track .confidence-linked{background:#47806b}
-.confidence-track .confidence-estimated{background:#b98940}
 .confidence-track .confidence-unlinked{background:#a7b4b0}
 .confidence-track .confidence-empty{background:#c5c8c1}
 .rank li a,.rank .here a{font-size:12px;display:inline-flex;align-items:center;min-height:44px}

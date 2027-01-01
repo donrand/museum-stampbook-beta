@@ -1,6 +1,6 @@
 import {esc,stamp} from './ui.mjs'
-import {rate} from './rank.mjs?v=20270101-ux10'
-import {eligibleDestination} from './search.mjs?v=20270101-ux10'
+import {rate} from './rank.mjs?v=20270101-ux11'
+import {eligibleDestination} from './search.mjs?v=20270101-ux11'
 import {journey,today} from './visits.mjs'
 
 // 1. 美術館タイプ診断。好みの傾向を表す遊びであり、性格診断ではない。
@@ -83,7 +83,7 @@ export function quiz(root,{items,prefs,ranks,initial,onResult}){
   if(!Object.hasOwn(types,key)){start();return}
   if(persist){saveType(key);onResult?.()}
   const type=types[key],recs=recommendations(items,ranks,key)
-  root.innerHTML='<div class="quiz-result"><small>'+(shared?'共有された美術館タイプ':'あなたの美術館タイプ')+'</small><h2>'+esc(type.name)+'</h2><p>'+esc(type.description)+'</p><p class="source">好みの傾向を楽しむための診断です。おすすめは美術館データ（推定を含む）の強みを参考にしています。</p></div><div class="growth-share"></div><h3>おすすめの美術館</h3>'+ (recs.length?museumRows(recs,prefs,ranks):'<p>おすすめの館情報は現在取得できません。</p>')+'<button id="quiz-again">'+(shared?'自分のタイプを診断する':'もう一度診断する')+'</button>'
+  root.innerHTML='<div class="quiz-result"><small>'+(shared?'共有された美術館タイプ':'あなたの美術館タイプ')+'</small><h2>'+esc(type.name)+'</h2><p>'+esc(type.description)+'</p><p class="source">好みの傾向を楽しむための診断です。おすすめは美術館データの強みを参考にしています。</p></div><div class="growth-share"></div><h3>おすすめの美術館</h3>'+ (recs.length?museumRows(recs,prefs,ranks):'<p>おすすめの館情報は現在取得できません。</p>')+'<button id="quiz-again">'+(shared?'自分のタイプを診断する':'もう一度診断する')+'</button>'
   shareCard(root.querySelector('.growth-share'),{label:'美術館タイプ診断',title:type.name,subtitle:type.description,url:shareURL('type',key)})
   root.querySelector('#quiz-again').onclick=()=>{answers=[];question()}
  }

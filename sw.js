@@ -1,10 +1,10 @@
 // The external guide has expiry and revocation rules. Never cache it here.
-const files=['discover.mjs','map.mjs','feature.mjs?v=20270101-ux10','news.mjs?v=20270101-ux10','member.mjs?v=20270101-ux10','app.mjs?v=20270101-ux10','style.css?v=20270101-ux10','growth.mjs?v=20270101-ux10','gacha.mjs?v=20270101-ux10','rank.mjs?v=20270101-ux10','search.mjs?v=20270101-ux10','keepsake.mjs?v=20270101-ux10','growth.mjs','vault.mjs?v=20270101-ux10','config.mjs','passport.mjs','sync.mjs','vault.mjs','shelf.mjs','awards.mjs','keepsake.mjs','member.mjs','transfer.mjs','gacha.mjs','feature.mjs','data/works.json','rank.mjs','data/ranks.json','news.mjs','index.html','about.html','sources.html','ranking-guide.html','privacy.html','style.css','app.mjs','backup.mjs','book.mjs','capabilities.mjs',
+const files=['discover.mjs','map.mjs','feature.mjs?v=20270101-ux11','news.mjs?v=20270101-ux11','member.mjs?v=20270101-ux11','app.mjs?v=20270101-ux11','style.css?v=20270101-ux11','growth.mjs?v=20270101-ux11','gacha.mjs?v=20270101-ux11','rank.mjs?v=20270101-ux11','search.mjs?v=20270101-ux11','keepsake.mjs?v=20270101-ux11','growth.mjs','vault.mjs?v=20270101-ux11','config.mjs','passport.mjs','sync.mjs','vault.mjs','shelf.mjs','awards.mjs','keepsake.mjs','member.mjs','transfer.mjs','gacha.mjs','feature.mjs','data/works.json','rank.mjs','data/ranks.json','news.mjs','index.html','about.html','sources.html','ranking-guide.html','privacy.html','style.css','app.mjs','backup.mjs','book.mjs','capabilities.mjs',
  'guide.mjs','search.mjs','store.mjs','ui.mjs','visits.mjs',
  'data/prefs.json','data/places.json','data/japan.json','data/museums.json','manifest.webmanifest','icon192.png','icon512.png']
 const scope=self.registration.scope
 const prefix='stampbook:'+scope+':'
-const version=prefix+'13.31-ux10'
+const version=prefix+'13.32-ux11'
 const allowed=new Set(files.map(path=>new URL(path,scope).href))
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])))
@@ -23,7 +23,7 @@ self.addEventListener('fetch',event=>{
  const key=req.url===scope?scope+'index.html':req.url
  if(!allowed.has(key))return
  event.respondWith((async()=>{
-  if(new URL(key).searchParams.get('v')==='20270101-ux10'){
+  if(new URL(key).searchParams.get('v')==='20270101-ux11'){
    const cached=await (await caches.open(version)).match(key)
    if(cached)return cached
   }

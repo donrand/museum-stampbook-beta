@@ -60,7 +60,7 @@ export function discardDraft(){
  return !Array.from(fields).some(f=>f.value!==f.defaultValue||f.checked!==f.defaultChecked)||confirm('入力中の内容を破棄しますか？')
 }
 
-import {monthDays} from './search.mjs?v=20270101-ux10'
+import {monthDays} from './search.mjs?v=20270101-ux11'
 export function calendar(root,visits,lookup,card){
  let month=today().slice(0,7)
  function show(){

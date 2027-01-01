@@ -1,4 +1,4 @@
-import {spotlight} from './feature.mjs?v=20270101-ux10'
+import {spotlight} from './feature.mjs?v=20270101-ux11'
 import {esc} from './ui.mjs'
 import {today,validDay} from './visits.mjs'
 

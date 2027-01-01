@@ -66,18 +66,16 @@ function safeSource(value){
  if(typeof value!=='string')return ''
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
 }
-// "No estimate flag" must not be confused with independently verified information.
 export function rankConfidence(entry){
  const rows=axes.map(({key,label})=>{
   const axis=entry?.[key]
   if(!axis)return {key,label,status:'missing'}
-  if(axis.estimated)return {key,label,status:'estimated'}
   if(!axis.items.length)return {key,label,status:'empty'}
   return {key,label,status:axis.items.every(x=>safeSource(x.url))?'linked':'unlinked'}
  })
  const count=status=>rows.filter(x=>x.status===status).length
  const dates=axes.flatMap(({key})=>[entry?.[key]?.checked,...(entry?.[key]?.items||[]).map(x=>x.checked)]).filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()
- return {rows,estimated:count('estimated'),missing:count('missing'),linked:count('linked'),unlinked:count('unlinked'),empty:count('empty'),latest:dates.at(-1)||''}
+ return {rows,missing:count('missing'),linked:count('linked'),unlinked:count('unlinked'),empty:count('empty'),latest:dates.at(-1)||''}
 }
 const sourceLink=(url,label='根拠資料')=>safeSource(url)?'<a href="'+esc(safeSource(url))+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''
 export function filterRank(items,ranks,grade,strength){
@@ -99,7 +97,7 @@ export function sortByRank(items,ranks,descending=false){
 }
 const treasures=rule=>entry=>{
  const rows=entry.treasure.items.filter(x=>x.rule===rule)
- return {value:rows.reduce((n,x)=>n+(x.count||1),0),estimated:rows.some(x=>!x.url)}
+ return {value:rows.reduce((n,x)=>n+(x.count||1),0)}
 }
 // 「探す」の並べ替えに使う数。所蔵点数は資料を含むおよその数、有名な作家は8点以上の人だけを数える。
 export const measures=[
@@ -111,11 +109,11 @@ export const measures=[
 // 調査中の館は数えない。
 export function measure(entry,key){
  const m=measures.find(m=>m.key===key)
- return m&&entry&&rate(entry).done?{estimated:false,...m.read(entry)}:{value:0,estimated:false}
+ return m&&entry&&rate(entry).done?m.read(entry):{value:0}
 }
 export function measureText(entry,key){
- const {value,estimated}=measure(entry,key),m=measures.find(m=>m.key===key)
- return value?m.head+value.toLocaleString('ja-JP')+m.unit+(estimated?'（推定）':''):''
+ const {value}=measure(entry,key),m=measures.find(m=>m.key===key)
+ return value?m.head+value.toLocaleString('ja-JP')+m.unit:''
 }
 // 多い順。数のない館は、元の順番のまま末尾に置く。
 export function sortByMeasure(items,ranks,key){
@@ -131,7 +129,7 @@ export function rankPanel(entry){
  const max=Math.max(1,...r.scores.map(s=>s.points))
  const rows=r.scores.map(s=>{
   const items=entry[s.key]?.items||[]
-  const head='<span>'+s.label+(entry[s.key]?.estimated?'（推定）':'')+'</span>'+(r.done?'<span>'+s.points.toFixed(1)+' 点</span>':'')
+  const head='<span>'+s.label+'</span>'+(r.done?'<span>'+s.points.toFixed(1)+' 点</span>':'')
   const bar=r.done?'<span class="axis-bar" aria-hidden="true"><span style="width:'+Math.round(s.points/max*100)+'%"></span></span>':''
   if(!items.length)return r.done?'<p class="axis">'+head+bar+'</p>':''
   return '<details><summary class="axis">'+head+bar+'</summary><ul>'+items.map(x=>
@@ -139,6 +137,6 @@ export function rankPanel(entry){
  }).join('')
  const grade=r.grade==='Z'?'評価準備中':/^(SS|[SABC])$/.test(r.grade)?'ランク <b>'+r.grade+'</b>':r.grade
  return '<section class="rank" aria-label="ランク"><p class="grade"><span>'+grade+'</span>'+(r.done?'<span class="points">'+r.total.toFixed(1)+' 点</span>':'<span>調査中</span>')+'</p>'+
-  '<div class="rank-confidence"><b>'+ (confidence.missing?'評価途中':confidence.estimated?'推定を含む評価':'登録上は推定なし')+'</b><div class="confidence-track" role="img" aria-label="'+esc(confidence.rows.map(x=>x.label+'：'+({estimated:'推定',missing:'未調査',linked:'出典リンクあり',unlinked:'出典リンク未掲載',empty:'加点根拠なし'})[x.status]).join('、'))+'">'+confidence.rows.map(x=>'<span class="confidence-'+x.status+'"></span>').join('')+'</div><p>出典リンクあり '+confidence.linked+' / 6項目 ・ 推定 '+confidence.estimated+'項目 ・ 未調査 '+confidence.missing+'項目</p>'+ (confidence.unlinked||confidence.empty?'<small>出典リンク未掲載 '+confidence.unlinked+'項目・加点根拠の登録なし '+confidence.empty+'項目</small>':'')+(confidence.latest?'<small>最新の記録日：'+esc(confidence.latest)+'</small>':'')+'<small>資料の登録状況を示します。評価の正確性を保証するものではありません。</small></div>'+
+  '<div class="rank-confidence">'+ (confidence.missing?'<b>評価途中</b>':'')+'<div class="confidence-track" role="img" aria-label="'+esc(confidence.rows.map(x=>x.label+'：'+({missing:'未調査',linked:'出典リンクあり',unlinked:'出典リンク未掲載',empty:'加点根拠なし'})[x.status]).join('、'))+'">'+confidence.rows.map(x=>'<span class="confidence-'+x.status+'"></span>').join('')+'</div><p>出典リンクあり '+confidence.linked+' / 6項目 ・ 未調査 '+confidence.missing+'項目</p>'+ (confidence.unlinked||confidence.empty?'<small>出典リンク未掲載 '+confidence.unlinked+'項目・加点根拠の登録なし '+confidence.empty+'項目</small>':'')+(confidence.latest?'<small>最新の記録日：'+esc(confidence.latest)+'</small>':'')+'<small>資料の登録状況を示します。評価の正確性を保証するものではありません。</small></div>'+
   (r.strengths.length?'<p>いちばんの強み　'+r.strengths.join('・')+'</p>':'')+(entry.comment?'<p class="comment">'+esc(entry.comment)+'</p>':'')+herePart(entry.here)+(r.done?'<p class="axis-caption">評価項目別の獲得点（館内比較）</p>':'')+rows+'</section>'
 }

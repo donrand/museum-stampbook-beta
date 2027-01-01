@@ -1,20 +1,20 @@
-import {home} from './news.mjs?v=20270101-ux10'
+import {home} from './news.mjs?v=20270101-ux11'
 import {storageMode} from './capabilities.mjs'
 import {guide,loadGuide} from './guide.mjs'
-import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux10'
+import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux11'
 import {transferPanel} from './transfer.mjs'
-import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux10'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux10'
+import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux11'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux11'
 import {added} from './awards.mjs'
 import {history,wishlist} from './shelf.mjs'
 import {esc,$,notice,stamp,keepMemo} from './ui.mjs'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux10'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux10'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux11'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux11'
 import {today,journey} from './visits.mjs'
 import {drawMap} from './map.mjs'
 import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary} from './discover.mjs'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux10'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux11'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 let museumIndex=new Map()
@@ -183,8 +183,7 @@ function museumLabel(m){
 }
 function rankBadge(m){
  const entry=ranks?.[m.qid],g=ranks&&rate(entry).grade
- const estimate=entry&&axes.some(a=>entry[a.key]?.estimated)
- return g==='Z'?'<span class="rank-marker pending">評価準備中</span>':/^(SS|[SABC])$/.test(g||'')?'<span class="rank-marker">ランク '+g+(estimate?'（推定含む）':'')+'</span>':''
+ return g==='Z'?'<span class="rank-marker pending">評価準備中</span>':/^(SS|[SABC])$/.test(g||'')?'<span class="rank-marker">ランク '+g+'</span>':''
 }
 function markers(qid){
  if(page!=='探す'&&!recordMode)return ''
@@ -523,7 +522,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux10')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux11')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made

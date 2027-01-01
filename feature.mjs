@@ -1,7 +1,7 @@
 import {today} from './visits.mjs'
-import {eligibleDestination} from './search.mjs?v=20270101-ux10'
+import {eligibleDestination} from './search.mjs?v=20270101-ux11'
 import {esc} from './ui.mjs'
-import {rate,axes} from './rank.mjs?v=20270101-ux10'
+import {rate} from './rank.mjs?v=20270101-ux11'
 
 export function dailyMuseum(items,collection,day=today()){
  const pool=items.filter(m=>eligibleDestination(m)&&collection[m.qid]?.works?.length===3)
@@ -22,7 +22,7 @@ export function museumIntro(entry,collection){
  const artists=(entry?.masterpiece?.items||[]).filter(x=>x.rule==='artist'&&x.count>0&&x.subject)
   .sort((a,b)=>(b.points||0)-(a.points||0)||(b.count||0)-(a.count||0))
  const names=[...new Set(artists.map(x=>x.subject))].slice(0,4)
- return {heading:entry?.feature||'',summary:entry?.comment||'',tip:collection?.visitTip||'',grade,estimated:axes.some(a=>entry?.[a.key]?.estimated),artists:names}
+ return {heading:entry?.feature||'',summary:entry?.comment||'',tip:collection?.visitTip||'',grade,artists:names}
 }
 export async function spotlight(box,items,prefs,state,save,ranks,collection){
  try{
@@ -39,7 +39,7 @@ export async function spotlight(box,items,prefs,state,save,ranks,collection){
   const wanted=state.wanted.some(row=>row.qid===m.qid)
   box.innerHTML=`<div class="exhibit"><div class="painting"><img alt=""></div>
   <div class="exhibit-copy"><small>${today().replaceAll('-','.')}　／　${esc(prefs[m.pref])}${m.city?'　'+esc(m.city):''}</small>
-  <h2>${esc(m.name)}</h2>${intro.grade?'<span class="daily-grade">ランク '+esc(intro.grade)+(intro.estimated?'（推定含む）':'')+'</span>':''}
+  <h2>${esc(m.name)}</h2>${intro.grade?'<span class="daily-grade">ランク '+esc(intro.grade)+'</span>':''}
   ${intro.heading?'<p class="daily-lead">'+esc(intro.heading)+'</p>':''}
   ${intro.summary?'<p class="daily-summary">'+esc(intro.summary)+'</p>':''}
   <div class="actions"><button data-q="${m.qid}">美術館の詳細</button>
