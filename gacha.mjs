@@ -1,6 +1,6 @@
-import {esc,stamp} from './ui.mjs'
-import {eligibleDestination} from './search.mjs?v=20270101-ux11'
-import {rate} from './rank.mjs?v=20270101-ux11'
+import {esc,stamp} from './ui.mjs?v=20270101-ux13'
+import {eligibleDestination} from './search.mjs?v=20270101-ux13'
+import {rate} from './rank.mjs?v=20270101-ux13'
 
 // 未評価・調査中の館は抽選対象外。ランク情報が読み込めない場合も抽選しない。
 export function gachaPool(items,ranks){

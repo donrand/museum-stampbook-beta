@@ -1,12 +1,11 @@
 import {esc} from './ui.mjs'
-import {progress} from './search.mjs?v=20270101-ux11'
+import {progress} from './search.mjs?v=20270101-ux13'
 import {summarize,today} from './visits.mjs'
 import {awards,yearly,years} from './awards.mjs'
 const none='#f3efe2',levels=['#eab9a3','#d67f63','#b33b26'],edge='#a9b3a4'
 const shade=n=>!n?none:levels[n<2?0:n<4?1:2]
 // 本州を大きく見せるため、離れた沖縄は左上の枠に描く。
 const main={x:46,y:0,w:172,h:158},inset={x:52,y:6,w:34,h:38,from:{x:41.5,y:188,w:12.75,h:14.25}}
-const box=b=>[b.x,b.y,b.w,b.h].join(' ')
 export function badge(a){
  const done=Boolean(a.day)
  return `<figure class="badge${done?'':' next'}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="41" stroke-width="1"/>

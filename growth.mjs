@@ -1,6 +1,6 @@
-import {esc,stamp} from './ui.mjs'
-import {rate} from './rank.mjs?v=20270101-ux11'
-import {eligibleDestination} from './search.mjs?v=20270101-ux11'
+import {esc,stamp} from './ui.mjs?v=20270101-ux13'
+import {rate} from './rank.mjs?v=20270101-ux13'
+import {eligibleDestination} from './search.mjs?v=20270101-ux13'
 import {journey,today} from './visits.mjs'
 
 // 1. 美術館タイプ診断。好みの傾向を表す遊びであり、性格診断ではない。

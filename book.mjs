@@ -1,12 +1,12 @@
 import {writeThenRefresh} from './capabilities.mjs'
-import {esc,$,keepMemo} from './ui.mjs'
+import {esc,$,keepMemo} from './ui.mjs?v=20270101-ux13'
 import {summarize,today} from './visits.mjs'
 import {toggleWanted,saveVisit,deleteVisit} from './store.mjs'
 const latest=(a,b)=>b.day.localeCompare(a.day)
 export function book(state,lookup,card){
  const all=summarize([...state.visits].sort(latest))
- return '<h2>スタンプ帳</h2><p><span class="total">'+all.size+' 館</span></p><div class="grid">'+[...all].map(([id,a])=>
-  '<div>'+card(lookup(id))+'<small>最終訪問 '+a.lastDay+' ・ '+a.count+' 回</small></div>'
+ return '<h2>スタンプ帳</h2><p><span class="total">'+all.size+' 館</span></p><div class="grid stamp-album">'+[...all].map(([id,a])=>
+  '<div class="stamp-album-entry">'+card(lookup(id))+'<p class="stamp-caption"><time datetime="'+esc(a.lastDay)+'">'+esc(a.lastDay.replaceAll('-', '.'))+'</time><span>'+a.count+' 回訪問</span></p></div>'
  ).join('')+'</div>'+(all.size?'':'<p>「探す」から美術館を選んでみましょう。</p>')
 }
 export function record(m,state,refresh,{quick=false}={}){
@@ -60,7 +60,7 @@ export function discardDraft(){
  return !Array.from(fields).some(f=>f.value!==f.defaultValue||f.checked!==f.defaultChecked)||confirm('入力中の内容を破棄しますか？')
 }
 
-import {monthDays} from './search.mjs?v=20270101-ux11'
+import {monthDays} from './search.mjs?v=20270101-ux13'
 export function calendar(root,visits,lookup,card){
  let month=today().slice(0,7)
  function show(){

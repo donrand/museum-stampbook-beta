@@ -1,5 +1,5 @@
 import {esc,notice} from './ui.mjs'
-import {filterVisits,groupByPref} from './search.mjs?v=20270101-ux11'
+import {filterVisits,groupByPref} from './search.mjs?v=20270101-ux13'
 import {summarize} from './visits.mjs'
 import {setFavorite,saveMemo} from './store.mjs'
 let query='',favorites=false
