@@ -1,5 +1,5 @@
 import {writeThenRefresh} from './capabilities.mjs'
-import {esc,$,keepMemo} from './ui.mjs?v=20270101-ux13'
+import {esc,$,keepMemo} from './ui.mjs?v=20270101-ux14'
 import {summarize,today} from './visits.mjs'
 import {toggleWanted,saveVisit,deleteVisit} from './store.mjs'
 const latest=(a,b)=>b.day.localeCompare(a.day)
@@ -60,7 +60,7 @@ export function discardDraft(){
  return !Array.from(fields).some(f=>f.value!==f.defaultValue||f.checked!==f.defaultChecked)||confirm('入力中の内容を破棄しますか？')
 }
 
-import {monthDays} from './search.mjs?v=20270101-ux13'
+import {monthDays} from './search.mjs?v=20270101-ux14'
 export function calendar(root,visits,lookup,card){
  let month=today().slice(0,7)
  function show(){

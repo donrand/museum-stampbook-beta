@@ -612,3 +612,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  .stamp-caption{font-size:10px;margin:0 8px;flex-wrap:wrap}
  .identity .stamp{width:100px}
 }
+
+/* 展覧会公式案内の索引 */
+.exhibition-catalog{max-width:960px;margin:28px auto 40px}
+.exhibition-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:24px}
+.exhibition-heading h1{font-size:clamp(26px,4vw,39px)}.exhibition-heading p{margin:6px 0;color:#626e65}
+.exhibition-heading button{flex:none;font-size:14px}.exhibition-controls{display:grid;gap:14px}
+.exhibition-kinds{display:flex;flex-wrap:wrap;gap:8px}.exhibition-kinds button{font-size:14px;padding:8px 12px}
+.exhibition-kinds button[aria-pressed=true],.exhibition-fields [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.exhibition-kinds span{margin-left:4px;font-variant-numeric:tabular-nums;font-size:12px;opacity:.85}
+.exhibition-fields{display:flex;flex-wrap:wrap;gap:8px}.exhibition-fields input{flex:1;min-width:180px}
+.exhibition-disclaimer{background:#f0ede3;border:1px solid #ded9cb;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;color:#515c52}
+.exhibition-count{font-weight:700;margin:18px 0}.exhibition-results{display:grid;gap:12px}
+.exhibition-entry{min-width:0;padding:18px;background:#fffdf8;border:1px solid var(--line);border-radius:12px}
+.exhibition-entry-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exhibition-entry-title h2{font-size:20px;margin:4px 0}.exhibition-entry-title small{letter-spacing:0}
+.exhibition-entry-title button{font-size:13px;padding:8px 10px;flex:none}
+.exhibition-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
+.exhibition-links a{display:flex;flex-direction:column;justify-content:center;min-height:52px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.exhibition-links a:hover{border-color:var(--red)}.exhibition-links b{font-size:14px}.exhibition-links small{font-size:11px;letter-spacing:0}
+#open-exhibitions{font-size:14px;margin-top:8px;background:#fffdf8}
+@media(max-width:660px){.exhibition-catalog{margin-top:18px}.exhibition-heading{flex-wrap:wrap;gap:8px;margin-bottom:16px}.exhibition-heading p{font-size:14px}.exhibition-kinds{gap:6px}.exhibition-kinds button{font-size:12px;padding:8px}.exhibition-fields{display:grid;grid-template-columns:1fr 1fr}.exhibition-fields input{grid-column:1/-1;min-width:0;width:100%}.exhibition-entry{padding:12px}.exhibition-entry-title h2{font-size:17px}.exhibition-links{grid-template-columns:1fr}.exhibition-entry-title button{padding:8px;font-size:12px}}
+.discovery-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.artist-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.artist-entry{border:1px solid var(--line);border-radius:12px;background:#fffdf8;padding:12px 16px}
+.artist-entry summary{cursor:pointer;min-height:34px;line-height:34px}
+.artist-entry summary span{float:right;font-size:12px;color:#54635b}
+.artist-museums{display:grid;gap:10px;margin-top:10px}
+.artist-museums article{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:4px}
+.artist-museums button{text-align:left;white-space:normal}
+.artist-museums ul{margin:0;padding-left:20px}
+.route-panel{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;margin:16px 0}
+.route-panel h3,.route-panel p{margin:0}.route-panel label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.route-panel [data-route-links]{display:grid;gap:8px}.route-panel a{display:grid;padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;color:var(--ink);text-decoration:none}
+@media(max-width:660px){.discovery-shortcuts button{font-size:13px}.route-panel{padding:12px}}

@@ -1,24 +1,24 @@
-import {home} from './news.mjs?v=20270101-ux13'
+import {home} from './news.mjs?v=20270101-ux14'
 import {storageMode} from './capabilities.mjs'
-import {guide,loadGuide} from './guide.mjs'
-import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux13'
+import {guide,loadGuide,exhibitionCatalog} from './guide.mjs?v=20270101-ux14'
+import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux14'
 import {transferPanel} from './transfer.mjs'
-import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux13'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux13'
+import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux14'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux14'
 import {added} from './awards.mjs'
-import {history,wishlist} from './shelf.mjs'
-import {esc,$,notice,stamp,keepMemo} from './ui.mjs?v=20270101-ux13'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux13'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux13'
+import {history as visitHistory,wishlist} from './shelf.mjs'
+import {esc,$,notice,stamp,keepMemo} from './ui.mjs?v=20270101-ux14'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux14'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux14'
 import {today,journey} from './visits.mjs'
 import {drawMap} from './map.mjs'
-import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary} from './discover.mjs'
+import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary,artistCatalog} from './discover.mjs?v=20270101-ux14'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux13'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux14'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 let museumIndex=new Map()
-import {record,book,calendar,discardDraft} from './book.mjs?v=20270101-ux13'
+import {record,book,calendar,discardDraft} from './book.mjs?v=20270101-ux14'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳',settingsOpen=false,recordMode=false,searchView='list',detailRoute=null
 let ranks=null,grade='',strength='',works={},artistQuery='',eventOnly=false,guideData={}
@@ -29,7 +29,7 @@ function go(next){
  if(next==='マイページ'&&page==='スタンプ帳')tab='履歴'
  if(location.hash.startsWith('#s=')||location.hash.startsWith('#profile=')||location.hash.startsWith('#museum=')||location.hash.startsWith('#type=')){
   const url=new URL(location.href);url.hash=''
-  try{history.replaceState(null,'',url.href)}catch{ignoreEmptyHash=true;location.hash=''}
+  try{window.history.replaceState(null,'',url.href)}catch{ignoreEmptyHash=true;location.hash=''}
  }
  sharedType=null
  page=next
@@ -72,7 +72,7 @@ async function reload(){
 function render(){
  const labels=['ホーム','探す','記録','スタンプ帳','マイページ']
  const icons=['<path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/>','<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>','<path d="M12 4v16M4 12h16"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 9h4m-4 4h4"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>']
- $('nav').innerHTML=labels.map((s,i)=>'<button data-page="'+s+'" class="'+(page===s?'on':'')+'"'+(page===s?' aria-current="page"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg><span>'+s+'</span></button>').join('')
+ $('nav').innerHTML=labels.map((s,i)=>'<button data-page="'+s+'" class="'+((page===s||['展覧会','作家'].includes(page)&&s==='探す')?'on':'')+'"'+((page===s||['展覧会','作家'].includes(page)&&s==='探す')?' aria-current="page"':'')+'><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg><span>'+s+'</span></button>').join('')
  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>b.dataset.page==='記録'?startVisit():go(b.dataset.page)
  if((page==='探す'||recordMode)&&!items.length){view.innerHTML='館データを読み込めません。<button id="retry">再読込</button>';$('#retry').onclick=load}
  else if(page==='ホーム'){
@@ -97,18 +97,20 @@ function render(){
   }
   const nearby=document.createElement('section')
   nearby.className='home-discover'
-  nearby.innerHTML='<h2>次の美術館を見つける</h2><div class="actions"><button id="home-nearby">近くの美術館</button><button id="home-events">展覧会の公式案内</button><button id="home-gacha">美術館ガチャ</button></div>'
+  nearby.innerHTML='<h2>次の美術館を見つける</h2><div class="actions"><button id="home-nearby">近くの美術館</button><button id="home-events">展覧会を探す</button><button id="home-gacha">美術館ガチャ</button></div>'
   mast.before(nearby)
   const picks=recommendedMuseums(listed,ranks,state)
   if(picks.length)mast.insertAdjacentHTML('beforebegin','<section class="home-recommend"><h2>あなたへのおすすめ</h2><div class="grid">'+picks.map(card).join('')+'</div></section>')
   $('#home-nearby').onclick=()=>{resetConditions();go('探す');requestLocation()}
-  $('#home-events').onclick=()=>{resetConditions();go('探す');$('#advanced-filters').open=true;$('#event-only').click()}
+  $('#home-events').onclick=()=>go('展覧会')
   $('#home-gacha').onclick=()=>openGacha(gachaPool(listed,ranks),'全国の美術館から')
   if(returning){mast.before(section.querySelector('#weekend'));section.classList.add('diagnosis-only')}
   quiz(section.querySelector('#type-quiz'),{items:listed,prefs,ranks,initial:sharedType})
   weekend(view.querySelector('#weekend'),{items:listed,prefs,ranks,state})
  }
  else if(page==='公開プロフィール')publicProfile(view,sharedProfile,()=>go('ホーム'))
+ else if(page==='展覧会'){view.innerHTML='<section id="exhibition-catalog" class="exhibition-catalog"></section>';exhibitionCatalog($('#exhibition-catalog'),{items:listed,prefs,wanted:()=>state.wanted.map(x=>x.qid),canRead:readable,back:()=>go('探す')})}
+ else if(page==='作家'){view.innerHTML='<section class="exhibition-catalog" id="artist-catalog"></section>';artistCatalog($('#artist-catalog'),{items:listed,ranks,works,prefs,back:()=>go('探す')})}
  else if(page==='探す'||recordMode)search()
  else if(!readable){
   view.innerHTML='<p>この端末の記録を読み取れません。ブラウザの保存設定を確認してください。</p><button id="retry">再読込</button>'
@@ -150,7 +152,7 @@ function mypage(){
  if(tab==='履歴'){
   view.querySelector('.book').innerHTML='<h2>訪問履歴</h2><section id="calendar" aria-label="訪問カレンダー"></section><section id="history"></section>'
   calendar($('#calendar'),state.visits,lookup,card)
-  history($('#history'),shelf)
+  visitHistory($('#history'),shelf)
  }
  if(tab==='実績')achievements(view.querySelector('.book'),{visits:state.visits,items,ranks})
  memberHeader(view,{state,items,tab,select:t=>{tab=t;page=t==='スタンプ帳'?'スタンプ帳':'マイページ';render()},renamed:()=>{redrawYear();vault?.touch()}})
@@ -239,7 +241,7 @@ function addressBlock(m){
 function detail(m,back,quick=false){
  if(!dialog.open&&!back&&!quick&&!location.hash){
   detailRoute={previous:location.href}
-  try{history.pushState({museumDetail:true},'', '#detail='+encodeURIComponent(m.qid))}catch{detailRoute=null}
+  try{window.history.pushState({museumDetail:true},'', '#detail='+encodeURIComponent(m.qid))}catch{detailRoute=null}
  }
  dialog.classList.toggle('museum-detail',!back&&!quick)
  dialog.classList.toggle('quick-detail',quick)
@@ -377,7 +379,7 @@ function resetSearch(){
 function search(){
  if(!readable)savedOnly=false
  view.innerHTML=`<div class="search-heading">
-  <h1>${recordMode?'訪問を記録':'美術館を探す'}</h1>${recordMode?'<p>訪れた美術館を選んで、訪問日を保存しましょう。</p>':''}
+  <h1>${recordMode?'訪問を記録':'美術館を探す'}</h1>${recordMode?'<p>訪れた美術館を選んで、訪問日を保存しましょう。</p>':'<div class="discovery-shortcuts"><button id="open-exhibitions">展覧会を探す ›</button><button id="open-artists">作家図鑑 ›</button></div>'}
  </div>
  <div class="fields">
   <input aria-label="館名・市区町村" type="search" placeholder="館名・市区町村で検索">
@@ -418,6 +420,8 @@ function search(){
   <span id="location-status" role="status"></span>
   <span id="missing-coordinates" role="status"></span>
  </div>`)
+ const openExhibitions=$('#open-exhibitions');if(openExhibitions)openExhibitions.onclick=()=>go('展覧会')
+ const openArtists=$('#open-artists');if(openArtists)openArtists.onclick=()=>go('作家')
  const mapButton=$('#switch-map')
  if(mapButton)mapButton.onclick=()=>{searchView=searchView==='map'?'list':'map';mapButton.textContent=searchView==='map'?'リスト表示':'地図表示';mapButton.setAttribute('aria-pressed',String(searchView==='map'));results()}
  $('#artist-query').value=artistQuery
@@ -522,7 +526,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux13')
+  const {createVault}=await import('./vault.mjs?v=20270101-ux14')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made
@@ -561,12 +565,12 @@ function openSharedRoute(){
  render()
 }
 function closeDetailRoute(){
- if(detailRoute){const previous=detailRoute.previous;detailRoute=null;if(location.hash.startsWith('#detail='))try{history.replaceState(null,'',previous)}catch{}}
+ if(detailRoute){const previous=detailRoute.previous;detailRoute=null;if(location.hash.startsWith('#detail='))try{window.history.replaceState(null,'',previous)}catch{}}
 }
 dialog.addEventListener('close',()=>{if(!dialog.open){dialog.classList.remove('museum-detail','quick-detail');closeDetailRoute()}})
 window.addEventListener('popstate',()=>{
  if(detailRoute&&!location.hash.startsWith('#detail=')&&dialog.open){
-  if(!discardDraft()){try{history.pushState({museumDetail:true},'','#detail='+dialog.dataset.q)}catch{};return}
+  if(!discardDraft()){try{window.history.pushState({museumDetail:true},'','#detail='+dialog.dataset.q)}catch{};return}
   detailRoute=null;skipDetailHash=true;dialog.close()
  }
 })

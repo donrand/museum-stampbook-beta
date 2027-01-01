@@ -1,5 +1,5 @@
 import {esc} from './ui.mjs'
-import {progress} from './search.mjs?v=20270101-ux13'
+import {progress} from './search.mjs?v=20270101-ux14'
 import {summarize,today} from './visits.mjs'
 import {awards,yearly,years} from './awards.mjs'
 const none='#f3efe2',levels=['#eab9a3','#d67f63','#b33b26'],edge='#a9b3a4'

@@ -1,5 +1,5 @@
 import {summarize,journey} from './visits.mjs'
-import {axes,rate} from './rank.mjs?v=20270101-ux13'
+import {axes,rate} from './rank.mjs?v=20270101-ux14'
 const units={museum:'館',pref:'都道府県',region:'地方',local:'館',visit:'回',repeat:'回',season:'季節',month:'か月',top:'館',strength:'つ',here:'館',note:'件',show:'件',fav:'件'}
 const rule=(group,kind,goal,mark,sub,name)=>({id:kind+goal,group,kind,goal,mark,sub,name})
 const rules=[
