@@ -1,14 +1,15 @@
 import {createPassport,SignedOut} from './passport.mjs'
 import {createSync,textOf,recordOf} from './sync.mjs'
-import {snapshot,snapshotWithGeneration,applyChanges} from './store.mjs'
+import {snapshot,snapshotWithGeneration,applyChanges,forgetDeletions} from './store.mjs'
 import {nickname,setNickname,storedNickname} from './member.mjs'
 import {esc} from './ui.mjs'
 
 const local={
+ forgetDeletions,
  async read(){
-  const {visits,wanted,generation}=await snapshotWithGeneration(),name=storedNickname()
+  const {visits,wanted,generation,deletions}=await snapshotWithGeneration(),name=storedNickname()
   const rows=new Map([...visits.map(v=>['v:'+v.id,textOf('v',v)]),...wanted.map(m=>['w:'+m.qid,textOf('w',m)]),...(name?[['n:n',textOf('n',{name})]]:[])])
-  return {rows,generation,nicknameCleared:name===''}
+  return {rows,generation,deletions:new Set(deletions),nicknameCleared:name===''}
  },
  async apply(changes,assertCurrent){
   await applyChanges(changes.filter(c=>c.key[0]!=='n').map(({key,expect,text,deletedVisit})=>({kind:key[0],id:key.slice(2),value:recordOf(key,text),
@@ -50,6 +51,22 @@ export const stateText=({pending,held,stop,busy})=>{
  return busy||pending?'保管しています…':over||'すべて保管済み'
 }
 export function createVault(config,{changed}){
+ if(config.origin&&location.origin!==config.origin){
+  try{
+   localStorage.removeItem('museum-stampbook:session')
+   localStorage.removeItem('museum-stampbook:login')
+  }catch{}
+  return {
+   async start(){
+    if(/[#&](id_token|error)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
+    return false
+   },
+   touch:()=>{},
+   panel(element){
+    element.innerHTML='<p>このURLでは記録を端末に保存できます。Google連携は<a href="'+esc(config.origin)+'/">新しい公開サイト</a>でご利用ください。端末内の記録は移行コードで引き継げます。</p>'
+   }
+  }
+ }
  const passport=createPassport(config),sync=createSync({local,store,api:passport.forUser,lock})
  let root=null,info={owner:null,pending:0,held:0},stop='',busy=false,leaving=false,message='',screen='',timer=0,failures=0,last=0
  const uid=()=>passport.user()?.id
@@ -156,7 +173,7 @@ export function createVault(config,{changed}){
   if(b.id!=='login'||message)await draw()
  }
  addEventListener('storage',e=>{
-  if(e.key==='museum-stampbook:session'||e.key===null){screen='';draw()}
+  if(e.key===(config.origin?'museum-stampbook:cookie-account':'museum-stampbook:session')||e.key===null){screen='';draw()}
  })
  addEventListener('online',()=>{if(stop==='network')later(0)})
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000&&(!stop||stop==='network'))later(0)})

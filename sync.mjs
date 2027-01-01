@@ -23,7 +23,7 @@ export function fits(key,text){
  if(!/^Q[1-9]\d{0,11}$/.test(r.qid)||long(r.name,200))return false
  return key[0]==='w'?!long(r.memo,200):/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(r.id)&&validDay(r.day)&&!long(r.note,2000)&&!long(r.show,100)
 }
-export function track(state,{rows:current,generation,nicknameCleared},now){
+export function track(state,{rows:current,generation,nicknameCleared,deletions=new Set()},now){
  const recreated=state.generation?state.generation!==generation.id:generation.fresh
  if(recreated){
   // 訪問と行きたいを復元する。別の場所に保存した名前の同期状態は引き継ぐ。
@@ -36,12 +36,22 @@ export function track(state,{rows:current,generation,nicknameCleared},now){
   delete state.base['n:n']
   state.rev=0
  }
- if(state.rev===0)state.visitDeletionsReplayed=true
  state.generation=generation.id
  const {base}=state
  const mark=(key,text)=>{base[key]={text,at:Math.max(now,(base[key]?.at||0)+1),dirty:true,...(!fits(key,text)&&{held:true})}}
  for(const [key,text] of current)if(base[key]?.text!==text)mark(key,text)
- for(const key in base)if(base[key].text!==null&&!current.has(key))mark(key,null)
+ for(const key in base){
+  if(current.has(key))continue
+  if(key==='n:n'?nicknameCleared:deletions.has(key)){
+   if(base[key].text!==null)mark(key,null)
+  }else{
+   // A missing row without a deletion saved by the UI may be local data loss.
+   // Re-read the cloud copy instead of sending a deletion.
+   delete base[key]
+   state.rev=0
+  }
+ }
+ if(state.rev===0)state.visitDeletionsReplayed=true
  return state
 }
 export function counts(state){
@@ -185,10 +195,12 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
     for(const {key} of rejected)delete state.base[key]
    }
    connection.assertCurrent()
+   const acknowledged=rows.filter(([key,b])=>b.text===null&&key!=='n:n').map(([key])=>key)
    for(const [key,b] of rows)if(b.text===null)delete state.base[key];else{delete b.dirty}
    if(r.clean&&clean)state.rev=r.rev
    else clean=false
    await store.save(state)
+   if(acknowledged.length)await local.forgetDeletions?.(acknowledged)
   }
   return {clean,changed}
  }
@@ -229,11 +241,12 @@ export function createSync({local,store,api,now=Date.now,lock=f=>f()}){
     since=page.rev
     if(!page.more)break
    }
-   const {rows,generation}=await local.read()
+   const {rows,generation,deletions}=await local.read()
    for(const key of deletedVisits)rows.delete(key)
    const {base,changes}=join(rows,remote,now())
    for(const key of deletedVisits)changes.push({key,text:null,deletedVisit:true})
    connection.assertCurrent()
+   if(deletions?.size)await local.forgetDeletions?.([...deletions])
    if(changes.length)await local.apply(changes,connection.assertCurrent)
    connection.assertCurrent()
    const state={owner:uid,rev:since,base,generation:generation.id,visitDeletionsReplayed:true}

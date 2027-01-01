@@ -1,9 +1,17 @@
 // Googleログインと、保管用の関数の呼び出し。Googleへ直接つなぎ、受け取った証明(IDトークン)を保管先に渡す。
-const sessionKey='museum-stampbook:session',loginKey='museum-stampbook:login'
+const legacyKey='museum-stampbook:session',cookieKey='museum-stampbook:cookie-account',loginKey='museum-stampbook:login'
 const hex=bytes=>[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('')
 const secret=()=>hex(crypto.getRandomValues(new Uint8Array(32)))
 export class SignedOut extends Error{}
-export function createPassport({url,key,client,google='https://accounts.google.com/o/oauth2/v2/auth'},{storage=localStorage,request=(...a)=>fetch(...a),now=Date.now}={}){
+export function createPassport({url,key,client,origin,google='https://accounts.google.com/o/oauth2/v2/auth'},{storage=localStorage,request=(...a)=>fetch(...a),now=Date.now,flowStorage=origin?sessionStorage:storage}={}){
+ const sessionKey=origin?cookieKey:legacyKey
+ if(origin){
+  try{storage.removeItem(legacyKey);storage.removeItem(loginKey)}catch{}
+ }
+ const cookiePost=(operation,body,loginId)=>request('./api/passport/'+operation,{
+  method:'POST',headers:{'content-type':'application/json',...(loginId&&{'x-passport-session':loginId})},
+  credentials:'same-origin',cache:'no-store',body:JSON.stringify(body)
+ })
  function session(){
   try{return JSON.parse(storage.getItem(sessionKey))}catch{return null}
  }
@@ -45,8 +53,16 @@ export function createPassport({url,key,client,google='https://accounts.google.c
     assertCurrent()
     return response
    }
-   let r=await send(false)
-   if(r.status===401)r=await send(true)
+   let r
+   if(origin){
+    assertCurrent()
+    const operation={passport_pull:'pull',passport_push:'push',passport_delete_account:'delete-account'}[name]
+    r=await cookiePost(operation,body,loginId)
+    assertCurrent()
+   }else{
+    r=await send(false)
+    if(r.status===401)r=await send(true)
+   }
    if([401,409].includes(r.status)){storage.removeItem(sessionKey);throw new SignedOut()}
    if(!r.ok)throw Error('保管先が応答しません')
    const text=await r.text()
@@ -68,7 +84,7 @@ export function createPassport({url,key,client,google='https://accounts.google.c
   user:()=>session()?.user||null,
   async loginUrl(back){
    const nonce=secret(),state=secret()
-   storage.setItem(loginKey,JSON.stringify({nonce,state}))
+   flowStorage.setItem(loginKey,JSON.stringify({nonce,state}))
    return google+'?'+new URLSearchParams({client_id:client,redirect_uri:back,response_type:'id_token',scope:'openid email',prompt:'select_account',state,
     nonce:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce)))})
   },
@@ -77,25 +93,33 @@ export function createPassport({url,key,client,google='https://accounts.google.c
    const back=new URLSearchParams(address.hash.slice(1)),id_token=back.get('id_token'),error=back.get('error')
    if(!id_token&&!error)return null
    let started=null
-   try{started=JSON.parse(storage.getItem(loginKey))}catch{}
-   storage.removeItem(loginKey)
+   try{started=JSON.parse(flowStorage.getItem(loginKey))}catch{}
+   flowStorage.removeItem(loginKey)
    // この端末で始めたログインでなければ受け付けない。
    if(!started?.state||back.get('state')!==started.state)return 'ログインできませんでした。もう一度お試しください。'
    if(error)return error==='access_denied'?'ログインを取りやめました。':'ログインできませんでした。もう一度お試しください。'
    try{
-    const r=await post('/auth/v1/token?grant_type=id_token',{provider:'google',id_token,nonce:started.nonce})
+    const r=origin?await cookiePost('login',{id_token,nonce:started.nonce}):
+     await post('/auth/v1/token?grant_type=id_token',{provider:'google',id_token,nonce:started.nonce})
     if(!r.ok){
      if((await r.text()).includes('passport_signup_closed'))return 'ただいま新しい登録を受け付けていません。記録は、これまでどおり端末に残せます。'
      throw Error()
     }
-    keep(await r.json())
+    const data=await r.json()
+    if(origin){
+     if(!data.loginId||!data.user?.id)throw Error('ログインの応答が不正です')
+     storage.setItem(sessionKey,JSON.stringify({loginId:data.loginId,user:data.user}))
+    }else keep(data)
     return ''
    }catch{return 'ログインできませんでした。通信を確認して、もう一度お試しください。'}
   },
   async logout(){
    const s=session()
    storage.removeItem(sessionKey)
-   if(s)try{await post('/auth/v1/logout?scope=local',{},s.access_token)}catch{}
+   if(s)try{
+    if(origin)await cookiePost('logout',{},s.loginId)
+    else await post('/auth/v1/logout?scope=local',{},s.access_token)
+   }catch{}
   },
   forUser
  }
