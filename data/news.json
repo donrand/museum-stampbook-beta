@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
+  {
+   "day": "2026-12-31",
+   "url": "https://www.moaart.or.jp/informations/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e9%96%a2%e3%81%97%e3%81%a6/",
+   "kind": "美術館",
+   "topic": "年末年始の開館情報",
+   "qid": "Q843638"
+  },
   {
    "day": "2026-12-27",
    "url": "https://www.ghibli-museum.jp/news/015660/",
@@ -142,13 +149,6 @@
    "qid": "Q2374140"
   },
   {
-   "day": "2026-12-07",
-   "url": "https://kampokan.com/2026/12/%f0%9f%96%8c%ef%b8%8f-%e6%96%b0%e3%81%97%e3%81%84%e5%b9%b4%e3%80%81%e6%9b%b8%e3%81%8d%e5%88%9d%e3%82%81%e3%81%ab%e6%8c%91%e6%88%a6%ef%bc%81/",
-   "kind": "美術館",
-   "topic": "書き初めの紹介",
-   "qid": "Q17209860"
-  },
-  {
    "day": "2026-12-06",
    "url": "https://uehara-museum.or.jp/news/info-workshop-202611-23/",
    "kind": "イベント",
@@ -210,13 +210,6 @@
    "kind": "美術館",
    "topic": "公式SNSの運用について",
    "qid": "Q4982385"
-  },
-  {
-   "day": "2026-12-02",
-   "url": "https://mashiko-sankokan.net/2026/12/02/2384/",
-   "kind": "展覧会",
-   "topic": "次回企画展は編み・組み・縫い・織りの手仕事",
-   "qid": "Q11581175"
   }
  ]
 }
