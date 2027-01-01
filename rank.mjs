@@ -49,10 +49,11 @@ export function rate(entry){
  // Zは調査中。情報が足りないので、点数はつけない。
  if(!scores.every(s=>s.known))return {done:false,scores,total:null,grade:'Z',strengths:[]}
  const sum=round(scores.reduce((n,s)=>n+s.points,0))
- const peak=Math.max(...scores.map(s=>s.base))
+ // いちばんの強みは、画面の棒と同じ倍率をかけた後の点で選ぶ。目立つ点がない館には付けない。
+ const peak=Math.max(...scores.map(s=>s.points))
  return {done:true,scores,total:sum,
   grade:grades.find(([n])=>sum>=n)?.[1]||(sum>0?'C':'ランクなし'),
-  strengths:peak<5?[]:scores.filter(s=>s.base===peak).map(s=>s.label)}
+  strengths:scores.every(s=>s.base<5)?[]:scores.filter(s=>s.points===peak).map(s=>s.label)}
 }
 export function filterRank(items,ranks,grade,strength){
  if(!grade&&!strength)return items
