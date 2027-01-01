@@ -1,7 +1,7 @@
 import {today} from './visits.mjs'
-import {eligibleDestination} from './search.mjs?v=20270102-ux14b'
+import {eligibleDestination} from './search.mjs?v=20270102-ux15'
 import {esc} from './ui.mjs'
-import {rate} from './rank.mjs?v=20270102-ux14b'
+import {rate} from './rank.mjs?v=20270102-ux15'
 
 export function dailyMuseum(items,collection,day=today()){
  const pool=items.filter(m=>eligibleDestination(m)&&collection[m.qid]?.works?.length===3)

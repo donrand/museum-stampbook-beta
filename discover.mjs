@@ -1,5 +1,5 @@
-import {rate} from './rank.mjs?v=20270102-ux14b'
-import {eligibleDestination} from './search.mjs?v=20270102-ux14b'
+import {rate} from './rank.mjs?v=20270102-ux15'
+import {eligibleDestination} from './search.mjs?v=20270102-ux15'
 import {esc} from './ui.mjs'
 const normalized=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ja-JP').replace(/\s/g,'')
 export function artistNames(entry,collection){

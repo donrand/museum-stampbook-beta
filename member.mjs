@@ -1,5 +1,5 @@
 import {esc} from './ui.mjs'
-import {journey} from './visits.mjs'
+import {journey,visitAnalytics} from './visits.mjs?v=20270102-ux15'
 
 const key='museum-stampbook:nickname'
 export function storedNickname(){
@@ -13,7 +13,7 @@ export function setNickname(name){
   return true
  }catch{return false}
 }
-const tabs=['スタンプ帳','行きたい','履歴','実績']
+const tabs=['スタンプ帳','行きたい','履歴','実績','分析']
 const date=day=>day.replaceAll('-','.')
 export function memberHeader(view,{state,items,tab,select,renamed}){
  const j=journey(state.visits,items)
@@ -46,4 +46,27 @@ export function memberHeader(view,{state,items,tab,select,renamed}){
   title();toggle(false);renamed?.()
  }
  for(const b of view.querySelectorAll('.book-tabs button'))b.onclick=()=>select(b.textContent)
+}
+
+export function analyticsPanel(root,{visits,items,prefs,initialYear='',onYear}){
+ let stats=visitAnalytics(visits,items,initialYear)
+ root.innerHTML='<div class="analytics-heading"><div><h2>訪問記録の分析</h2><p>あなたの美術館巡りを振り返る</p></div><label>集計期間<select aria-label="分析する年"><option value="">すべての期間</option>'+stats.years.map(y=>'<option value="'+esc(y)+'">'+Number(y)+'年</option>').join('')+'</select></label></div><div class="analytics-content" aria-live="polite"></div>'
+ const select=root.querySelector('select'),out=root.querySelector('.analytics-content')
+ select.value=stats.year
+ const number=n=>n.toLocaleString('ja-JP')
+ const metric=(label,n,unit)=>'<div><small>'+label+'</small><b>'+number(n)+'<span> '+unit+'</span></b></div>'
+ const bars=(rows,max)=>rows.map(({label,value,detail})=>'<div class="analytics-bar"><span>'+esc(label)+'</span><div class="analysis-track"><span style="width:'+Math.round(max?value/max*100:0)+'%" aria-hidden="true"></span></div><b>'+number(value)+'<small>'+esc(detail||'')+'</small></b></div>').join('')
+ function draw(){
+  stats=visitAnalytics(visits,items,select.value)
+  const max=Math.max(1,...stats.timeline.map(r=>r.visits))
+  const regionMax=Math.max(1,...stats.regions.map(r=>r.visits))
+  out.innerHTML='<div class="analytics-metrics">'+metric('訪問回数',stats.visits,'回')+metric('訪れた館',stats.museums,'館')+metric('初訪問の館',stats.newMuseums,'館')+metric('再訪の回数',stats.repeatVisits,'回')+metric('訪問した日数',stats.activeDays,'日')+metric('訪問都道府県',stats.prefCount,'/ 47')+'</div>'+
+  '<p class="analytics-note">初訪問は端末に保存された全期間の記録で判定します。同じ日の複数記録もそれぞれ訪問1回です。</p>'+
+  (!stats.visits?'<div class="analytics-empty"><h3>この期間の訪問記録はありません</h3><p>訪問を記録すると、月別の傾向やよく訪れる美術館が表示されます。</p></div>':
+  '<section class="analytics-chart"><h3>'+(stats.year?'月別':'年別')+'の訪問回数</h3><div class="analytics-timeline" aria-label="期間別訪問回数">'+bars(stats.timeline.map(r=>({label:stats.year?Number(r.key.slice(5))+'月':Number(r.key)+'年',value:r.visits,detail:'回'})),max)+'</div></section>'+
+  '<div class="analytics-columns"><section class="analytics-chart"><h3>都道府県別の訪問回数</h3>'+bars(stats.regions.map(r=>({label:prefs[r.pref]||'地域未確認',value:r.visits,detail:'回 / '+r.museums+'館'})),regionMax)+'</section>'+
+  '<section class="analytics-chart"><h3>よく訪れる美術館</h3><ol class="analytics-top">'+stats.top.slice(0,10).map(m=>'<li><button data-q="'+esc(m.qid)+'">'+esc(m.name)+'</button><b>'+number(m.visits)+'回</b></li>').join('')+'</ol><small>上位10館。回数が同じ場合は最終訪問日の新しい順。</small></section></div>'+
+  '<section class="analytics-chart"><h3>お気に入りの訪問記録</h3><p><b>'+number(stats.favorites)+'</b> / '+number(stats.visits)+' 回</p><progress aria-label="お気に入りの割合" value="'+stats.favorites+'" max="'+stats.visits+'"></progress></section>')
+ }
+ select.onchange=()=>{onYear?.(select.value);draw()};draw()
 }

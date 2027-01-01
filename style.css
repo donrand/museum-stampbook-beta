@@ -646,3 +646,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .route-panel h3,.route-panel p{margin:0}.route-panel label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .route-panel [data-route-links]{display:grid;gap:8px}.route-panel a{display:grid;padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;color:var(--ink);text-decoration:none}
 @media(max-width:660px){.discovery-shortcuts button{font-size:13px}.route-panel{padding:12px}}
+
+/* Visit information: facts are separated from the unconfirmed daily schedule. */
+.museum-info-status{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:8px 0 14px}
+.museum-status{display:inline-block;background:#e1eade;color:#254338;padding:5px 10px;border-radius:6px;font-weight:700;font-size:13px}
+.museum-status.attention{background:#f4e2d7;color:#853c25}
+.museum-intro{font-size:17px;font-weight:600;margin:12px 0}
+.museum-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:9px;margin:12px 0}
+.museum-facts div{background:#f0eee5;border-radius:8px;padding:12px;min-width:0}
+.museum-facts dt{font-size:11px;color:#4d6257}.museum-facts dd{margin:4px 0 0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.museum-facts dd b{font-size:clamp(17px,4vw,24px);font-variant-numeric:tabular-nums}
+.museum-visit-check{padding:14px 16px;margin:16px 0;background:#fffdf8;border:1px solid var(--line);border-radius:10px}
+.museum-visit-check h4{margin:0 0 8px;font-size:15px}.museum-visit-check dl{margin:0}
+.museum-visit-check dl div{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.museum-visit-check dl div:last-child{border-bottom:0}.museum-visit-check dd{margin:0;text-align:right;font-weight:600;color:#4d6257}
+.museum-warning{margin:8px 0 0;font-size:13px;color:#853c25}
+.museum-guide-links{display:grid;gap:8px;margin:12px 0}
+.museum-guide-links p{margin:0!important;padding:10px 12px;background:#fffdf8;border:1px solid var(--line);border-radius:8px}
+.museum-guide-links a{display:block;font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+.museum-guide-links small{overflow-wrap:anywhere;letter-spacing:0}
+.analytics{margin:24px auto 36px;max-width:1000px}
+.analytics-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.analytics-heading h2{margin:0;font-size:clamp(22px,5vw,30px)}.analytics-heading p{margin:3px 0 0;color:#607166;font-size:13px}
+.analytics-heading label{display:grid;gap:3px;font-size:12px;flex:none}
+.analytics-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.analytics-metrics>div{background:#fffdf8;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.analytics-metrics small{display:block;font-size:12px;color:#57665c;letter-spacing:0}.analytics-metrics b{font-size:clamp(22px,4vw,32px);font-variant-numeric:tabular-nums}.analytics-metrics b span{font-size:12px;font-weight:400}
+.analytics-note{color:#526359;font-size:12px;margin:10px 0 20px}
+.analytics-chart,.analytics-empty{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0;min-width:0}
+.analytics-chart h3,.analytics-empty h3{font-size:17px;margin:0 0 14px}.analytics-chart progress{width:100%;accent-color:#376d57}
+.analytics-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.analytics-bar{display:grid;grid-template-columns:66px minmax(20px,1fr) minmax(40px,auto);align-items:center;gap:8px;font-size:13px;margin:9px 0}
+.analytics-bar>span{overflow-wrap:anywhere}.analytics-bar>b{text-align:right;font-variant-numeric:tabular-nums}.analytics-bar b small{display:block;font-size:10px;font-weight:400;letter-spacing:0}
+.analysis-track{height:9px;border-radius:5px;background:#e4e7dc;overflow:hidden}.analysis-track span{display:block;height:100%;background:#537e69;border-radius:5px}
+.analytics-top{padding-left:24px;margin:0}.analytics-top li{padding:8px 0;border-bottom:1px solid var(--line)}.analytics-top li::marker{color:#607166;font-variant-numeric:tabular-nums}
+.analytics-top li button{border:0;background:none;padding:4px 0;text-align:left;display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere;white-space:normal}
+.analytics-top li b{font-size:12px;color:#4d6257}
+@media(max-width:660px){.analytics-columns{grid-template-columns:1fr;gap:0}.analytics-heading{align-items:flex-start;flex-wrap:wrap;gap:10px}.analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.analytics-metrics>div,.analytics-chart{padding:12px}.museum-visit-check{padding:12px}.museum-facts div{padding:8px}.book-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

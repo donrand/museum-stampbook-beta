@@ -27,6 +27,22 @@ export function guide(data,day=today()){
  events.map(x=>'<article><b>'+esc(x.title)+'</b><p>'+esc(x.start)+' 〜 '+esc(x.end)+'</p>'+link(x,'公式日程')+'<small>出典　'+esc(x.source)+'　'+esc(x.checked)+' 確認</small></article>').join('')
 }
 
+// A digest of catalog fields and allowed links, never inferred opening hours or fees.
+export function museumOverview(m,entry,data,day=today(),loading=false){
+ const states={open:'開館登録あり',unknown:'開館状況未確認',review:'再開状況を確認中',temporarily_closed:'休館中',closed:'閉館',relocated:'移転・改称'}
+ const status=states[m?.status]||states.unknown
+ const unavailable=['closed','relocated','temporarily_closed','review'].includes(m?.status)
+ const n=rule=>(entry?.treasure?.items||[]).filter(x=>x.rule===rule).reduce((sum,x)=>sum+(Number.isSafeInteger(x.count)&&x.count>0?x.count:1),0)
+ const figures=[['所蔵資料数',entry?.size,'約','点'],['国宝の登録',n('national'),'','件'],['重要文化財の登録',n('important'),'','件']].filter(([,v])=>Number.isSafeInteger(v)&&v>0)
+ const links=guide(data,day)
+ const official=(data?.links||[]).some(x=>{try{const u=new URL(x.url);return x.label==='公式サイト'&&x.expires>=day&&u.protocol==='https:'&&!u.username&&!u.password}catch{return false}})
+ return '<h3>来館情報</h3><div class="museum-info-status"><span class="museum-status'+(unavailable?' attention':'')+'">'+esc(status)+'</span><small>'+(m?.asOf?'館データ基準日 '+esc(m.asOf)+' · ':'')+'当日の営業を保証するものではありません。</small></div>'+
+ (entry?.feature?'<p class="museum-intro">'+esc(entry.feature)+'</p>':'')+
+ (figures.length?'<dl class="museum-facts">'+figures.map(([label,value,prefix,unit])=>'<div><dt>'+label+'</dt><dd>'+prefix+' <b>'+value.toLocaleString('ja-JP')+'</b> '+unit+'</dd></div>').join('')+'</dl><small>掲載済みの評価資料に基づく参考値です。未登録の項目は表示しません。</small>':'')+
+ '<div class="museum-visit-check"><h4>訪問前に確認</h4><dl><div><dt>開館時間・休館日</dt><dd>'+ (official?'公式サイトで確認':'未登録')+'</dd></div><div><dt>入館料・予約</dt><dd>'+(official?'公式サイトで確認':'未登録')+'</dd></div><div><dt>展覧会の会期・展示状況</dt><dd>公式案内で確認</dd></div></dl>'+(unavailable?'<p class="museum-warning">訪問前に営業状況・再開予定を確認してください。</p>':'')+'</div>'+
+ '<h3 class="museum-links-heading">公式情報・展覧会</h3>'+(loading?'<p role="status">公式案内を読み込んでいます…</p>':links?'<div class="museum-guide-links">'+links+'</div>':'<p>確認済みの公式案内がありません。</p>')+'<small>案内のリンクは登録期限内のものを表示します。個別の開館時間・料金・会期は転載していません。</small>'
+}
+
 // 展覧会の公式ページへの索引。リンク種別は個々の展覧会の開催を保証しない。
 const exhibitionKinds=[['now','開催中の展覧会'],['next','開催予定の展覧会'],['guide','展覧会案内'],['calendar','年間スケジュール']]
 const normalize=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ja-JP').replace(/\s/g,'')

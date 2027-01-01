@@ -1,25 +1,26 @@
-import {home} from './news.mjs?v=20270102-ux14b'
+import {home} from './news.mjs?v=20270102-ux15'
 import {storageMode} from './capabilities.mjs'
-import {guide,loadGuide,exhibitionCatalog} from './guide.mjs?v=20270102-ux14b'
-import {memberHeader,nickname,setNickname} from './member.mjs?v=20270102-ux14b'
+import {loadGuide,exhibitionCatalog,museumOverview} from './guide.mjs?v=20270102-ux15'
+import {memberHeader,nickname,setNickname,analyticsPanel} from './member.mjs?v=20270102-ux15'
 import {transferPanel} from './transfer.mjs'
-import {gacha,gachaPool} from './gacha.mjs?v=20270102-ux14b'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270102-ux14b'
+import {gacha,gachaPool} from './gacha.mjs?v=20270102-ux15'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270102-ux15'
 import {added} from './awards.mjs'
 import {history as visitHistory,wishlist} from './shelf.mjs'
-import {esc,$,notice,stamp,keepMemo} from './ui.mjs?v=20270102-ux14b'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270102-ux14b'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270102-ux14b'
+import {esc,$,notice,stamp,keepMemo} from './ui.mjs?v=20270102-ux15'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270102-ux15'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270102-ux15'
 import {today,journey} from './visits.mjs'
 import {drawMap} from './map.mjs'
-import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary,artistCatalog} from './discover.mjs?v=20270102-ux14b'
+import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary,artistCatalog} from './discover.mjs?v=20270102-ux15'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270102-ux14b'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270102-ux15'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 let museumIndex=new Map()
-import {record,book,calendar,discardDraft} from './book.mjs?v=20270102-ux14b'
+import {record,book,calendar,discardDraft} from './book.mjs?v=20270102-ux15'
 import {snapshot,toggleWanted} from './store.mjs'
+let analysisYear=''
 let tab='スタンプ帳',settingsOpen=false,recordMode=false,searchView='list',detailRoute=null
 let ranks=null,grade='',strength='',works={},artistQuery='',eventOnly=false,guideData={}
 let sharedProfile=null,sharedType=null,ignoreEmptyHash=false,skipDetailHash=false
@@ -154,6 +155,10 @@ function mypage(){
   calendar($('#calendar'),state.visits,lookup,card)
   visitHistory($('#history'),shelf)
  }
+ if(tab==='分析'){
+  view.querySelector('.book').innerHTML='<section id="analytics" class="analytics"></section>'
+  analyticsPanel($('#analytics'),{visits:state.visits,items,prefs,initialYear:analysisYear,onYear:y=>{analysisYear=y}})
+ }
  if(tab==='実績')achievements(view.querySelector('.book'),{visits:state.visits,items,ranks})
  memberHeader(view,{state,items,tab,select:t=>{tab=t;page=t==='スタンプ帳'?'スタンプ帳':'マイページ';render()},renamed:()=>{redrawYear();vault?.touch()}})
  const member=view.querySelector('.member')
@@ -264,14 +269,14 @@ function detail(m,back,quick=false){
  museumShare($('#museum-share'),m,prefs,visitedIds.has(m.qid))
  dialog.dataset.q=m.qid
  const box=$('#guide')
- if(!quick)loadGuide().then(data=>{if(box.isConnected)box.innerHTML='<h3>公式情報・展覧会</h3>'+(guide(data?.[m.qid])||'<p>確認済みの公式案内がありません。</p>')+'<small>開館日・料金・展示状況は公式サイトでご確認ください。</small>'})
+ if(!quick){box.innerHTML=museumOverview(m,ranks?.[m.qid],null,today(),true);loadGuide().then(data=>{if(box.isConnected)box.innerHTML=museumOverview(m,ranks?.[m.qid],data?.[m.qid])})}
  const content=$('#sheet'),rank=content.querySelector('.rank')
  const collection=quick?[]:artistNames(ranks?.[m.qid],works[m.qid])
  const worksList=quick?[]:works[m.qid]?.works||[]
  content.querySelector('#guide').insertAdjacentHTML('afterend','<section id="detail-collection"><h3>所蔵作家・作品</h3>'+(collection.length?'<p>'+collection.map(esc).join('、')+'</p>':'<p>確認済みの作家情報はありません。</p>')+(worksList.length?'<div class="detail-works">'+worksList.map(w=>'<figure><img loading="lazy" src="./art/'+esc(w.id)+'.jpg" alt=""><figcaption>'+esc(w.title)+'<small>'+esc(w.artist)+'</small></figcaption></figure>').join('')+'</div>':'')+'<small>所蔵情報です。展示状況は公式サイトをご確認ください。</small></section>')
  if(!quick&&!back){
   const tabs=document.createElement('div');tabs.className='detail-tabs'
-  tabs.innerHTML='<button data-section="guide">概要・展覧会</button><button data-section="detail-collection">コレクション</button><button data-section="rank">評価</button><button data-section="record">訪問記録</button>'
+  tabs.innerHTML='<button data-section="guide">来館情報</button><button data-section="detail-collection">コレクション</button><button data-section="rank">評価</button><button data-section="record">訪問記録</button>'
   content.querySelector('.identity').after(tabs)
   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{const target=b.dataset.section==='rank'?rank:content.querySelector('#'+b.dataset.section);target?.scrollIntoView({block:'start',behavior:'smooth'})})
   if(!rank)tabs.querySelector('[data-section="rank"]').disabled=true
@@ -526,7 +531,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270102-ux14b')
+  const {createVault}=await import('./vault.mjs?v=20270102-ux15')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made
