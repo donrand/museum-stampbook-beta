@@ -1,24 +1,24 @@
-import {home} from './news.mjs?v=20270101-ux14'
+import {home} from './news.mjs?v=20270102-ux14b'
 import {storageMode} from './capabilities.mjs'
-import {guide,loadGuide,exhibitionCatalog} from './guide.mjs?v=20270101-ux14'
-import {memberHeader,nickname,setNickname} from './member.mjs?v=20270101-ux14'
+import {guide,loadGuide,exhibitionCatalog} from './guide.mjs?v=20270102-ux14b'
+import {memberHeader,nickname,setNickname} from './member.mjs?v=20270102-ux14b'
 import {transferPanel} from './transfer.mjs'
-import {gacha,gachaPool} from './gacha.mjs?v=20270101-ux14'
-import {keepsake,badge,achievements} from './keepsake.mjs?v=20270101-ux14'
+import {gacha,gachaPool} from './gacha.mjs?v=20270102-ux14b'
+import {keepsake,badge,achievements} from './keepsake.mjs?v=20270102-ux14b'
 import {added} from './awards.mjs'
 import {history as visitHistory,wishlist} from './shelf.mjs'
-import {esc,$,notice,stamp,keepMemo} from './ui.mjs?v=20270101-ux14'
-import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270101-ux14'
-import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270101-ux14'
+import {esc,$,notice,stamp,keepMemo} from './ui.mjs?v=20270102-ux14b'
+import {withPlaces,sortByCity,cities,filterMuseums,nearbyMuseums,hasCoordinates,isListedMuseum,mapLink} from './search.mjs?v=20270102-ux14b'
+import {axes,rate,filterRank,rankPanel,sortByRank,measures,measureText,sortByMeasure} from './rank.mjs?v=20270102-ux14b'
 import {today,journey} from './visits.mjs'
 import {drawMap} from './map.mjs'
-import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary,artistCatalog} from './discover.mjs?v=20270101-ux14'
+import {artistNames,collectionMatches,verifiedEvents,currentExhibitionLinks,recommendedMuseums,collectionGroups,itinerary,artistCatalog} from './discover.mjs?v=20270102-ux14b'
 import {passport} from './config.mjs'
-import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270101-ux14'
+import {quiz,weekend,museumShare,levelPanel,profilePanel,publicProfile,decodeProfile,decodeShare,types,storedType} from './growth.mjs?v=20270102-ux14b'
 const view=$('#view'),dialog=$('dialog')
 let items=[],listed=[],prefs={},query='',pref='',city='',order='rank-desc',limit=36
 let museumIndex=new Map()
-import {record,book,calendar,discardDraft} from './book.mjs?v=20270101-ux14'
+import {record,book,calendar,discardDraft} from './book.mjs?v=20270102-ux14b'
 import {snapshot,toggleWanted} from './store.mjs'
 let tab='スタンプ帳',settingsOpen=false,recordMode=false,searchView='list',detailRoute=null
 let ranks=null,grade='',strength='',works={},artistQuery='',eventOnly=false,guideData={}
@@ -526,7 +526,7 @@ async function received(){
 async function startVault(){
  if(!passport||vault)return
  try{
-  const {createVault}=await import('./vault.mjs?v=20270101-ux14')
+  const {createVault}=await import('./vault.mjs?v=20270102-ux14b')
   const made=createVault(passport,{changed:received})
   const returned=await made.start()
   vault=made
