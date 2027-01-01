@@ -1,5 +1,5 @@
 import {esc} from './ui.mjs'
-import {progress} from './search.mjs'
+import {progress} from './search.mjs?v=20270101-ux10'
 import {summarize,today} from './visits.mjs'
 import {awards,yearly,years} from './awards.mjs'
 const none='#f3efe2',levels=['#eab9a3','#d67f63','#b33b26'],edge='#a9b3a4'
@@ -129,5 +129,5 @@ function paint(canvas,{year,museums,visits,prefs,fresh,favorite,counts},name,out
   const count='　'+favorite.count+'回'
   c.fillText(fit(c,'いちばん通った館　'+favorite.name,width-c.measureText(count).width)+count,left,1272)
  }
- c.fillStyle='#a9b8ae';c.font='24px '+serif;c.textAlign='right';c.fillText('美術館スタンプ帳',left+width,118)
+ c.fillStyle='#a9b8ae';c.font='24px '+serif;c.textAlign='right';c.fillText('美術館パスポート',left+width,118)
 }

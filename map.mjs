@@ -22,7 +22,7 @@ export function bounds(places){
  const scale=Math.max(1,Math.min(512,size/span))
  return {scale,x:(left+Math.max(...xs))/2-size/scale/2,y:(top+Math.max(...ys))/2-size/scale/2}
 }
-export function drawMap(el,items,choose,{outline=null,pref='',position=null,fit='japan',locate}={}){
+export function drawMap(el,items,choose,{outline=null,pref='',position=null,fit='japan',locate,state=()=> 'new'}={}){
  const groups=points(items)
  el.innerHTML='<div class="controls"><button>＋</button><button>−</button><button>全体</button><button id="locate">現在地を表示</button></div><svg aria-label="日本の美術館分布図"></svg><p id="map-status" role="status"></p><p>点を選ぶと館を表示します。</p>'
  const svg=el.querySelector('svg')
@@ -47,7 +47,7 @@ export function drawMap(el,items,choose,{outline=null,pref='',position=null,fit=
  const land=Object.entries(outline||{}).map(([code,d])=>'<path class="land'+(code===pref?' chosen':'')+'" d="'+d+'"></path>').join('')
  svg.innerHTML='<g transform="scale(.01)">'+land+'</g>'+[...groups.keys()].map(k=>{
   const [cx,cy]=k.split(',')
-  return '<circle cx="'+cx+'" cy="'+cy+'"></circle>'
+  return '<circle class="pin-'+(groups.get(k).some(m=>state(m)==='wanted')?'wanted':groups.get(k).some(m=>state(m)==='visited')?'visited':'new')+'" cx="'+cx+'" cy="'+cy+'"></circle>'
  }).join('')+(me?'<g class="here"><circle class="halo" cx="'+me[0]+'" cy="'+me[1]+'"></circle><circle class="dot" cx="'+me[0]+'" cy="'+me[1]+'"></circle></g>':'')
  redraw()
  svg.onwheel=e=>{

@@ -1,6 +1,6 @@
 import {esc,stamp} from './ui.mjs'
-import {rate} from './rank.mjs'
-import {eligibleDestination} from './search.mjs'
+import {rate} from './rank.mjs?v=20270101-ux10'
+import {eligibleDestination} from './search.mjs?v=20270101-ux10'
 import {journey,today} from './visits.mjs'
 
 // 1. 美術館タイプ診断。好みの傾向を表す遊びであり、性格診断ではない。
@@ -124,7 +124,7 @@ export function paintCard(canvas,{label,title,subtitle,url}){
  ctx.font='36px sans-serif';ctx.fillStyle='#e1d9c7'
  for(const line of lines(ctx,subtitle,900,3)){ctx.fillText(line,90,y+14);y+=47}
  ctx.strokeStyle='#bd9d69';ctx.beginPath();ctx.moveTo(90,1165);ctx.lineTo(990,1165);ctx.stroke()
- ctx.font='30px sans-serif';ctx.fillText('美術館スタンプ帳',90,1220)
+ ctx.font='30px sans-serif';ctx.fillText('美術館パスポート',90,1220)
  ctx.font='24px sans-serif'
  const base=url.split('#')[0]
  ctx.fillText(lines(ctx,base,900,1)[0]||'',90,1265)
@@ -165,7 +165,7 @@ export function shareCard(root,content){
  }
 }
 export function museumShare(root,m,prefs,visited=false,gacha=false){
- shareCard(root,{label:gacha?'美術館ガチャ':visited?'訪問スタンプ':'美術館スタンプ帳',title:m.name,subtitle:prefs[m.pref]||'地域未確認',url:shareURL('museum',m.qid)})
+ shareCard(root,{label:gacha?'美術館ガチャ':visited?'訪問スタンプ':'美術館パスポート',title:m.name,subtitle:prefs[m.pref]||'地域未確認',url:shareURL('museum',m.qid)})
 }
 
 // 4. 訪問した異なる館数だけで称号を算出し、過去記録にも適用する。

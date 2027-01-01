@@ -518,3 +518,81 @@ header nav svg{display:none}
 .daily-source{font-size:12px;color:#657166;margin:8px 0 0;line-height:1.7}
 .daily-theme{margin:0 0 10px;font-size:14px;color:#56685e}
 @media(max-width:660px){.daily-intro{padding:16px;margin-bottom:20px}.exhibit-copy .daily-lead{font-size:16px}.exhibit-copy .daily-summary,.daily-tip{font-size:14px;line-height:1.9}.exhibit{margin-bottom:18px}}
+
+/* Global navigation and quick recording */
+header nav button[data-page="記録"]{background:var(--ink);color:white;border-radius:9px}
+@media(max-width:660px){header nav{grid-template-columns:repeat(5,minmax(0,1fr))}header nav button{font-size:10px;padding:3px 1px}header nav button[data-page="記録"]{margin:0 3px}}
+.record-picks{margin:0 0 22px}.record-picks h2{font-size:18px}
+.search-card{border:1px solid var(--line);border-radius:12px;background:#fffdf8;display:flex;flex-direction:column;min-width:0}
+.search-card .card{border:0;border-radius:12px 12px 0 0;flex:1;background:transparent}
+.save-card{align-self:flex-end;margin:0 12px 12px;padding:8px 12px;font-size:13px;min-height:44px}
+.save-card[aria-pressed=true]{background:#e6eee5;border-color:#abc1b0}
+.rank-marker.pending{background:#eeeae2;color:#575b50}
+.home-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:#203832;color:#fffdf8;border-radius:12px;margin:16px 0}
+.home-progress small{color:#dce5df;letter-spacing:0}.home-progress b{font:36px/1.4 Georgia,serif}.home-progress b span{font:14px system-ui}.home-progress button{color:var(--ink);font-size:13px}
+.home-recommend,.home-discover{margin:26px 0}.home-recommend p{font-size:14px;color:#54635b}.home-discover .actions{flex-wrap:wrap}
+#map .pin-new{fill:#7d8580}#map .pin-visited{fill:#246047}#map .pin-wanted{fill:#ab7836}
+.map-legend{font-size:13px;color:#676e64}.map-legend span{color:#246047}.map-legend b{color:#926222}
+#map-list .grid{grid-template-columns:1fr}.controls{flex-wrap:wrap}
+dialog.museum-detail{width:min(920px,100%);max-height:96dvh;padding:32px;scrollbar-gutter:stable}
+.detail-tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);z-index:2;padding:8px 0;border-bottom:1px solid var(--line)}
+.detail-tabs button{font-size:13px;padding:8px 10px;min-height:44px}
+#detail-collection,#guide,#record,.rank{scroll-margin-top:78px}
+#detail-collection{padding:18px 0;border-top:1px solid var(--line)}
+.detail-works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.detail-works figure{margin:0;min-width:0;font-size:13px}.detail-works img{width:100%;height:160px;object-fit:contain;background:#efede4}
+.quick-detail #guide,.quick-detail #detail-collection,.quick-detail .rank,.quick-detail .rank-help,.quick-detail #museum-share{display:none}
+.optional-visit{padding:8px 0}.optional-visit summary{cursor:pointer;font-size:14px}
+.collection-progress,.itinerary{border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0;background:#fffdf8}
+.collection-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.collection-groups button{text-align:left;display:grid;gap:4px;padding:12px;font-size:14px}.collection-groups progress{width:100%}
+.collect-entry:not(.collected) .stamp{opacity:.23;filter:grayscale(1)}.collect-entry small{padding:4px}
+.plan-search{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.plan-search select{flex:1;min-width:120px}.itinerary ol{padding-left:24px}.itinerary li{margin:12px 0}
+.event-filter{display:flex;align-items:center;font-size:13px;gap:6px}.stats #artist-query{width:100%}
+@media(max-width:660px){dialog.museum-detail{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:18px}.detail-tabs{gap:4px}.detail-tabs button{flex:1;font-size:12px;padding:6px 2px}.collection-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-works img{height:100px}.home-progress{padding:14px}}
+.stamp-success{background:#e3eee4;border:1px solid #acc7ad;color:#224f3a;border-radius:10px;padding:12px;text-align:center;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.stamp-success{animation:stamp-in .35s ease-out}@keyframes stamp-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}}
+.record-search-actions #advanced-filters,.record-search-actions #open-gacha,.record-search-actions #gacha-status{display:none}
+.museum-detail #guide{padding:16px 0 12px}.museum-detail #guide h3{margin-top:0}
+
+/* Performance and touch ergonomics */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #90612e;outline-offset:3px}
+.home-discover{margin:14px 0 20px}
+.home-discover h2{font-size:17px}
+.home-discover .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.home-discover button{min-width:0;font-size:14px;padding:9px 6px;line-height:1.4}
+.home-recommend{margin:20px 0 26px}
+.home-recommend .card{min-height:88px}
+#browse:not(.primary){background:#fffdf8;color:var(--ink)}
+.painting{min-height:clamp(260px,32vw,410px)}
+#spotlight:has(> .exhibit){min-height:0}
+@media(max-width:660px){
+ .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fields input{width:100%;grid-column:1/-1}
+ .fields select{width:100%;min-width:0}
+ .fields select[hidden]{display:none}
+ .fields select:not(:has(~select:not([hidden]))){grid-column:1/-1}
+ .fields:has(#city:not([hidden])) select{grid-column:auto}
+ .home-discover button{font-size:12px}
+ .home-progress{flex-wrap:wrap}
+ .home-progress button{width:100%}
+ .painting{min-height:clamp(207px,63vw,340px)}
+ .detail-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #detail-collection,#guide,#record,.rank{scroll-margin-top:112px}
+ header nav button{font-size:11px;min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.rank-confidence{border:1px solid var(--line);border-radius:10px;background:#fffdf8;padding:14px;margin:12px 0}
+.rank-confidence p{font-size:13px;margin:6px 0}
+.rank-confidence small{font-size:12px;display:block;line-height:1.6}
+.confidence-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;height:8px;margin:10px 0}
+.confidence-track span{border-radius:3px;background:#e2e3df}
+.confidence-track .confidence-linked{background:#47806b}
+.confidence-track .confidence-estimated{background:#b98940}
+.confidence-track .confidence-unlinked{background:#a7b4b0}
+.confidence-track .confidence-empty{background:#c5c8c1}
+.rank li a,.rank .here a{font-size:12px;display:inline-flex;align-items:center;min-height:44px}
+
+.growth-home.diagnosis-only{grid-template-columns:1fr}
+.news>#weekend{margin:20px 0}

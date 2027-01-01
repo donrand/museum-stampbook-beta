@@ -9,7 +9,7 @@ export function book(state,lookup,card){
   '<div>'+card(lookup(id))+'<small>最終訪問 '+a.lastDay+' ・ '+a.count+' 回</small></div>'
  ).join('')+'</div>'+(all.size?'':'<p>「探す」から美術館を選んでみましょう。</p>')
 }
-export function record(m,state,refresh){
+export function record(m,state,refresh,{quick=false}={}){
  const {qid,name}=m
  const el=$('#record')
  const visits=state.visits.filter(x=>x.qid===qid).sort(latest)
@@ -31,7 +31,7 @@ export function record(m,state,refresh){
   const competing=el.querySelectorAll('#want,#add,[data-edit],[data-del]')
   for(const b of competing)b.disabled=true
   const id=v?.id??crypto.randomUUID()
-  $('#editor').innerHTML='<form><label>訪問日<input name="day" type="date" required min="0001-01-01" max="'+today()+'" value="'+(v?.day||today())+'"></label><label>展覧会名（任意）<input name="show" maxlength="100" autocomplete="off"></label><label>感想（任意）<textarea name="note" rows="3"></textarea></label><label class="favorite"><input name="fav" type="checkbox" value="1"'+(v?.fav?' checked':'')+'><span>お気に入り</span></label><div class="actions"><button class="primary">保存する</button><button type="button">キャンセル</button></div></form>'
+  $('#editor').innerHTML='<form><label>訪問日<input name="day" type="date" required min="0001-01-01" max="'+today()+'" value="'+(v?.day||today())+'"></label>'+(quick&&!v?'<details class="optional-visit"><summary>展覧会名・感想を追加（任意）</summary>':'')+'<label>展覧会名（任意）<input name="show" maxlength="100" autocomplete="off"></label><label>感想（任意）<textarea name="note" rows="3"></textarea></label><label class="favorite"><input name="fav" type="checkbox" value="1"'+(v?.fav?' checked':'')+'><span>お気に入り</span></label>'+(quick&&!v?'</details>':'')+'<div class="actions"><button class="primary">'+(quick&&!v?'スタンプを押す':'保存する')+'</button><button type="button">キャンセル</button></div></form>'
   const form=$('#editor form'),field=form.elements
   field.note.defaultValue=v?.note||''
   field.show.defaultValue=v?.show||''
@@ -60,7 +60,7 @@ export function discardDraft(){
  return !Array.from(fields).some(f=>f.value!==f.defaultValue||f.checked!==f.defaultChecked)||confirm('入力中の内容を破棄しますか？')
 }
 
-import {monthDays} from './search.mjs'
+import {monthDays} from './search.mjs?v=20270101-ux10'
 export function calendar(root,visits,lookup,card){
  let month=today().slice(0,7)
  function show(){
